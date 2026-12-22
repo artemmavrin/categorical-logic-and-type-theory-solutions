@@ -85,7 +85,36 @@ and document metadata and bibliography setup in `preamble.tex`.
 - Inspect affected PDF pages for visual changes. For macro, counter or
   reference changes, test edge cases in small temporary documents using
   synthetic examples.
+- Check typography and layout as described below.
 - Report what changed, what you verified and any checks you could not run.
+
+### Typography and layout
+
+The PDF is read on screens. Check its typography and layout after any change
+that can affect it, including changes to the class, packages, fonts, page
+geometry, citations, footnotes, notation and exercise text.
+
+- Compare the build log and the rendered PDF against a build of the base
+  revision. Report new problems, not only their total.
+- In `solutions.log`, check `Overfull \hbox` (text, formulas or diagrams in the
+  margin), `Overfull \vbox` (content taller than the page) and
+  `Underfull \vbox` (pages stretched to fill). Map each one to its source
+  file and line. A warning "detected at line N" refers to a display, such as
+  an equation, diagram or proof tree.
+- Render and inspect the affected pages. Look for loose or squeezed lines,
+  displays wider than the text, diagrams, proof trees or exercise boxes split
+  across pages, stretched vertical space, awkward footnotes and isolated lines
+  at the start or end of a page.
+- Check running heads, page numbers and chapter and section headings on the
+  rendered pages. A running head that wraps or runs into the margin produces
+  no log warning. After changes to page geometry, fonts or headings, check the
+  longest chapter and section titles.
+- Fix layout problems where they occur. Do not change document-wide spacing,
+  stretch or layout settings to fix a single line or page. Prefer standard
+  paper sizes and KOMA-Script's computed type area to hand-tuned dimensions.
+  Do not introduce unexplained numerical values.
+- A fix that rewords or restructures exercise statements or solutions is an
+  edit to the author's work. Propose it, and make it only when requested.
 
 ## Git workflow
 
