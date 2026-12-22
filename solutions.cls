@@ -147,6 +147,8 @@
 % cleveref only discovers standard parent counters (section, chapter, etc.).
 % Extend its lookup locally so sorting and range compression also see the
 % exercise and theorem numbers, without changing which counters LaTeX resets.
+% This relies on \cref@resetby, a private, undocumented cleveref command;
+% recheck item references if cleveref is updated.
 \let\@originalcrefresetby\cref@resetby
 \newcommand*\@statementresetby[2]{%
     \ifcsdef{@refparent@#1}

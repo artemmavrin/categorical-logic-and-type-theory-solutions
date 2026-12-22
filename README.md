@@ -9,7 +9,7 @@ Solutions to the exercises in _Categorical Logic and Type Theory_ by Bart Jacobs
 
 The mathematical solutions are human-authored. The purpose of working through the exercises is to develop mathematical understanding.
 
-AI assistants may help with LaTeX development, document maintenance, editing and critical review of human-written arguments. They must not generate complete exercise solutions. See [AGENTS.md](AGENTS.md) for the repository's agent instructions.
+AI assistants may help with LaTeX development, document maintenance, editing and critical review of human-written arguments. They must not generate exercise solutions or proofs. See [AGENTS.md](AGENTS.md) for the repository's agent instructions.
 
 ## Development
 
@@ -88,4 +88,4 @@ The class generates labels for chapters, sections, exercises and Roman-numbered 
 | `\partref{1}{1}{4}{ii}`   | (ii)               |
 | `\expartref{1}{1}{4}{ii}` | Exercise 1.1.4(ii) |
 
-For a lettered list inside an exercise or theorem-like environment, use `enumerate` and put a `\label` after each `\item` you want to reference. For example, [Exercise 1.1.6](chapters/01/sections/01/exercises/06.tex) uses `\ref{ex:1.1.6.a}` for the short form “(a)”. From another exercise, use `\cref{ex:1.1.6.a}` for “Exercise 1.1.6(a)”. This works for first-level items and uses the enclosing statement's name, as in “Lemma 1.1.6.1(b)”.
+For a lettered list inside an exercise or theorem-like environment, use `enumerate` and put a `\label` after each `\item` you want to reference. For example, [Exercise 1.1.6](chapters/01/sections/01/exercises/06.tex) uses `\ref{ex:1.1.6.a}` for the short form “(a)”. From another exercise, use `\cref{ex:1.1.6.a}` for “Exercise 1.1.6(a)”. This works for first-level items and uses the enclosing statement's name, as in “Lemma 1.1.6.1(b)”. Items in lists inside `solution`, `altsolution`, `partsolution`, `altpartsolution` or `proof` have no enclosing statement, so `\cref` prints only “Item (a)”.
