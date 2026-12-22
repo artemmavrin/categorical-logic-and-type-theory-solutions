@@ -4,6 +4,7 @@
 % Base class
 \PassOptionsToPackage{paper=letter}{typearea}
 \LoadClass[fontsize=12pt, oneside, chapterprefix, numbers=noenddot]{scrbook}
+\RequirePackage[l2tabu, orthodox]{nag}
 
 % Fonts
 \RequirePackage[no-math]{fontspec}
@@ -55,6 +56,8 @@
 \hypersetup{
     pdfborder={0 0 0},
     linktoc=all,
+    bookmarksnumbered=true,
+    pdfpagemode=UseOutlines,
     colorlinks=true,
     citecolor=@citecolor,
     linkcolor=@linkcolor,
@@ -66,9 +69,8 @@
     }
 }
 
-% Good practices
-\RequirePackage[all, error]{onlyamsmath}
-\RequirePackage[l2tabu, orthodox]{nag}
+% Keep $ as a math delimiter for bussproofs commands such as \Axiom$...$.
+\RequirePackage[all, error, nodollardollar]{onlyamsmath}
 
 % Theorems and breakable exercise frames
 \RequirePackage{keytheorems}
@@ -142,6 +144,37 @@
 \setlist[enumerate, 1]{label=(\alph*)}
 \setlist[enumerate, 2]{label=(\alph*)}
 
+% cleveref only discovers standard parent counters (section, chapter, etc.).
+% Extend its lookup locally so sorting and range compression also see the
+% exercise and theorem numbers, without changing which counters LaTeX resets.
+\let\@originalcrefresetby\cref@resetby
+\newcommand*\@statementresetby[2]{%
+    \ifcsdef{@refparent@#1}
+        {\edef#2{\csuse{@refparent@#1}}}
+        {\@originalcrefresetby{#1}{#2}}%
+}
+
+% Give first-level enumerate items the enclosing statement's name and number
+% for \cref. The separate parts list uses its own counter and labels.
+\newcommand*\@setupitemrefs[1]{%
+    \AtBeginEnvironment{#1}{%
+        \let\cref@resetby\@statementresetby
+        \def\@refparent@enumi{#1}%
+        \ifstrequal{#1}{exercise}{}{\csdef{@refparent@#1}{exercise}}%
+        \crefalias{enumi}{#1}%
+        \def\p@enumi{\csname the#1\endcsname}%
+    }%
+}
+\forcsvlist{\@setupitemrefs}{%
+    exercise,theorem,lemma,proposition,corollary,claim,definition,example,%
+    counterexample,remark,observation,notation,axiom%
+}
+% The label hook is local to the ordinary \ref entry. Keep it short, e.g.
+% (a), while cleveref retains the full number captured at \item.
+\AddToHook{label}{%
+    \ifdefstring{\@currentcounter}{enumi}{\let\@currentlabel\theenumi}{}%
+}
+
 % Exercise parts list
 \newlist{parts}{enumerate}{2}
 \setlist[parts, 1]{label={(\roman*)}}
@@ -196,7 +229,7 @@
 \RequirePackage[labelfont=bf, margin=\parindent]{caption}
 
 % Comma between consecutive footnotes
-\RequirePackage[multiple]{footmisc}
+\KOMAoptions{footnotes=multiple}
 
 % Bibliography/references
 \RequirePackage[backend=biber,backref=true]{biblatex}
