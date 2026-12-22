@@ -5,6 +5,12 @@
 
 Solutions to the exercises in _Categorical Logic and Type Theory_ by Bart Jacobs. [See solutions here](https://artemmavrin.github.io/categorical-logic-and-type-theory-solutions/solutions.pdf).
 
+## Use of AI assistants
+
+The mathematical solutions are human-authored. The purpose of working through the exercises is to develop mathematical understanding.
+
+AI assistants may help with LaTeX development, document maintenance, editing and critical review of human-written arguments. They must not generate complete exercise solutions. See [AGENTS.md](AGENTS.md) for the repository's agent instructions.
+
 ## Development
 
 Run `latexmk` from the repository root. It uses LuaLaTeX and Biber to build `solutions.pdf` from `solutions.tex`.
