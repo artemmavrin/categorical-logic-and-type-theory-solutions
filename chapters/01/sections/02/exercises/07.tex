@@ -6,3 +6,50 @@ Prove that for each \(\omega\)-set \(\Pair{I}{E}\) the slice category \(\omegaSe
 Show that also \(\PER\) is an LCCC.
 \end{parts}
 \end{exercise}
+
+\begin{partsolution}{i}
+First, observe that \(\omegaSets / \Pair{I}{E}\) has finite products on purely formal grounds.
+Indeed, given any category \(\cat{C}\) and object \(X\) in \(\cat{C}\), the slice category \(\cat{C} / X\) has a terminal object: \(\id{} : X \to X\).
+In particular, \(\omegaSets / \Pair{I}{E}\) has a terminal object.
+Moreover, given any category \(\cat{C}\), objects \(W, X, Y, Z\) in \(\cat{C}\), and morphisms arranged in a commutative square
+\begin{equation}\label{eq:1.2.7:pullback-square}
+    \begin{tikzcd}
+    W \arrow[d, "{\pi^\prime}"{left}] \arrow[r, "\pi"] & Y \arrow[d, "f"] \\
+    Z \arrow[r, "g"] & X
+    \end{tikzcd}
+\end{equation}
+in \(\cat{C}\),~\eqref{eq:1.2.7:pullback-square} is a pullback square in \(\cat{C}\) if and only if the diagram
+\[
+    \begin{tikzcd}
+    \begin{pmatrix}
+    \begin{tikzpicture}
+    \node(1){\(Y\)};
+    \node(2)[below of=1]{\(X\)};
+    \draw[->](1)--node[right]{\scriptsize\(f\)} (2);
+    \end{tikzpicture}
+    \end{pmatrix}
+    &
+    \begin{pmatrix}
+    \begin{tikzpicture}
+    \node(1){\(W\)};
+    \node(2)[below of=1]{\(X\)};
+    \draw[->](1)--node[right]{\scriptsize\(f \circ \pi = g \circ \pi^\prime\)} (2);
+    \end{tikzpicture}
+    \end{pmatrix}
+    \arrow[l, "\pi"{above}]
+    \arrow[r, "{\pi^\prime}"]
+    &
+    \begin{pmatrix}
+    \begin{tikzpicture}
+    \node(1){\(Z\)};
+    \node(2)[below of=1]{\(X\)};
+    \draw[->](1)--node[right]{\scriptsize\(g\)} (2);
+    \end{tikzpicture}
+    \end{pmatrix}
+    \end{tikzcd}
+\]
+is a binary product diagram in \(\cat{C} / X\).
+Since \(\omegaSets\) has all finite limits---including pullbacks---by~\cite[Proposition~1.2.4]{MR1674451}, it follows that \(\omegaSets / \Pair{I}{E}\) has binary products.
+Therefore, \(\omegaSets / \Pair{I}{E}\) has finite products.
+
+\end{partsolution}
