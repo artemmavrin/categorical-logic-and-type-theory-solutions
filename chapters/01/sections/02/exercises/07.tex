@@ -52,4 +52,35 @@ is a binary product diagram in \(\cat{C} / X\).
 Since \(\omegaSets\) has all finite limits---including pullbacks---by~\cite[Proposition~1.2.4]{MR1674451}, it follows that \(\omegaSets / \Pair{I}{E}\) has binary products.
 Therefore, \(\omegaSets / \Pair{I}{E}\) has finite products.
 
+Next, consider objects \(f : \Pair{Y}{E_Y} \to \Pair{I}{E}\) and \(g : \Pair{Z}{E_Z} \to \Pair{I}{E}\) in \(\omegaSets / \Pair{I}{E}\).
+Choose codes \(e_f, e_g \in \NN\) that track \(f\) and \(g\), respectively.
+That is, for all \(y \in Y\) and \(n \in E_Y(y)\), \(e_f \cdot n\) is defined and \(e_f \cdot n \in E(f(y))\).
+Similarly, for all \(z \in Z\) and \(n \in E_Z(z)\), \(e_g \cdot n\) is defined and \(e_g \cdot n \in E(g(z))\).
+For \(i \in I\), write \(Y_i \coloneqq f^{-1}(\SetOf{i})\) and \(Z_i \coloneqq g^{-1}(\SetOf{i})\).
+
+We will construct the exponent
+\[
+    \text{``}f \Rightarrow g\text{''} \coloneqq h : \Pair{W}{E_W} \to \Pair{I}{E}
+\]
+in \(\omegaSets / \Pair{I}{E}\) as follows.
+First, let
+\[
+    W \coloneqq \SetOf{\Pair{i}{\varphi} \SuchThat \text{\(i \in I\), \(\varphi : Y_i \to Z_i\), \(\varphi\) tracked by some code \(e \in \NN\)}},
+\]
+and
+\[
+    E_W(\Pair{i}{\varphi}) \coloneqq \SetOf{\AnglePair{n}{e} \SuchThat \text{\(n \in E(i)\) and \(e \in \NN\) tracks \(\varphi\)}},
+\]
+where \(\AnglePair{}{} : \NN \times \NN \to \NN\) is an effective coding.
+Then define \(h : W \to I\) by
+\[
+    h(\Pair{i}{\varphi}) \coloneqq i.
+\]
+Observe that \(h\) is tracked by \(e_h \coloneqq \Lambda \AnglePair{m}{n}.m\).
+Indeed, for all \(\Pair{i}{\varphi} \in W\) and \(n, e \in \NN\) such that \(\AnglePair{n}{e} \in E_W(\Pair{i}{\varphi})\) we have
+\[
+    e_h \cdot \AnglePair{n}{e} = n \in E(i) = E(h(\Pair{i}{\varphi})).
+\]
+Therefore, \(h\) is a \emph{bona fide} morphism \(\Pair{W}{E_W} \to \Pair{I}{E}\) in \(\omegaSets\).
+
 \end{partsolution}
