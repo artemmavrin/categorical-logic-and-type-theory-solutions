@@ -6,3 +6,189 @@ Prove that for each \(\omega\)-set \(\Pair{I}{E}\) the slice category \(\omegaSe
 Show that also \(\PER\) is an LCCC.
 \end{parts}
 \end{exercise}
+
+\begin{partsolution}{i}
+First, observe that \(\omegaSets / \Pair{I}{E}\) has finite products on purely formal grounds.
+Indeed, given any category \(\cat{C}\) and object \(X\) in \(\cat{C}\), the slice category \(\cat{C} / X\) has a terminal object: \(\id{} : X \to X\).
+In particular, \(\omegaSets / \Pair{I}{E}\) has a terminal object.
+Moreover, given any category \(\cat{C}\), objects \(W, X, Y, Z\) in \(\cat{C}\), and morphisms arranged in a commutative square
+\begin{equation}\label{eq:1.2.7:pullback-square}
+    \begin{tikzcd}
+    W \arrow[d, "{\pi^\prime}"{left}] \arrow[r, "\pi"] & Y \arrow[d, "f"] \\
+    Z \arrow[r, "g"] & X
+    \end{tikzcd}
+\end{equation}
+in \(\cat{C}\),~\eqref{eq:1.2.7:pullback-square} is a pullback square in \(\cat{C}\) if and only if the diagram
+\[
+    \begin{tikzcd}
+    \begin{pmatrix}
+    \begin{tikzpicture}
+    \node(1){\(Y\)};
+    \node(2)[below of=1]{\(X\)};
+    \draw[->](1)--node[right]{\scriptsize\(f\)} (2);
+    \end{tikzpicture}
+    \end{pmatrix}
+    &
+    \begin{pmatrix}
+    \begin{tikzpicture}
+    \node(1){\(W\)};
+    \node(2)[below of=1]{\(X\)};
+    \draw[->](1)--node[right]{\scriptsize\(f \circ \pi = g \circ \pi^\prime\)} (2);
+    \end{tikzpicture}
+    \end{pmatrix}
+    \arrow[l, "\pi"{above}]
+    \arrow[r, "{\pi^\prime}"]
+    &
+    \begin{pmatrix}
+    \begin{tikzpicture}
+    \node(1){\(Z\)};
+    \node(2)[below of=1]{\(X\)};
+    \draw[->](1)--node[right]{\scriptsize\(g\)} (2);
+    \end{tikzpicture}
+    \end{pmatrix}
+    \end{tikzcd}
+\]
+is a binary product diagram in \(\cat{C} / X\).
+Since \(\omegaSets\) has all finite limits---including pullbacks---by~\cite[Proposition~1.2.4]{MR1674451}, it follows that \(\omegaSets / \Pair{I}{E}\) has binary products.
+Therefore, \(\omegaSets / \Pair{I}{E}\) has finite products.
+
+Next, consider objects \(f : \Pair{Y}{E_Y} \to \Pair{I}{E}\) and \(g : \Pair{Z}{E_Z} \to \Pair{I}{E}\) in \(\omegaSets / \Pair{I}{E}\).
+For \(i \in I\), write
+\[
+    \begin{aligned}
+    Y_i &\coloneqq f^{-1}(\SetOf{i}), &
+    Z_i &\coloneqq g^{-1}(\SetOf{i}), &
+    E_{Y_i} &\coloneqq \left.E_Y\right|_{Y_i}, &
+    E_{Z_i} &\coloneqq \left.E_Z\right|_{Z_i}.
+    \end{aligned}
+\]
+Then \(\Pair*{Y_i}{E_{Y_i}}\) and \(\Pair*{Z_i}{E_{Z_i}}\) are \(\omega\)-sets for each \(i \in I\).
+
+We will construct the exponent
+\begin{equation}\label{eq:1.2.7:exponent-candidate}
+    \text{``}f \Rightarrow g\text{''} \coloneqq h : \Pair{W}{E_W} \to \Pair{I}{E}
+\end{equation}
+in \(\omegaSets / \Pair{I}{E}\) as follows.
+First, let
+\[
+    \begin{aligned}
+    W &\coloneqq \coprod_{i \in I} \omegaSets\Pair*{\Pair*{Y_i}{E_{Y_i}}}{\Pair*{Z_i}{E_{Z_i}}} \\
+    &= \SetOf*{\Pair{i}{\varphi} \SuchThat \text{\(i \in I\), \(\varphi : \Pair*{Y_i}{E_{Y_i}} \to \Pair*{Z_i}{E_{Z_i}}\) in \(\omegaSets\)}},
+    \end{aligned}
+\]
+and
+\[
+    E_W(\Pair{i}{\varphi}) \coloneqq \SetOf{\AnglePair{n}{e} \SuchThat \text{\(n \in E(i)\) and \(e \in \NN\) tracks \(\varphi\)}},
+\]
+where \(\AnglePair{}{} : \NN \times \NN \to \NN\) is an effective coding.
+Note that for each \(\Pair{i}{\varphi} \in W\), \(E(i) \neq \emptyset\) since \(\Pair{I}{E}\) is an \(\omega\)-set, and there exists a code \(e \in \NN\) that tracks \(\varphi\) since \(\varphi\) is a morphism in \(\omegaSets\).
+Thus, \(E_W(\Pair{i}{\varphi}) \neq \emptyset\) for all \(\Pair{i}{\varphi} \in W\), so \(\Pair{W}{E_W}\) is an \(\omega\)-set.
+Then define \(h : W \to I\) by
+\[
+    h(\Pair{i}{\varphi}) \coloneqq i.
+\]
+Observe that \(h\) is tracked by \(e_h \coloneqq \Lambda \AnglePair{m}{n}.m\).
+Indeed, for all \(\Pair{i}{\varphi} \in W\) and \(n, e \in \NN\) such that \(\AnglePair{n}{e} \in E_W(\Pair{i}{\varphi})\) we have
+\[
+    e_h \cdot \AnglePair{n}{e} = n \in E(i) = E(h(\Pair{i}{\varphi})).
+\]
+Therefore, \(h\) is a \emph{bona fide} morphism \(\Pair{W}{E_W} \to \Pair{I}{E}\) in \(\omegaSets\).
+
+Next, we define the ``evaluation map''
+\[
+    \operatorname{ev} : h \times f \to g
+\]
+in \(\omegaSets / \Pair{I}{E}\) of the exponent candidate~\eqref{eq:1.2.7:exponent-candidate} as follows.
+First, choose a pullback diagram in \(\omegaSets\)
+\[
+    \begin{tikzcd}
+    \Pair{P}{E_P} \arrow[dr, phantom, ""{pullback}, very near start] \arrow[d, "{\pi^\prime}"{left}] \arrow[r, "\pi"] & \Pair{W}{E_W} \arrow[d, "h"] \\
+    \Pair{Y}{E_Y} \arrow[r, "f"] & \Pair{I}{E}
+    \end{tikzcd}
+\]
+and let the product ``\(h \times f\)'' of \(h\) and \(f\) in \(\omegaSets / \Pair{I}{E}\) be
+\[
+    f \circ \pi^\prime = h \circ \pi : \Pair{P}{E_P} \to \Pair{I}{E},
+\]
+with projections \(\pi\) and \(\pi^\prime\).
+Next, define the ordinary set function
+\[
+    \begin{aligned}
+    \operatorname{ev} &: P \to Z, &
+    \operatorname{ev}(p) &= \snd(\pi(p))(\pi^\prime(p))
+    \end{aligned}
+\]
+where \(\snd\) is the generic second component projection: \(\snd \coloneqq \Pair{\_}{x} \mapsto x\).
+Note that \(\operatorname{ev}\) is well-defined: for \(p \in P\), \(\pi(p) \in W\) has the form \(\Pair{i}{\varphi}\) for some \(i \in I\) and \(\varphi : \Pair*{Y_i}{E_{Y_i}} \to \Pair*{Z_i}{E_{Z_i}}\) in \(\omegaSets\).
+Moreover, \(\pi^\prime(p) \in Y\), and
+\[
+    f(\pi^\prime(p))
+    = h(\pi(p))
+    = h(\Pair{i}{\varphi})
+    = i,
+\]
+so \(\pi^\prime(p) \in Y_i\), whence \(\pi^\prime(p)\) is in the domain of \(\varphi = \snd(\pi(p))\).
+
+Moreover, if \(\pi : \Pair{P}{E_P} \to \Pair{W}{E_W}\) and \(\pi^\prime : \Pair{P}{E_P} \to \Pair{Y}{E_Y}\) are tracked by \(e_\pi, e_{\pi^\prime} \in \NN\), respectively, and if \(\mathsf{p},\mathsf{p}^\prime : \NN \to \NN\) denote the recursive component projection maps corresponding to the effective coding \(\AnglePair{}{}:\NN \times \NN \to \NN\), then \(\operatorname{ev}\) is tracked by
+\[
+    e \coloneqq \Lambda n . (\mathsf{p}^\prime(e_\pi \cdot n)) \cdot (e_{\pi^\prime} \cdot n).
+\]
+Indeed, take \(p \in P\) and \(n \in E_P(p)\).
+Choose \(i \in I\) and \(\varphi : \Pair*{Y_i}{E_{Y_i}} \to \Pair*{Z_i}{E_{Z_i}}\) in \(\omegaSets\) such that \(\pi(p) = \Pair{i}{\varphi}\).
+Then \(\operatorname{ev}(p) = \varphi(\pi^\prime(p))\).
+Since \(e_\pi\) tracks \(\pi\), we have
+\[
+    e_\pi \cdot n
+    \in E_W(\pi(p))
+    = E_W(\Pair{i}{\varphi}).
+\]
+Thus, by the definition of \(E_W\), there exist \(a,d \in \NN\)
+such that \(e_\pi \cdot n = \AnglePair{a}{d}\), \(a \in E(i)\), and \(d\) tracks \(\varphi\).
+Moreover, since \(e_{\pi^\prime}\) tracks \(\pi^\prime\)
+and \(\pi^\prime(p) \in Y_i\), we have
+\[
+    e_{\pi^\prime} \cdot n
+    \in E_Y(\pi^\prime(p))
+    = E_{Y_i}(\pi^\prime(p)).
+\]
+Therefore,
+\[
+    e \cdot n
+    = (\mathsf{p}^\prime(e_\pi \cdot n))
+    \cdot (e_{\pi^\prime} \cdot n)
+    = d \cdot (e_{\pi^\prime} \cdot n)
+    \in E_{Z_i}(\varphi(\pi^\prime(p)))
+    = E_Z(\operatorname{ev}(p)).
+\]
+Thus, \(e\) tracks \(\operatorname{ev}\), so
+\[
+    \operatorname{ev} : \Pair{P}{E_P} \to \Pair{Z}{E_Z}
+\]
+is a morphism in \(\omegaSets\).
+
+Moreover, since \(\varphi\) takes values in \(Z_i\), we have
+\[
+    g(\operatorname{ev}(p))
+    = g(\varphi(\pi^\prime(p)))
+    = i
+    = h(\pi(p))
+    = f(\pi^\prime(p)).
+\]
+Hence the following diagram commutes.
+\[
+    \begin{tikzcd}
+    \Pair{P}{E_P}
+    \arrow[rr, "\operatorname{ev}"]
+    \arrow[dr, "h \circ \pi"']
+    &&
+    \Pair{Z}{E_Z}
+    \arrow[dl, "g"]
+    \\
+    & \Pair{I}{E}
+    \end{tikzcd}
+\]
+Therefore, \(\operatorname{ev} : h \times f \to g\)
+is a morphism in \(\omegaSets / \Pair{I}{E}\).
+
+
+\end{partsolution}
