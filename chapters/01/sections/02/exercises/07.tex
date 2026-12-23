@@ -8,6 +8,17 @@ Show that also \(\PER\) is an LCCC.
 \end{exercise}
 
 \begin{partsolution}{i}
+In this exercise, let \(\AnglePair{}{} : \NN \times \NN \to \NN\) be an effective coding, and let \(\mathbf{p},\mathbf{p}^\prime : \NN \to \NN\) denote the recursive component projection maps corresponding to \(\AnglePair{}{}\).
+That is,
+\[
+    \begin{aligned}
+    \mathbf{p}(\AnglePair{m}{n}) &= m, &
+    \mathbf{p}^\prime(\AnglePair{m}{n}) &= n
+    \end{aligned}
+\]
+for all \(m, n \in \NN\).
+Let \(\Pair{I}{E}\) be an \(\omega\)-set.
+
 First, observe that \(\omegaSets / \Pair{I}{E}\) has finite products on purely formal grounds.
 Indeed, given any category \(\cat{C}\) and object \(X\) in \(\cat{C}\), the slice category \(\cat{C} / X\) has a terminal object: \(\id{} : X \to X\).
 In particular, \(\omegaSets / \Pair{I}{E}\) has a terminal object.
@@ -78,19 +89,18 @@ First, let
 \]
 and
 \[
-    E_W(\Pair{i}{\varphi}) \coloneqq \SetOf{\AnglePair{n}{e} \SuchThat \text{\(n \in E(i)\) and \(e \in \NN\) tracks \(\varphi\)}},
+    E_W(\Pair{i}{\varphi}) \coloneqq \SetOf{\AnglePair{n}{e} \SuchThat \text{\(n \in E(i)\) and \(e \in \NN\) tracks \(\varphi\)}}.
 \]
-where \(\AnglePair{}{} : \NN \times \NN \to \NN\) is an effective coding.
 Note that for each \(\Pair{i}{\varphi} \in W\), \(E(i) \neq \emptyset\) since \(\Pair{I}{E}\) is an \(\omega\)-set, and there exists a code \(e \in \NN\) that tracks \(\varphi\) since \(\varphi\) is a morphism in \(\omegaSets\).
 Thus, \(E_W(\Pair{i}{\varphi}) \neq \emptyset\) for all \(\Pair{i}{\varphi} \in W\), so \(\Pair{W}{E_W}\) is an \(\omega\)-set.
 Then define \(h : W \to I\) by
 \[
     h(\Pair{i}{\varphi}) \coloneqq i.
 \]
-Observe that \(h\) is tracked by \(e_h \coloneqq \Lambda \AnglePair{m}{n}.m\).
+Observe that \(h\) is tracked by \(e_h \coloneqq \Lambda n . \mathbf{p}(n)\).
 Indeed, for all \(\Pair{i}{\varphi} \in W\) and \(n, e \in \NN\) such that \(\AnglePair{n}{e} \in E_W(\Pair{i}{\varphi})\) we have
 \[
-    e_h \cdot \AnglePair{n}{e} = n \in E(i) = E(h(\Pair{i}{\varphi})).
+    e_h \cdot \AnglePair{n}{e} = \mathbf{p}(\AnglePair{n}{e})= n \in E(i) = E(h(\Pair{i}{\varphi})).
 \]
 Therefore, \(h\) is a \emph{bona fide} morphism \(\Pair{W}{E_W} \to \Pair{I}{E}\) in \(\omegaSets\).
 
@@ -129,9 +139,9 @@ Moreover, \(\pi^\prime(p) \in Y\), and
 \]
 so \(\pi^\prime(p) \in Y_i\), whence \(\pi^\prime(p)\) is in the domain of \(\varphi = \snd(\pi(p))\).
 
-Moreover, if \(\pi : \Pair{P}{E_P} \to \Pair{W}{E_W}\) and \(\pi^\prime : \Pair{P}{E_P} \to \Pair{Y}{E_Y}\) are tracked by \(e_\pi, e_{\pi^\prime} \in \NN\), respectively, and if \(\mathsf{p},\mathsf{p}^\prime : \NN \to \NN\) denote the recursive component projection maps corresponding to the effective coding \(\AnglePair{}{}:\NN \times \NN \to \NN\), then \(\operatorname{ev}\) is tracked by
+Moreover, if \(\pi : \Pair{P}{E_P} \to \Pair{W}{E_W}\) and \(\pi^\prime : \Pair{P}{E_P} \to \Pair{Y}{E_Y}\) are tracked by \(e_\pi, e_{\pi^\prime} \in \NN\), respectively, then \(\operatorname{ev}\) is tracked by
 \[
-    e \coloneqq \Lambda n . (\mathsf{p}^\prime(e_\pi \cdot n)) \cdot (e_{\pi^\prime} \cdot n).
+    e \coloneqq \Lambda n . (\mathbf{p}^\prime(e_\pi \cdot n)) \cdot (e_{\pi^\prime} \cdot n).
 \]
 Indeed, take \(p \in P\) and \(n \in E_P(p)\).
 Choose \(i \in I\) and \(\varphi : \Pair*{Y_i}{E_{Y_i}} \to \Pair*{Z_i}{E_{Z_i}}\) in \(\omegaSets\) such that \(\pi(p) = \Pair{i}{\varphi}\).
@@ -154,7 +164,7 @@ and \(\pi^\prime(p) \in Y_i\), we have
 Therefore,
 \[
     e \cdot n
-    = (\mathsf{p}^\prime(e_\pi \cdot n))
+    = (\mathbf{p}^\prime(e_\pi \cdot n))
     \cdot (e_{\pi^\prime} \cdot n)
     = d \cdot (e_{\pi^\prime} \cdot n)
     \in E_{Z_i}(\varphi(\pi^\prime(p)))
