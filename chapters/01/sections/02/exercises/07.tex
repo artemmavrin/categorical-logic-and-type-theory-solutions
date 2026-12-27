@@ -61,7 +61,7 @@ Show that also \(\PER\) is an LCCC.
 \end{lemma}
 
 \begin{remark}
-We already know that \(\omegaSets\) has all finite limits---including pullbacks---by~\cite[Proposition~1.2.4]{MR1674451}, but the point of~\Cref{lemma:1.2.7:characterization-of-pullbacks-of-omega-sets} is describing the construction of pullbacks in \(\omegaSets\) explicitly, since it will be used in the solution of \partref{1}{2}{7}{i}.
+We know that \(\omegaSets\) has all finite limits---including pullbacks---by~\cite[Proposition~1.2.4]{MR1674451}, but the point of~\Cref{lemma:1.2.7:characterization-of-pullbacks-of-omega-sets} is describing the construction of pullbacks in \(\omegaSets\) explicitly, since it will be used in the solution of \partref{1}{2}{7}{i}.
 \end{remark}
 
 \begin{proof}[Proof of~\Cref{lemma:1.2.7:characterization-of-pullbacks-of-omega-sets}]
@@ -317,5 +317,178 @@ whence the following diagram commutes:
 \]
 Therefore, \(\operatorname{ev} : h \times f \to g\) is a morphism in \(\omegaSets / \Pair{I}{E}\).
 
+Finally, we claim that the exponent candidate~\eqref{eq:1.2.7:exponent-candidate} and the evaluation morphism \(\operatorname{ev}\) satisfy the universal property of an exponent \(f \Rightarrow g\) in \(\omegaSets / \Pair{I}{E}\).
+Consider an object \(k : \Pair{X}{E_X} \to \Pair{I}{E}\) in \(\omegaSets / \Pair{I}{E}\).
+Using~\Cref{lemma:1.2.7:characterization-of-pullbacks-of-omega-sets}, choose a pullback diagram in \(\omegaSets\)
+\[
+    \begin{tikzcd}
+    \Pair{Q}{E_Q} \arrow[dr, phantom, ""{pullback}, very near start] \arrow[d, "{\rho^\prime}"{left}] \arrow[r, "\rho"]
+    & \Pair{X}{E_X} \arrow[d, "k"] \\
+    \Pair{Y}{E_Y} \arrow[r, "f"]
+    & \Pair{I}{E}
+    \end{tikzcd}
+\]
+where the carrier set is
+\[
+    Q \coloneqq \SetOf{\Pair{x}{y} \in X \times Y \SuchThat k(x) = f(y)},
+\]
+the existence predicate is
+\[
+    E_Q\Pair{x}{y} \coloneqq \SetOf{\AnglePair{m}{n} \SuchThat m \in E_X(x) \text{ and } n \in E_Y(y)},
+\]
+and \(\rho\) and \(\rho^\prime\) are the component projections, tracked by \(\Lambda n. \mathbf{p}(n)\) and \(\Lambda n. \mathbf{p}^\prime(n)\), respectively.
+Let the product ``\(k \times f\)'' of \(k\) and \(f\) in \(\omegaSets / \Pair{I}{E}\) be
+\[
+    f \circ \rho^\prime = k \circ \rho : \Pair{Q}{E_Q} \to \Pair{I}{E},
+\]
+with projections \(\rho : k \times f \to k\) and \(\rho^\prime : k \times f \to f\) in \(\omegaSets / \Pair{I}{E}\).
 
+Now suppose that \(q : k \times f \to g\) is a morphism in \(\omegaSets / \Pair{I}{E}\).
+We claim that there exists a unique morphism
+\[
+    \widetilde{q} : k \to h
+\]
+in \(\omegaSets / \Pair{I}{E}\) such that the following diagram commutes:
+\begin{equation}\label{eq:1.2.7:exponent-universal-property}
+    \begin{tikzcd}
+    k \arrow[d, dashed, "\widetilde{q}"{left}] &
+    k \times f \arrow[rr, "q"] \arrow[d, "{\widetilde{q} \times \id{f}}"{left}] && g \\
+    h &
+    h \times f
+    \arrow[urr, "\operatorname{ev}"{below right}]
+    \end{tikzcd}
+\end{equation}
+To this end, for each \(x \in X\), define the ordinary set function
+\[
+    \begin{aligned}
+    \varphi_x &: Y_{k(x)} \to Z_{k(x)}, &
+    \varphi_x(y) &\coloneqq q\Pair{x}{y}.
+    \end{aligned}
+\]
+Note that \(\varphi_x\) is well-defined: if \(y \in Y_{k(x)}\), then \(f(y) = k(x)\), so \(\Pair{x}{y} \in Q\), and
+\[
+    g(q\Pair{x}{y})
+    = k(\rho\Pair{x}{y})
+    = k(x)
+\]
+since \(q\) is a morphism in \(\omegaSets / \Pair{I}{E}\).
+Thus, \(q\Pair{x}{y} \in Z_{k(x)}\).
+
+Moreover, we claim that each \(\varphi_x\) is a morphism
+\[
+    \varphi_x :
+    \Pair*{Y_{k(x)}}{E_{Y_{k(x)}}}
+    \to
+    \Pair*{Z_{k(x)}}{E_{Z_{k(x)}}}
+\]
+in \(\omegaSets\).
+Indeed, let \(e_q \in \NN\) be a code tracking \(q\).
+Then for each \(x \in X\) and \(m \in E_X(x)\), the code
+\[
+    d_m \coloneqq
+    \Lambda n . e_q \cdot \AnglePair{m}{n}
+\]
+tracks \(\varphi_x\), since for all \(y \in Y_{k(x)}\) and \(n \in E_{Y_{k(x)}}(y) = E_Y(y)\) we have
+\[
+    \AnglePair{m}{n} \in E_Q\Pair{x}{y},
+\]
+and therefore
+\[
+    d_m \cdot n
+    = e_q \cdot \AnglePair{m}{n}
+    \in E_Z(q\Pair{x}{y})
+    = E_{Z_{k(x)}}(\varphi_x(y)).
+\]
+Since \(E_X(x) \neq \emptyset\) for each \(x \in X\), it follows that each \(\varphi_x\) is a morphism in \(\omegaSets\).
+
+Thus, by the definition of \(W\), we have a well-defined ordinary set function
+\[
+    \begin{aligned}
+    \widetilde{q} &: X \to W, &
+    \widetilde{q}(x) &\coloneqq \Pair{k(x)}{\varphi_x}.
+    \end{aligned}
+\]
+By Kleene's \(s\)-\(m\)-\(n\) theorem (\cite[\S2, p.~153]{Kleene1938}; textbook accounts in, e.g.,~\cite[Chapter~4, Theorem~4.3]{MR572788} or~\cite[\S1.8, Theorem~V]{MR886890}), we may choose the codes \(d_m\) so that \(m \mapsto d_m\) is total recursive.
+If \(e_k\) tracks \(k\), then \(\widetilde{q}\) is tracked by
+\[
+    e_{\widetilde{q}} \coloneqq
+    \Lambda m . \AnglePair{e_k \cdot m}{d_m}.
+\]
+Indeed, for each \(x \in X\) and \(m \in E_X(x)\), we have \(e_k \cdot m \in E(k(x))\) since \(e_k\) tracks \(k\), and \(d_m\) tracks \(\varphi_x\) by the preceding argument.
+It follows that
+\[
+    e_{\widetilde{q}} \cdot m
+    = \AnglePair{e_k \cdot m}{d_m}
+    \in E_W\Pair{k(x)}{\varphi_x}
+    = E_W(\widetilde{q}(x)).
+\]
+Thus, \(e_{\widetilde{q}}\) tracks \(\widetilde{q}\), so
+\[
+    \widetilde{q} : \Pair{X}{E_X} \to \Pair{W}{E_W}
+\]
+is a morphism in \(\omegaSets\).
+Furthermore, for each \(x \in X\), we have
+\[
+    h(\widetilde{q}(x))
+    = h\Pair{k(x)}{\varphi_x}
+    = k(x),
+\]
+whence the following diagram commutes:
+\[
+    \begin{tikzcd}
+    \Pair{X}{E_X}
+    \arrow[rr, "\widetilde{q}"]
+    \arrow[dr, "k"']
+    &&
+    \Pair{W}{E_W}
+    \arrow[dl, "h"]
+    \\
+    & \Pair{I}{E}
+    \end{tikzcd}
+\]
+Therefore, \(\widetilde{q} : k \to h\) is a morphism in \(\omegaSets / \Pair{I}{E}\).
+
+Finally, we show that \(\widetilde{q}\) is the unique morphism in \(\omegaSets / \Pair{I}{E}\) making~\eqref{eq:1.2.7:exponent-universal-property} commute.
+Indeed, consider any morphism \(u : k \to h\) in \(\omegaSets / \Pair{I}{E}\).
+Since \(h \circ u = k\), for each \(x \in X\) we can write
+\[
+    u(x) = \Pair{k(x)}{\psi_x}
+\]
+for some morphism
+\[
+    \psi_x :
+    \Pair*{Y_{k(x)}}{E_{Y_{k(x)}}}
+    \to
+    \Pair*{Z_{k(x)}}{E_{Z_{k(x)}}}
+\]
+in \(\omegaSets\).
+Then for each \(\Pair{x}{y} \in Q\), we have
+\[
+    \begin{aligned}
+    (\operatorname{ev} \circ (u \times \id{f}))\Pair{x}{y}
+        &= \operatorname{ev}\Pair[\big]{u(x)}{y} \\
+        &= \operatorname{ev}\Pair[\big]{\Pair{k(x)}{\psi_x}}{y} \\
+        &= \psi_x(y),
+    \end{aligned}
+\]
+whereas
+\[
+    q\Pair{x}{y} = \varphi_x(y).
+\]
+Since \(\Pair{x}{y} \in Q\) if and only if \(x \in X\) and \(y \in Y_{k(x)}\), it follows that
+\[
+    \begin{aligned}
+    \operatorname{ev} \circ (u \times \id{f}) = q
+    &\iff \text{\(\psi_x(y) = \varphi_x(y)\) for all
+        \(x \in X\) and \(y \in Y_{k(x)}\)} \\
+    &\iff \text{\(\psi_x = \varphi_x\) for all \(x \in X\)} \\
+    &\iff u = \widetilde{q}.
+    \end{aligned}
+\]
+Therefore, \(\widetilde{q}\) is the unique morphism in \(\omegaSets / \Pair{I}{E}\) making~\eqref{eq:1.2.7:exponent-universal-property} commute.
+
+This completes the verification that the object \(h : \Pair{W}{E_W} \to \Pair{I}{E}\), together with the evaluation morphism \(\operatorname{ev} : h \times f \to g\), is an exponent \(f \Rightarrow g\) in \(\omegaSets / \Pair{I}{E}\).
+
+Since \(\omegaSets / \Pair{I}{E}\) has finite products and exponents, it is Cartesian closed.
+Moreover, since \(\Pair{I}{E}\) was arbitrary, \(\omegaSets\) is locally Cartesian closed.
 \end{partsolution}
