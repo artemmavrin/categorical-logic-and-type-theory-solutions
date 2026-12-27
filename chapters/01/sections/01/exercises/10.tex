@@ -2,3 +2,111 @@
 Show that the object functor \(\Cat \to \Sets\) is a fibration.
 Also that the forgetful functor \(\Sp \to \Sets\) is a fibration---where \(\Sp\) is the category of topological spaces and continuous functions.
 \end{exercise}
+
+\begin{solution}[Solution, \(\Cat \to \Sets\)]
+Take a set \(I \in \Sets\), a category \(\cat{C} \in \Cat\) over \(I\) (i.e., \(I\) is the set of objects of \(\cat{C}\)), and a morphism \(u : J \to I\) in \(\Sets\), as in the following diagram.
+\begin{equation*}
+\begin{tikzcd}
+& \cat{C} \arrow[d, -Triangle] \\
+J \arrow[r, "u"] & I
+\end{tikzcd}
+\end{equation*}
+We will describe a Cartesian lift of \(u : J \to I\) to \(\Cat\) as follows.
+
+First, define a category \(\cat{D}\) over \(J\) as follows:
+\begin{description}
+\item[objects] \(J\).
+\item[morphisms] Given objects \(j, j^\prime \in J\), \(\Hom{\cat{D}}{j}{j^\prime} \coloneqq \Hom{\cat{C}}{u(j)}{u(j^\prime)}\).
+\item[identity] Given an object \(j \in J\), \(\id{j}^{\cat{D}} \coloneqq \id{u(j)}^{\cat{C}}\).
+\item[composition] Given objects \(j, j^\prime, j^{\prime\prime} \in J\) and morphisms \(f : j \to j^\prime\) and \(g : j^\prime \to j^{\prime\prime}\) in \(\cat{D}\),
+\begin{equation*}
+g \circ^{\cat{D}} f
+\coloneqq g \circ^{\cat{C}} f.
+\end{equation*}
+\end{description}
+The identity and associativity axioms for \(\cat{D}\) follow from those of \(\cat{C}\).
+
+Next, define a functor \(\overline{u} : \cat{D} \to \cat{C}\) as follows:
+\begin{description}
+\item[object assignment] Given an object \(j \in J\), \(\overline{u}(j) \coloneqq u(j)\).
+\item[morphism assignment] Given a morphism \(f : j \to j^\prime\) in \(\cat{D}\),
+\begin{equation*}
+\overline{u}(f) \coloneqq f : u(j) \to u(j^\prime)
+\end{equation*}
+in \(\cat{C}\).
+\end{description}
+The identity and composition axioms for \(\overline{u}\) follow trivially, and it's clear that \(\overline{u}\) lies above \(u\) (relative to the object functor \(\Cat \to \Sets\)).
+
+We claim that \(\overline{u}\) is a Cartesian lift of \(u\).
+Indeed, consider a morphism \(v : K \to J\) in \(\Sets\) and a morphism \(f : \cat{E} \to \cat{C}\) such that \(K\) is the set of objects of \(\cat{E}\) and the object assignment of \(f\) is \(u \circ v\), as in the following diagram:
+\begin{equation*}
+\begin{tikzcd}[row sep=small]
+\cat{E} \arrow[rrd, bend left, "f"] \arrow[dd, -Triangle] \\
+& \cat{D} \arrow[r, "\overline{u}"] & \cat{C} \arrow[dd, -Triangle] \\
+K \arrow[rd, "v"{below left}] \\
+& J \arrow[r, "u"] & I
+\arrow[from=uul, to=l, -Triangle, crossing over]
+\end{tikzcd}
+\end{equation*}
+Define a functor \(g : \cat{E} \to \cat{D}\) by
+\begin{description}
+\item[object assignment] Given an object \(k \in K\), \(g(k) \coloneqq v(k)\).
+\item[morphism assignment] Given objects \(k, k^\prime \in K\) and a morphism
+\(h : k \to k^\prime\) in \(\cat{E}\),
+\begin{equation*}
+g(h) \coloneqq f(h) : v(k) \to v(k^\prime)
+\end{equation*}
+in \(\cat{D}\).
+This is well-defined since
+\begin{equation*}
+f(h) \in \Hom{\cat{C}}{u(v(k))}{u(v(k^\prime))}
+= \Hom{\cat{D}}{v(k)}{v(k^\prime)}.
+\end{equation*}
+\end{description}
+To see that \(g\) preserves identities, note that for each \(k \in K\),
+\begin{equation*}
+g(\id{k}^{\cat{E}})
+= f(\id{k}^{\cat{E}})
+= \id{u(v(k))}^{\cat{C}}
+= \id{v(k)}^{\cat{D}}
+= \id{g(k)}^{\cat{D}}.
+\end{equation*}
+Similarly, given composable morphisms \(h\) and \(h^\prime\) in \(\cat{E}\),
+\begin{equation*}
+\begin{aligned}
+g(h^\prime \circ^{\cat{E}} h)
+&= f(h^\prime \circ^{\cat{E}} h) \\
+&= f(h^\prime) \circ^{\cat{C}} f(h) \\
+&= g(h^\prime) \circ^{\cat{D}} g(h).
+\end{aligned}
+\end{equation*}
+Thus \(g\) is indeed a functor, and by construction it lies above \(v\) and satisfies \(\overline{u} \circ g = f\), as in the following diagram:
+\begin{equation*}
+\begin{tikzcd}[row sep=small]
+\cat{E} \arrow[rrd, bend left, "f"]
+\arrow[rd, dashed, "g"{above right}]
+\arrow[dd, -Triangle] \\
+& \cat{D} \arrow[r, "\overline{u}"] & \cat{C} \arrow[dd, -Triangle] \\
+K \arrow[rd, "v"{below left}] \\
+& J \arrow[r, "u"] & I
+\arrow[from=uul, to=l, -Triangle, crossing over]
+\end{tikzcd}
+\end{equation*}
+
+Moreover, \(g\) is the unique such functor.
+Indeed, suppose that \(g^\prime : \cat{E} \to \cat{D}\) is a functor lying above \(v\) and satisfying \(\overline{u} \circ g^\prime = f\).
+Since \(g^\prime\) lies above \(v\), for each \(k \in K\) we have
+\begin{equation*}
+g^\prime(k) = v(k) = g(k).
+\end{equation*}
+Furthermore, since the morphism assignment of \(\overline{u}\) is the identity on each hom-set, for each morphism
+\(h : k \to k^\prime\) in \(\cat{E}\) we have
+\begin{equation*}
+g^\prime(h) = \overline{u}(g^\prime(h)) = f(h) = g(h).
+\end{equation*}
+Hence \(g^\prime = g\).
+
+This establishes that \(\overline{u}\) is Cartesian.
+Since \(I\), \(\cat{C}\), and \(u\) were arbitrary, the object functor
+\(\Cat \to \Sets\) is a fibration.
+\end{solution}
