@@ -17,9 +17,38 @@ the composition of two weak Cartesian morphisms is again weak Cartesian.
 The conclusion of \exref{1}{1}{6} appears in the literature in, e.g., \cite[Proposition~8.1.7]{MR1313497} and \cite[Proposition~2.5]{MR0213413}.
 \end{remark}
 
+\begin{lemma}\label{lemma:1.1.6:weak-cartesian-lift-uniqueness}
+    Suppose \(\cat{E}\) is a displayed category over \(\cat{B}\), \(u : I \to J\) a morphism in \(\cat{B}\), and \(f : X \to Y\) and \(f^\prime : X^\prime \to Y\) weak Cartesian morphisms in \(\cat{E}\) over \(u\).
+    Then there exists a unique isomorphism \(\varphi : X \to X^\prime\) in \(\cat{E}\) over \(\id{I} : I \to I\) in \(\cat{B}\) such that \(f^\prime \circ \varphi = f\).\footnote{Compare~\cite[Proposition~1.1.4]{MR1674451} and~\expartref{1}{1}{1}{i}.}
+\end{lemma}
+
+\begin{proof}
+Since \(f^\prime\) is weak Cartesian and \(f\) is another morphism into \(Y\) over \(u\), there exists a unique vertical morphism \(\varphi : X \to X^\prime\) in \(\cat{E}\) over \(I\) such that \(f = f^\prime \circ \varphi\).
+Similarly, there exists a unique morphism \(\psi : X^\prime \to X\) in \(\cat{E}\) over \(I\) such that \(f^\prime = f \circ \psi\).
+Moreover, both \(\id{X^\prime}\) and \(\varphi \circ \psi\) are morphisms in \(\cat{E}\) over \(I\) whose composition with \(f^\prime\) is \(f^\prime\) itself, since
+\begin{equation*}
+f^\prime \circ \varphi \circ \psi = f \circ \psi = f^\prime.
+\end{equation*}
+Thus, since \(f^\prime\) is weak Cartesian, \(\varphi \circ \psi = \id{X^\prime}\).
+By symmetry, \(\psi \circ \varphi = \id{X}\), and hence \(\varphi\) is an isomorphism.
+\end{proof}
+
+\begin{lemma}\label{lemma:1.1.6:weak-cartesian-in-fibration-is-cartesian}
+    Suppose \(p : \cat{E} \to \cat{B}\) is a fibration.
+    Then every weak Cartesian morphism in \(\cat{E}\) is Cartesian.\footnote{This is~\cite[Lemma~8.1.6]{MR1313497}.}
+\end{lemma}
+
+\begin{proof}
+Take a weak Cartesian morphism \(f : X \to Y\) in \(\cat{E}\) above \(u : I \to J\) in \(\cat{B}\).
+Since \(p\) is a fibration, also take a Cartesian lift \(f^\prime : X^\prime \to Y\) in \(\cat{E}\) of \(u\).
+Then \(f^\prime\) is also weak Cartesian, and by~\Cref{lemma:1.1.6:weak-cartesian-lift-uniqueness}, there exists a unique vertical isomorphism \(\varphi : X \to X^\prime\) in \(\cat{E}\) over \(I\) such that \(f^\prime \circ \varphi = f\).
+Since \(\varphi\) is Cartesian by~\expartref{1}{1}{4}{i}, the composite \(f = f^\prime \circ \varphi\) is Cartesian by~\expartref{1}{1}{4}{ii}.
+\end{proof}
+
 \begin{solution}
 (\(\Longrightarrow\))
-Since every Cartesian morphism is weak Cartesian and compositions of Cartesian morphisms are Cartesian by \expartref{1}{1}{4}{ii}, every fibration satisfies \ref{ex:1.1.6.a} and \ref{ex:1.1.6.b}.
+Observe that every Cartesian morphism is weak Cartesian, so~\ref{ex:1.1.6.a} automatically holds for a fibration.
+Moreover, in a fibration, every weak Cartesian morphism is Cartesian by~\Cref{lemma:1.1.6:weak-cartesian-in-fibration-is-cartesian} and compositions of Cartesian morphisms are Cartesian (and hence weak Cartesian) by~\expartref{1}{1}{4}{ii}, so~\ref{ex:1.1.6.b} holds for a fibration.
 
 (\(\Longleftarrow\))
 Conversely, suppose \ref{ex:1.1.6.a} and \ref{ex:1.1.6.b} hold.
