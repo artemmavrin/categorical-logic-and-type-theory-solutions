@@ -144,7 +144,7 @@ K \arrow[rd, "v"{below left}] \\
 By the universal property of the initial topology \cite[Chapter~I, \S~2, no.~3, Proposition~4]{BourbakiGeneralTopologyI}, \(v\) is continuous from \(Z\) to \(Y\) if and only if \(u \circ v\) is continuous from \(Z\) to \(X\).
 The latter holds since \(p(f) = u \circ v\).
 Hence there is a morphism \(g : Z \to Y\) in \(\Sp\) lying above \(v\).
-Moreover, \(\overline{u} \circ g = f\), since both are morphisms \(Z \to X\) lying above \(u \circ v\), as in the following diagram.
+Moreover, \(\overline{u} \circ g = f\), since \(p\) is faithful and both are morphisms \(Z \to X\) lying above \(u \circ v\), as in the following diagram.
 \begin{equation*}
 \begin{tikzcd}[row sep=small]
 Z \arrow[rrd, bend left, "f"]
@@ -156,7 +156,7 @@ K \arrow[rd, "v"{below left}] \\
 \arrow[from=uul, to=l, -Triangle, crossing over]
 \end{tikzcd}
 \end{equation*}
-Since \(p\) is faithful, \(g\) is the unique morphism \(Z \to Y\) lying above \(v\).
+Again since \(p\) is faithful, \(g\) is the unique morphism \(Z \to Y\) lying above \(v\).
 
 This establishes that \(\overline{u}\) is Cartesian.
 Since \(I\), \(X\), and \(u\) were arbitrary, the forgetful functor \(\Sp \to \Sets\) is a fibration.
