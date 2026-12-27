@@ -10,6 +10,8 @@
 \NewDocumentCommand{\@argumentSlot}{m}{\ifblank{#1}{\mathord{-}}{#1}}
 \DeclarePairedDelimiterX\Parens[1]\lparen\rparen{\@argumentSlot{#1}}
 \DeclarePairedDelimiterX\Pair[2]\lparen\rparen{\@argumentSlot{#1},\@argumentSlot{#2}}
+% Coded pairs of natural numbers (for pairings of morphisms, use \Pairing)
+\DeclarePairedDelimiterX\AnglePair[2]\langle\rangle{\@argumentSlot{#1},\@argumentSlot{#2}}
 \DeclarePairedDelimiterX\Triple[3]\lparen\rparen{\@argumentSlot{#1},\@argumentSlot{#2},\@argumentSlot{#3}}
 \DeclarePairedDelimiterXPP\IndexedFamily[2]{}\lparen\rparen{_{#1}}{#2}
 \DeclarePairedDelimiter\Tuple{\langle}{\rangle}
@@ -37,6 +39,7 @@
 \DeclarePairedDelimiterXPP\Hom[3]{#1}\lparen\rparen{}{\@argumentSlot{#2},\@argumentSlot{#3}}
 \DeclareMathOperator{\cod}{cod}
 \DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\ev}{ev}
 \NewDocumentCommand{\id}{+m}{\operatorname{id}\ifblank{#1}{}{_{#1}}}
 \NewDocumentCommand{\op}{+m}{{#1}^{\mathrm{op}}}
 
