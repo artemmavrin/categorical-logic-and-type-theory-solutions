@@ -12,12 +12,8 @@ on:
 
 jobs:
   claude-review:
-    # Optional: Filter by PR author
-    # if: |
-    #   github.event.pull_request.user.login == 'external-contributor' ||
-    #   github.event.pull_request.user.login == 'new-developer' ||
-    #   github.event.pull_request.author_association == 'FIRST_TIME_CONTRIBUTOR'
-
+    # Dependabot runs cannot read Actions secrets, and the action rejects bots.
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -27,7 +23,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 1
 
@@ -36,10 +32,26 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          plugin_marketplaces: 'https://github.com/anthropics/claude-code.git'
-          plugins: 'code-review@claude-code-plugins'
-          prompt: '/code-review:code-review --comment ${{ github.repository }}/pull/${{ github.event.pull_request.number }}'
-          claude_args: '--allowedTools "mcp__github_inline_comment__create_inline_comment"'
+          prompt: |
+            Review pull request #${{ github.event.pull_request.number }} in ${{ github.repository }}.
+
+            Read AGENTS.md first and follow it, especially "Mathematical authorship"
+            and "Reviews and pull requests", including the mathematical review checklist.
+
+            - Review only the changes in this pull request. Do not modify files.
+            - Post each finding as an inline comment on the relevant line. For
+              mathematics, identify the unsupported step, explain why it matters and
+              state what remains to be established.
+            - Never supply a proof, a missing proof step or a solution, whether in
+              comments or in suggestion blocks. Use suggestion blocks only for LaTeX
+              syntax, prose or configuration fixes that preserve mathematical meaning.
+            - Read the existing comments first and do not repeat earlier findings. Use
+              `gh pr view --comments` and, for inline comments, exactly
+              `gh api repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/comments --paginate`.
+            - Finish with one short summary comment using `gh pr comment`. State what
+              you checked and what you could not verify. Do not claim that a proof is
+              correct merely because you found no problems.
+          claude_args: |
+            --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr diff:*),Bash(gh pr view:*),Bash(gh pr comment:*),Bash(gh api repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/comments --paginate)"
           # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md
           # or https://code.claude.com/docs/en/cli-reference for available options
-
