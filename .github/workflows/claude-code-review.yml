@@ -37,6 +37,7 @@ jobs:
 
             Read AGENTS.md first and follow it, especially "Mathematical authorship"
             and "Reviews and pull requests", including the mathematical review checklist.
+            Pass these requirements to any subagent you use.
 
             - Review only the changes in this pull request. Do not modify files.
             - Post each finding as an inline comment on the relevant line. For
