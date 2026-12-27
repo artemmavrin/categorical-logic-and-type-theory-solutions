@@ -3,7 +3,7 @@ Notice that for \(R \in \PER\), the ``global sections'' or ``global elements'' h
 And also that all homsets in \(\PER\) and in \(\omegaSets\) are countable.
 \end{exercise}
 
-\begin{proof}
+\begin{solution}
 First, fix \(R \in \PER\). For a terminal object \(1\) in \(\PER\), choose \(1 = \SetOf{\Pair{0}{0}}\), and denote \(\NN / 1 = \SetOf{\EquivalenceClass{1}{0}} = *\).
 Define \(\varphi : \Hom{\PER}{1}{R} \to \NN / R\) by
 \begin{equation*}
@@ -12,10 +12,10 @@ Define \(\varphi : \Hom{\PER}{1}{R} \to \NN / R\) by
 \end{equation*}
 Then \(\varphi\) is injective (since \(\EquivalenceClass{1}{0}\) is the only element of \(*\)).
 Moreover, take an equivalence class \(\EquivalenceClass{R}{n} \in \NN / R\) for some \(n \in \Carrier{R}\).
-Let \(e \in \NN\) be the code of the constant total recursive function \(\NN \to \NN\), \(\_ \mapsto n\).
+Let \(e \in \NN\) be a code of the constant total recursive function \(\NN \to \NN\), \(\_ \mapsto n\).
 Then define \(f : * \to \NN / R\) by \(f(\EquivalenceClass{1}{0}) = \EquivalenceClass{R}{n}\), and note that \(f\) is tracked by \(e\), so \(f \in \Hom{\PER}{1}{R}\).
 Then we have \(\varphi(f) = \EquivalenceClass{R}{n}\), so \(\varphi\) is surjective.
 Thus, \(\varphi\) is an isomorphism (in \(\Sets\)) between \(\Hom{\PER}{1}{R}\) and \(\NN / R\).
 
-Lastly, to see that all homsets in \(\PER\) and \(\omegaSets\) are countable, note that all the morphisms in these two categories are tracked by partial recursive functions, and there are only countably many partially recursive functions.
-\end{proof}
+Lastly, to see that all homsets in \(\PER\) and \(\omegaSets\) are countable, note that all the morphisms in these two categories are tracked by partial recursive functions, and there are only countably many partial recursive functions.
+\end{solution}

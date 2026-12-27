@@ -13,7 +13,7 @@ First, the fibres of \(\Vect \to \Fld\) are the categories of vector spaces over
 Next, we show that \(\Vect \to \Fld\) is a fibration.
 Let \(u : K \to L\) be a field homomorphism, and let \(\Triple{L}{V}{\cdot}\) be an object of \(\Vect\) over \(L\).
 Then we claim that \(\Pair{u}{\id{V}}\) is a Cartesian lift of \(u\).
-Indeed, suppose \(v : F \to K\) is another field homomorphism and \(\Pair{w}{g} : \Triple{F}{W}{\cdot} \to \Triple{L}{V}{\cdot}\) be a morphism in \(\Vect\) over \(u \circ v\) such that the following diagram commutes.
+Indeed, suppose \(v : F \to K\) is another field homomorphism and \(\Pair{w}{g} : \Triple{F}{W}{\cdot} \to \Triple{L}{V}{\cdot}\) is a morphism in \(\Vect\) over \(u \circ v\) such that the following diagram commutes.
 \begin{equation*}
 \begin{tikzcd}[row sep=small]
 \Triple{F}{W}{\cdot} \arrow[dd, -Triangle] \arrow[dr, dashed, "?"] \arrow[drr, bend left, "{\Pair{w}{g}}"] \\
@@ -22,7 +22,7 @@ F \arrow[dr, "v"] \\
 & K \arrow[r, "u"] & L
 \end{tikzcd}
 \end{equation*}
-The unique filler of the dashed ``\(?\)'' morphism in this diagram is \(? = \Pair{v}{g}\), so \(\Pair{u}{\id{V}}\) is Cartesian, and hence \(\Vect \to \Fld\) is Cartesian.
+The unique filler of the dashed ``\(?\)'' morphism in this diagram is \(? = \Pair{v}{g}\), so \(\Pair{u}{\id{V}}\) is Cartesian, and hence \(\Vect \to \Fld\) is a fibration.
 
 Finally, we claim that a morphism \(\Pair{u}{f} : \Triple{K}{V}{\cdot} \to \Triple{L}{W}{\cdot}\) is Cartesian if and only if \(f : V \to W\) is an abelian group isomorphism.
 To show that abelian group isomorphisms induce Cartesian morphisms, mimic the proof above that showed that \(\Pair{u}{\id{V}}\) is a Cartesian lift of \(u : K \to L\) whenever \(\Triple{L}{V}{\cdot}\) is an object in \(\Vect\) above \(L\).

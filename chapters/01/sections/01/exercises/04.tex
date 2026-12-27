@@ -48,7 +48,7 @@ Therefore \(f\) is Cartesian.
 \end{partsolution}
 
 \begin{remark}
-The conclusion of \expartref{1}{1}{4}{ii} appears in the literature in, e.g., \cite[Lemma~8.1.4(i)]{MR1313497}
+The conclusion of \expartref{1}{1}{4}{ii} appears in the literature in, e.g., \cite[Lemma~8.1.4(i)]{MR1313497}.
 \end{remark}
 
 \begin{partsolution}{ii}
@@ -117,7 +117,7 @@ L \arrow[rd, "w"] \\
 \end{tikzcd}
 \end{equation*}
 But then \(g \circ h : W \to Z\) is a morphism in \(\cat{E}\) above \(v \circ u \circ w\), so since \(g \circ f\) is Cartesian, there exists a unique morphism \(h^\prime : W \to X\) in \(\cat{E}\) over \(w\) such that \(g \circ h = g \circ f \circ h^\prime\).
-Since \(g\) is Cartesian, \expartref{1}{1}{1}{i} implies that \(h = f \circ h^\prime\).
+Since \(g\) is Cartesian, \expartref{1}{1}{1}{ii} implies that \(h = f \circ h^\prime\).
 Moreover, suppose \(i : W \to X\) is another morphism above \(w\) such that \(h = f \circ i\).
 Then \(g \circ h = g \circ f \circ i\), so the uniqueness of \(h^\prime\) arising from \(g \circ f\) being Cartesian implies that \(i = h^\prime\).
 Thus, \(f\) is Cartesian.
@@ -128,7 +128,7 @@ Let \(p : \cat{E} \to \cat{B}\) be a fibration; we will show that \(\FibrationOf
 Consider a morphism \(u : I \to J\) in \(\cat{B}\) and an object \(Y\) in \(\cat{E}\) over \(J\).
 Since \(p\) is a fibration, there exists a \(p\)-Cartesian morphism \(f : X \to Y\) in \(\cat{E}\) over \(u\).
 We claim that \(f\) is \(\FibrationOfObjects{p}\)-Cartesian as well.
-Indeed, suppose there is a morphism \(v : K \to I\) in \(\cat{B}\) and a \(p\)-Cartesian morphism \(h : Z \to Y\) in \(\cat{E}\) over \(u \circ v\).
+Indeed, suppose there is a morphism \(v : K \to I\) in \(\cat{B}\) and a \(p\)-Cartesian morphism \(g : Z \to Y\) in \(\cat{E}\) over \(u \circ v\).
 Since \(f\) is \(p\)-Cartesian, there exists a unique morphism \(h : Z \to X\) in \(\cat{E}\) over \(v\) such that \(g = f \circ h\).
 But now \partref{1}{1}{4}{iii} implies that \(h\) is \(p\)-Cartesian as well, so the entire diagram below is actually a diagram in the displayed category induced by \(\FibrationOfObjects{p} : \Cart(\cat{E}) \to \cat{B}\).
 \begin{equation*}

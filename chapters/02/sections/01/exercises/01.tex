@@ -45,7 +45,7 @@ M\Substitution*{\pi} &\coloneq M\Substitution*{\sfrac{v_1}{v_{\pi(1)}}, \ldots, 
 
 \begin{proof}
 Every permutation of finitely many items can be represented as a composition of zero or more adjacent transpositions\footnote{E.g., see \cite[Chapter~I, \S5, No.~7, Proposition~9]{BourbakiAlgebraI}.}, so we proceed by induction on the number of adjacent transpositions in such a representation.
-First, the composition of zero adjacent transpositions is the identity permutation, for which the conclusion holds vacuously.
+First, the composition of zero adjacent transpositions is the identity permutation, for which the conclusion holds trivially.
 Next, if \(\pi = \pi^\prime \circ \Permutation{i \mapsto i + 1, i + 1\mapsto i}\) for some \(i \in \SetOf{1, \ldots, n - 1}\), then we deduce by induction
 \begin{prooftree}
 \AxiomC{\(v_1 : \sigma_1, \ldots, v_n : \sigma_n \vdash M : \tau\)}
@@ -63,7 +63,7 @@ where, since \(\pi = \pi^\prime \circ \Permutation{i \mapsto i + 1, i + 1\mapsto
 and
 \begin{equation*}
 M\Substitution*{\pi^\prime}\Substitution*{\sfrac{v_i}{v_{i+1}},\sfrac{v_{i+1}}{v_i}}
-= M\Substitution*{\pi}
+= M\Substitution*{\pi}.
 \qedhere
 \end{equation*}
 \end{proof}
@@ -109,7 +109,7 @@ M\Substitution*{\pi}\Substitution*{\sfrac{v_{n+m+k-1}}{v_{n+m+k}}}\Substitution*
 
 \begin{lemma}[Generalized Contraction Rule]
 \label{lemma:ex:2.1.1:contraction}
-If \(\Gamma, \Delta, \Theta\) are contexts of lengths \(n\), \(m\), and \(k\), then the following structural rule is derivable\footnote{Recall that, by convention, context indexing begins at \(1\) in \cite{MR1674451}}.
+If \(\Gamma, \Delta, \Theta\) are contexts of lengths \(n\), \(m\), and \(k\), then the following structural rule is derivable\footnote{Recall that, by convention, context indexing begins at \(1\) in \cite{MR1674451}.}.
 \begin{prooftree}
 \Axiom$\Delta,\Gamma,\Gamma,\Theta\ \fCenter\vdash M : \tau$
 \RightLabel{(GC)}
@@ -119,7 +119,7 @@ If \(\Gamma, \Delta, \Theta\) are contexts of lengths \(n\), \(m\), and \(k\), t
 
 \begin{proof}
 Proceed by induction on the length of \(\Gamma\).
-If \(\Gamma\) is empty, then the conclusion is vacuously true.
+If \(\Gamma\) is empty, then the conclusion is trivially true.
 If \(\Gamma\) is non-empty with \(\Gamma = \Gamma^\prime, v_n : \sigma_n\), then apply \partref{2}{1}{1}{iii}, the permutation rule (\Cref{lemma:ex:2.1.1:permutation}), and induction to obtain the conclusion as follows.
 \begin{prooftree}
 \Axiom$\Delta, \Gamma, \Gamma, \Theta \ \fCenter\vdash M : \tau$

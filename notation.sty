@@ -40,7 +40,8 @@
 \DeclareMathOperator{\cod}{cod}
 \DeclareMathOperator{\dom}{dom}
 \DeclareMathOperator{\ev}{ev}
-\NewDocumentCommand{\id}{+m}{\operatorname{id}\ifblank{#1}{}{_{#1}}}
+% The extra group makes \id an ordinary atom, so that \circ is spaced evenly after it.
+\NewDocumentCommand{\id}{+m}{{\operatorname{id}\ifblank{#1}{}{_{#1}}}}
 \NewDocumentCommand{\op}{+m}{{#1}^{\mathrm{op}}}
 
 % Set-theoretic notation
