@@ -8,7 +8,7 @@ Show that also \(\PER\) is an LCCC.
 \end{exercise}
 
 \begin{notation}\label{notation:1.2.7:effective-pair-coding}
-    Let \(\AnglePair{}{} : \NN \times \NN \to \NN\) be an effective coding, and let \(\mathbf{p},\mathbf{p}^\prime : \NN \to \NN\) denote the recursive component projection maps corresponding to \(\AnglePair{}{}\).
+    Let \(\AnglePair{}{} : \NN \times \NN \to \NN\) be a recursive bijection, and let \(\mathbf{p},\mathbf{p}^\prime : \NN \to \NN\) denote the recursive component projection maps corresponding to \(\AnglePair{}{}\).
     That is,
     \[
         \begin{aligned}
@@ -383,18 +383,21 @@ Moreover, we claim that each \(\varphi_x\) is a morphism
 \]
 in \(\omegaSets\).
 Indeed, let \(e_q \in \NN\) be a code tracking \(q\).
-Then for each \(x \in X\) and \(m \in E_X(x)\), the code
+By Kleene's \(s\)-\(m\)-\(n\) theorem (\cite[\S2, p.~153]{Kleene1938}; textbook accounts in, e.g.,~\cite[Chapter~4, Theorem~4.3]{MR572788} or~\cite[\S1.8, Theorem~V]{MR886890}), there is a total recursive function
 \[
-    d_m \coloneqq
-    \Lambda n . e_q \cdot \AnglePair{m}{n}
+    \begin{aligned}
+    d &: \NN \to \NN, &
+    d(m) &\coloneqq \Lambda n . e_q \cdot \AnglePair{m}{n}.
+    \end{aligned}
 \]
-tracks \(\varphi_x\), since for all \(y \in Y_{k(x)}\) and \(n \in E_{Y_{k(x)}}(y) = E_Y(y)\) we have
+We claim that for each \(x \in X\) and \(m \in E_X(x)\), the code \(d(m)\) tracks \(\varphi_x\).
+Indeed, for all \(y \in Y_{k(x)}\) and \(n \in E_{Y_{k(x)}}(y) = E_Y(y)\) we have
 \[
     \AnglePair{m}{n} \in E_Q\Pair{x}{y},
 \]
 and therefore
 \[
-    d_m \cdot n
+    d(m) \cdot n
     = e_q \cdot \AnglePair{m}{n}
     \in E_Z(q\Pair{x}{y})
     = E_{Z_{k(x)}}(\varphi_x(y)).
@@ -408,17 +411,16 @@ Thus, by the definition of \(W\), we have a well-defined ordinary set function
     \widetilde{q}(x) &\coloneqq \Pair{k(x)}{\varphi_x}.
     \end{aligned}
 \]
-By Kleene's \(s\)-\(m\)-\(n\) theorem (\cite[\S2, p.~153]{Kleene1938}; textbook accounts in, e.g.,~\cite[Chapter~4, Theorem~4.3]{MR572788} or~\cite[\S1.8, Theorem~V]{MR886890}), we may choose the codes \(d_m\) so that \(m \mapsto d_m\) is total recursive.
 If \(e_k\) tracks \(k\), then \(\widetilde{q}\) is tracked by
 \[
     e_{\widetilde{q}} \coloneqq
-    \Lambda m . \AnglePair{e_k \cdot m}{d_m}.
+    \Lambda m . \AnglePair{e_k \cdot m}{d(m)}.
 \]
-Indeed, for each \(x \in X\) and \(m \in E_X(x)\), we have \(e_k \cdot m \in E(k(x))\) since \(e_k\) tracks \(k\), and \(d_m\) tracks \(\varphi_x\) by the preceding argument.
+Indeed, for each \(x \in X\) and \(m \in E_X(x)\), we have \(e_k \cdot m \in E(k(x))\) since \(e_k\) tracks \(k\), and \(d(m)\) tracks \(\varphi_x\) by the preceding argument.
 It follows that
 \[
     e_{\widetilde{q}} \cdot m
-    = \AnglePair{e_k \cdot m}{d_m}
+    = \AnglePair{e_k \cdot m}{d(m)}
     \in E_W\Pair{k(x)}{\varphi_x}
     = E_W(\widetilde{q}(x)).
 \]
