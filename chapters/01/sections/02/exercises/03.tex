@@ -7,7 +7,7 @@ Thus morphisms of pointed families preserve the points (\emph{i.e.} sections) of
 Prove that
 \begin{parts}
 \part
-if the category \(\cat{B}\) has pullbacks then the functor \(\cat{B}_{\bullet}^{\rightarrow}\) sending\\\(\Tuple*{\begin{pmatrix}\begin{tikzcd}[row sep=small] X \arrow[d, "\varphi"] \\ I\end{tikzcd}\end{pmatrix}, s}\) to the index set \(I\) is a fibration;
+if the category \(\cat{B}\) has pullbacks then the functor \(\cat{B}_{\bullet}^{\rightarrow} \to \cat{B}\) sending\\\(\Tuple*{\begin{pmatrix}\begin{tikzcd}[row sep=small] X \arrow[d, "\varphi"] \\ I\end{tikzcd}\end{pmatrix}, s}\) to the index object \(I\) is a fibration;
 \part
 for \(\cat{B} = \Sets\), there is an equivalence of categories \(\Fam(\Sets_{\bullet}) \xrightarrow{\simeq} \Sets_{\bullet}^{\rightarrow}\) like in Proposition~1.2.2, where \(\Sets_{\bullet}\) is the category of \textbf{pointed sets}: objects are sets containing a distinguished base point, morphisms are functions preserving such points.
 \end{parts}
@@ -118,7 +118,8 @@ in \(\cat{B}_{\bullet}^{\rightarrow}\) above \(u \circ v\).
 These data are summarized by the solid arrows in the following commutative diagram.
 \begin{equation}
 \label{eq:ex:1.2.3.i:cartesian}
-\begin{tikzcd}[row sep=small]
+% Between "small" and "normal": narrow enough for the equation number to fit beside the diagram.
+\begin{tikzcd}[row sep=small, column sep=1.8em]
 \Tuple*{
 \begin{pmatrix}
 \begin{tikzpicture}
@@ -174,7 +175,7 @@ Z \arrow[d, "\xi"]
 K \arrow[r, "v"]
 & I \arrow[r, "u"]
 & J
-\arrow[from=llu, to=u, crossing over, bend left, near end, "g"]
+\arrow[from=llu, to=u, bend left, near end, "g"]
 \arrow[from=luu, to=l, crossing over, bend right, "\id{I}"{left}]
 \end{tikzcd}
 \end{equation}
@@ -220,7 +221,7 @@ Z \arrow[d, "\xi"]
 K \arrow[r, "v"]
 & I \arrow[r, "u"]
 & J
-\arrow[from=llu, to=u, crossing over, bend left, near end, "g"]
+\arrow[from=llu, to=u, bend left, near end, "g"]
 \arrow[from=luu, to=l, crossing over, bend right, near end, "\id{I}"{below left}]
 \arrow[from=llu, to=ul, crossing over, "h"{below}]
 \end{tikzcd}
@@ -284,7 +285,7 @@ Y \arrow[d, "\psi"] \\ J
 Then we have
 \begin{equation*}
 G\Parens*{F\Parens*{\IndexedFamily*{i \in I}{X_i, x_i}}}
-= \IndexedFamily[\big]{i \in I}{\SetOf{i} \times X_i, x_i}
+= \IndexedFamily[\big]{i \in I}{\SetOf{i} \times X_i, \Pair{i}{x_i}}
 \cong \IndexedFamily*{i \in I}{X_i, x_i}
 \end{equation*}
 in \(\Fam(\Sets_{\bullet})\) and
@@ -312,5 +313,5 @@ X \arrow[d, "\varphi"] \\ I
 }
 \end{align*}
 in \(\Sets_{\bullet}^{\rightarrow}\).
-We omit the proofs of the  naturality of these isomorphisms, and conclude that \(G \circ F \cong \id{\Fam(\Sets_{\bullet})}\) and \(F \circ G \cong \id{\Sets_{\bullet}^{\rightarrow}}\), and that, in particular, there is an equivalence of categories \(F : \Fam(\Sets_{\bullet}) \xrightarrow{\simeq} \Sets_{\bullet}^{\rightarrow}\)
+We omit the proofs of the naturality of these isomorphisms, and conclude that \(G \circ F \cong \id{\Fam(\Sets_{\bullet})}\) and \(F \circ G \cong \id{\Sets_{\bullet}^{\rightarrow}}\), and that, in particular, there is an equivalence of categories \(F : \Fam(\Sets_{\bullet}) \xrightarrow{\simeq} \Sets_{\bullet}^{\rightarrow}\).
 \end{partsolution}

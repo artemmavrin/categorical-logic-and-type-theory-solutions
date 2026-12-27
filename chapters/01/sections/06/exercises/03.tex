@@ -31,7 +31,7 @@ The category \(\Sign^\prime\) has
 \item[objects]
 Pairs \(\Sigma = \Tuple{T, \mathcal{F}}\), where \(T\) is an ordinary set of \textbf{basic types} and
 \begin{equation*}
-\mathcal{F} : X \to T^* \times T,
+\mathcal{F} : X \to T^* \times T
 \end{equation*}
 is a ``display-indexed'' family of function symbols with total space \(X\).
 If \(f \in X\) and \(\mathcal{F}(f) = \Tuple*{\Tuple*{\sigma_0,\ldots,\sigma_{n-1}},\sigma_n} \in T^* \times T\), then \(f\) is a function symbol with \(n\) inputs of types \(\sigma_0, \ldots, \sigma_{n-1}\) and an output of type \(\sigma_n\); this is written
@@ -45,7 +45,7 @@ Given signatures \(\Sigma = \Tuple{T, \mathcal{F}}\) and \(\Sigma^\prime = \Tupl
 \mathcal{F} &: X \to T^* \times T, &
 \mathcal{G} &: Y \to S^* \times S,
 \end{align*}
-a morphism from \(\Sigma\) to \(\Sigma^\prime\) is a pair \(\Tuple{u, \varphi}\) where \(u : T \to S\) and \(\varphi : X \to Y\) are functions such that the following diagram commutes
+a morphism from \(\Sigma\) to \(\Sigma^\prime\) is a pair \(\Tuple{u, \varphi}\) where \(u : T \to S\) and \(\varphi : X \to Y\) are functions such that the following diagram commutes.
 \begin{equation*}
 \begin{tikzcd}
 X \arrow[r, "\varphi"] \arrow[d, "\mathcal{F}"{left}]
@@ -57,7 +57,7 @@ T^* \times T \arrow[r, "u^* \times u"]
 That is, if \(f \in X\) with \(f : \sigma_0,\,\ldots,\,\sigma_{n-1}\to\sigma_n\) (in \(\Sigma\)), then
 \begin{align*}
 \varphi(f) &: u(\sigma_0),\, \ldots,\, u(\sigma_{n-1}) \to u(\sigma_n)
-&&\text{(in \(\Sigma^\prime\))}
+&&\text{(in \(\Sigma^\prime\)).}
 \qedhere
 \end{align*}
 \end{description}

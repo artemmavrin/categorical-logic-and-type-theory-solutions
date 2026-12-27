@@ -8,7 +8,7 @@ Show that
 = \Interpretation*{M}_{\rho(x \mapsto \Interpretation*{N}_\rho)}.
 \end{equation*}
 \part
-Let \(\Pair*{\Parens*{B_\sigma}}{\Interpretation{}}\) be another \(\Sigma\)-model and \(H_\sigma : A_\sigma \to B_\sigma\) be a morphism of \(\Sigma\)-models (\emph{i.e.} a morphism in the fibre of \(\SModel\) over \(\Sigma\)).
+Let \(\Pair*{\Parens*{B_\sigma}}{\Interpretation{}}\) be another \(\Sigma\)-model and \(\Parens*{H_\sigma : A_\sigma \to B_\sigma}\) be a morphism of \(\Sigma\)-models (\emph{i.e.} a morphism in the fibre of \(\SModel\) over \(\Sigma\)).
 Show that
 \begin{equation*}
 H\Parens*{\Interpretation*{M}_\rho}
@@ -31,7 +31,7 @@ First, for \(\tau\in T\), \(x, y \in X_\tau\), and \(N \in \Terms_\tau(X)\),
 \Interpretation*{N}_\rho^\tau & \text{if \(y = x\)} \\
 \rho_\tau(y) & \text{otherwise}
 \end{cases} \\
-&= \rho_\tau(x \mapsto \Interpretation*{N}_\rho^\tau)(y) \\
+&= \rho(x \mapsto \Interpretation*{N}_\rho^\tau)_\tau(y) \\
 &=\Interpretation*{y}_{\rho(x \mapsto \Interpretation*{N}_\rho^\tau)}^\tau.
 \end{align*}
 Next, if \(\tau_0,\ldots,\tau_n\in T\), \(M_0 \in \Terms_{\tau_0}(X), \ldots, M_{n-1} \in \Terms_{\tau_{n-1}}(X)\), and \(F : \tau_0,\,\ldots,\,\tau_{n-1} \to \tau_n\) is a function symbol in \(\Sigma\), then, by induction,

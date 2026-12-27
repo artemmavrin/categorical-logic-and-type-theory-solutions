@@ -14,24 +14,24 @@ the composition of two weak Cartesian morphisms is again weak Cartesian.
 \end{exercise}
 
 \begin{remark}
-The conclusion of \exref{1}{1}{6} appears in the literature in, e.g.,  \cite[Proposition~8.1.7]{MR1313497} and \cite[Proposition~2.5]{MR0213413}.
+The conclusion of \exref{1}{1}{6} appears in the literature in, e.g., \cite[Proposition~8.1.7]{MR1313497} and \cite[Proposition~2.5]{MR0213413}.
 \end{remark}
 
 \begin{solution}
 (\(\Longrightarrow\))
 Since every Cartesian morphism is weak Cartesian and compositions of Cartesian morphisms are Cartesian by \expartref{1}{1}{4}{ii}, every fibration satisfies \ref{ex:1.1.6.a} and \ref{ex:1.1.6.b}.
 
-(\(\Longrightarrow\))
+(\(\Longleftarrow\))
 Conversely, suppose \ref{ex:1.1.6.a} and \ref{ex:1.1.6.b} hold.
 Let \(u : I \to J\) be a morphism in \(\cat{B}\), and let \(Y\) be an object in \(\cat{E}\) above \(J\).
 By \ref{ex:1.1.6.a}, let \(f : X \to Y\) be a weak Cartesian lift of \(u\) in \(\cat{E}\).
 Consider another morphism \(v : K \to I\) in \(\cat{B}\) and a morphism \(g : Z \to Y\) in \(\cat{E}\) over \(u \circ v\).
-By \ref{ex:1.1.6.a}, choose a weak Cartesian lift \(p : W \to X\) in \(\cat{E}\) of \(v\).
-Now \(f \circ p\) is weak Cartesian over \(u \circ v\) by \ref{ex:1.1.6.b}, so there exists a unique vertical morphism \(q : Z \to W\) over \(K\) such that the following diagram commutes.
+By \ref{ex:1.1.6.a}, choose a weak Cartesian lift \(r : W \to X\) in \(\cat{E}\) of \(v\).
+Now \(f \circ r\) is weak Cartesian over \(u \circ v\) by \ref{ex:1.1.6.b}, so there exists a unique vertical morphism \(q : Z \to W\) over \(K\) such that the following diagram commutes.
 \begin{equation*}
 \begin{tikzcd}[row sep=small]
 Z \arrow[rd, dashed, "q"] \arrow[rrrd, bend left, "g"] \arrow[dd, -Triangle] \\
-& W \arrow[r, "p"] & X \arrow[r, "f"] & Y \\
+& W \arrow[r, "r"] & X \arrow[r, "f"] & Y \\
 K \arrow[rd, equal] \\
 & K \arrow[r, "v"] & I \arrow[r, "u"] & J
 \arrow[from=uull, to=ll, -Triangle, crossing over]
@@ -42,7 +42,7 @@ K \arrow[rd, equal] \\
 In particular, the following diagram commutes.
 \begin{equation*}
 \begin{tikzcd}[row sep=small]
-Z \arrow[rd, "p \circ q"] \arrow[rrd, bend left, "g"] \arrow[dd, -Triangle] \\
+Z \arrow[rd, "r \circ q"] \arrow[rrd, bend left, "g"] \arrow[dd, -Triangle] \\
 & X \arrow[r, "f"] & Y \\
 K \arrow[rd, "v"] \\
 & I \arrow[r, "u"] & J
@@ -50,12 +50,12 @@ K \arrow[rd, "v"] \\
 \arrow[from=uu, -Triangle, crossing over]
 \end{tikzcd}
 \end{equation*}
-It remains to show that if \(h : Z \to X\) is another morphism in \(\cat{E}\) above \(v\) such that \(g = f \circ h\), then \(h = p \circ q\).
-In this case, since \(p\) is weak Cartesian, we can find a unique vertical morphism \(q^\prime : Z \to W\) over \(K\) such that \(h = p \circ q^\prime\).
+It remains to show that if \(h : Z \to X\) is another morphism in \(\cat{E}\) above \(v\) such that \(g = f \circ h\), then \(h = r \circ q\).
+In this case, since \(r\) is weak Cartesian, we can find a unique vertical morphism \(q^\prime : Z \to W\) over \(K\) such that \(h = r \circ q^\prime\).
 \begin{equation*}
 \begin{tikzcd}[row sep=small]
 Z \arrow[rd, dashed, "q^\prime"] \arrow[rrd, bend left, near end, "h"] \arrow[rrrd, bend left, "g"] \arrow[dd, -Triangle] \\
-& W \arrow[r, "p"] & X \arrow[r, "f"] & Y \\
+& W \arrow[r, "r"] & X \arrow[r, "f"] & Y \\
 K \arrow[rd, equal] \\
 & K \arrow[r, "v"] & I \arrow[r, "u"] & J
 \arrow[from=uull, to=ll, -Triangle, crossing over]
@@ -63,6 +63,6 @@ K \arrow[rd, equal] \\
 \arrow[from=uu, -Triangle, crossing over]
 \end{tikzcd}
 \end{equation*}
-In particular, \(g = f \circ p \circ q^\prime\), so the uniqueness of \(q\) implies that \(q^\prime = q\), and hence \(h = p \circ q\).
+In particular, \(g = f \circ r \circ q^\prime\), so the uniqueness of \(q\) implies that \(q^\prime = q\), and hence \(h = r \circ q\).
 Thus, \(f\) is a Cartesian lift of \(u\), so \(p\) is a fibration.
 \end{solution}

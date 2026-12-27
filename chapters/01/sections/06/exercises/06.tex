@@ -22,14 +22,14 @@ Verify that an interpretation \(\Interpretation{}_\rho^\tau : \Terms_\tau(X) \to
 \begin{partsolution}{i}
 We will define a ``term model'' functor
 \begin{equation*}
-\Terms : \Sets^T \to \SModel(\Sigma)
+\Terms : \Sets^T \to \SModel(\Sigma).
 \end{equation*}
 First, consider the following ``pre-functorial'' data (assignments of objects and morphisms in \(\Sets^T\) to objects and morphisms in \(\SModel(\Sigma)\)).
 \begin{description}
 \item[objects]
 For a \(T\)-indexed family of sets \(X = \IndexedFamily{\sigma \in T}{X_\sigma}\) (viewed as a set of variables for each of the basic types in \(T\)),
 \begin{align*}
-X \mapsto & \Pair*{\IndexedFamily*{\tau \in T}{\Terms_\tau(X)}}{\Interpretation{}_X} \\
+X &\mapsto \Pair*{\IndexedFamily*{\tau \in T}{\Terms_\tau(X)}}{\Interpretation{}_X} \\
 &= \text{the \textbf{term model} of \(\Sigma\) with variables from \(X\)}.
 \end{align*}
 That is, the right-hand side is the model of \(\Sigma\) whose \textbf{carrier sets} are \(\IndexedFamily*{\tau \in T}{\Terms_\tau(X)}\) and whose \textbf{interpretation function} \(\Interpretation{}_X\) is given, for a function symbol \(F : \tau_0,\,\ldots,\,\tau_{n-1} \to \tau_n\) in \(\Sigma\), by
@@ -43,7 +43,7 @@ For a morphism \(f = \IndexedFamily*{\sigma \in T}{f_\sigma : X_\sigma \to Y_\si
 f \mapsto \Interpretation{}_f : \Pair*{\IndexedFamily*{\tau \in T}{\Terms_\tau(X)}}{\Interpretation{}_X} \to \Pair*{\IndexedFamily*{\tau \in T}{\Terms_\tau(Y)}}{\Interpretation{}_Y}
 \end{equation*}
 defined as follows.
-Viewing \(X\) as a set of variables used to interpret the term model \(\Pair*{\IndexedFamily*{\tau \in T}{\Terms_\tau(Y)}}{\Interpretation{}_Y}\), define a \textbf{valuation}
+Viewing \(X\) as a family of sets of variables to be interpreted in the term model \(\Pair*{\IndexedFamily*{\tau \in T}{\Terms_\tau(Y)}}{\Interpretation{}_Y}\), define a \textbf{valuation}
 \begin{align*}
 \rho(f) &\coloneq \IndexedFamily*{\sigma \in T}{\rho_\sigma(f) : X_\sigma \to \Terms_\sigma(Y)} \\
 \rho_\sigma(f) &\coloneq x \mapsto f_\sigma(x) \qquad\text{(as a term in \(\Terms_\sigma(Y)\))}.

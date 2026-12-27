@@ -103,13 +103,13 @@ K \arrow[r, "v"] \arrow[d, "\varphi"] & I \arrow[r, "u"] \arrow[d, "\psi \circ u
 Z \arrow[r, dashed, "?"] \arrow[rr, bend right, "g"{below}] & Y \arrow[r, equal] & Y
 \end{tikzcd}
 \end{equation*}
-It becomes evident that the unique morphism that fills in the dashed ``\(?\)'' arrow in \eqref{eq:ex:1.1.1.8(ii):situation} to makes the diagram commute is \(? = \Pair{g}{v}\).
+It becomes evident that the unique morphism that fills in the dashed ``\(?\)'' arrow in \eqref{eq:ex:1.1.1.8(ii):situation} to make the diagram commute is \(? = \Pair{g}{v}\).
 Thus, \eqref{eq:ex:1.1.1.8(ii):lift candidate} is a Cartesian lift of \(u\), and hence \(\dom : \cat{B}^{\rightarrow} \to \cat{B}\) is a fibration.
 \end{partsolution}
 
 \begin{partsolution}{iii}
 The same proof as in \partref{1}{1}{8}{ii} applies here as well.
-Explicitly, fix an object \(I\) in \(\cat{B}\), let \(u : X \to Y\) be a morphism in \(\cat{B}\), and let \(\begin{pmatrix}\begin{tikzcd}[row sep=small] Y \arrow[d, "\psi"] \\ I\end{tikzcd}\end{pmatrix}\) in \(\cat{B} / I\) over \(Y\) relative to the functor \(\dom_I : \cat{B} / I \to \cat{B}\).
+Explicitly, fix an object \(I\) in \(\cat{B}\), let \(u : X \to Y\) be a morphism in \(\cat{B}\), and let \(\begin{pmatrix}\begin{tikzcd}[row sep=small] Y \arrow[d, "\psi"] \\ I\end{tikzcd}\end{pmatrix}\) be an object in \(\cat{B} / I\) over \(Y\) relative to the functor \(\dom_I : \cat{B} / I \to \cat{B}\).
 Then a straightforward modification of the proof of \partref{1}{1}{8}{ii} shows that
 \begin{align*}
 \begin{tikzcd}[ampersand replacement=\&,]
@@ -132,7 +132,7 @@ Then a straightforward modification of the proof of \partref{1}{1}{8}{ii} shows 
 \end{tikzcd}&& \text{i.e.,}
 &&
 \begin{tikzcd}[ampersand replacement=\&, column sep=small]
-X \arrow[rr, "u"] \arrow[dr, "\psi \circ u"{below left}] \& \& J \arrow[dl, "\psi"] \\
+X \arrow[rr, "u"] \arrow[dr, "\psi \circ u"{below left}] \& \& Y \arrow[dl, "\psi"] \\
 \& I
 \end{tikzcd}
 \end{align*}
