@@ -1,0 +1,149 @@
+\begin{exercise}~ %
+\begin{parts}
+\part
+Prove that the unit \(\eta_{\Pair{X}{E}}\) of the reflection \(\PER \leftrightarrows \omegaSets\) at \(\Pair{X}{E} \in \omegaSets\) is an isomorphism if and only if the existence predicate \(E : X \to P\NN\) has disjoint images (\emph{i.e.}~satisfies \(E(x) \cap E(y) \neq \emptyset \;\Rightarrow\; x = y\)).
+
+Conclude that \(\PER\) is equivalent to the full subcategory of \(\omegaSets\) on these objects with such disjoint images.
+These \(\omega\)-sets are also called \textbf{modest sets} (after D.~Scott).
+In this situation the existence predicate \(E : X \to P\NN\) may equivalently be described via a surjective function \(U \twoheadrightarrow X\), where \(U \subseteq \NN\) (\emph{i.e.}~via a subquotient of \(\NN\)), see \emph{e.g.}~[143, Definition~1.1].\footnote{This is the definition in~\cite[Section~1.1, p.~141]{MR972520}.}
+\part
+In view of~\partref{1}{2}{9}{i}, describe the reflector \(\mathbf{r} : \omegaSets \to \PER\) as `forcing images to be disjoint', by taking a suitable quotient
+\begin{equation*}
+    \Parens{X \to P\NN} \mapsto \Parens{X/{\sim} \to P\NN}.
+\end{equation*}
+\end{parts}
+\end{exercise}
+
+\begin{remark}\label{remark:1.2.9:omega-sets-reflection-in-PER}
+Recall from~\cite[Proposition~1.2.7]{MR1674451} and the preceding discussion that the reflection \(\PER \leftrightarrows \omegaSets\) consists of functors
+\begin{equation*}
+\begin{tikzcd}[column sep=huge]
+\PER \arrow[r, hookrightarrow, "\NN / \Parens{}"{below}] & \omegaSets \arrow[l, bend right, "\mathbf{r}"{above}]
+\end{tikzcd}
+\qquad\text{with}\qquad
+\mathbf{r} \dashv \NN / \Parens{}.
+\end{equation*}
+The full and faithful inclusion \(\NN / \Parens{}\) sends a PER \(R\) to the \(\omega\)-set \(\Pair{\NN / R}{\in}\) and is the identity on morphisms.
+The reflector \(\mathbf{r}\) sends an \(\omega\)-set \(\Pair{X}{E}\) to the PER
+\begin{equation*}
+\mathbf{r}\Pair{X}{E} \coloneqq \SetOf*{\Pair{m}{m^\prime} \SuchThat \exists x, x^\prime \in X.\, m \in E(x) \text{ and } m^\prime \in E(x^\prime) \text{ and } x \sim x^\prime},
+\end{equation*}
+where \(\sim\) is the transitive closure of the relation \(\smile\) on \(X\) given by
+\begin{equation*}
+x \smile x^\prime \Leftrightarrow E(x) \cap E(x^\prime) \neq \emptyset.
+\end{equation*}
+The adjunction is given by the bijective correspondence
+\begin{prooftree}
+\AxiomC{\(\mathbf{r}\Pair{X}{E} \xrightarrow{\;f\;} R \quad \text{in } \PER\)}
+\doubleLine
+\UnaryInfC{\(\Pair{X}{E} \xrightarrow[\;g\;]{} \Pair{\NN / R}{\in} \quad \text{in } \omegaSets\)}
+\end{prooftree}
+whose transposes \(f^\vee : \Pair{X}{E} \to \Pair{\NN / R}{\in}\) and \(g^\wedge : \mathbf{r}\Pair{X}{E} \to R\) are
+\begin{align*}
+f^\vee(x) &\coloneqq f\Parens*{\EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m}}, && \text{where \(m \in E(x)\) is arbitrary,} \\
+g^\wedge(\EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m}) &\coloneqq g(x), && \text{where \(m \in E(x)\).}
+\end{align*}
+\end{remark}
+
+\begin{partsolution}{i}
+Recall from the general theory of adjoint functors (see~\cite[Preliminaries, p.~xiv]{MR1674451}; cf.~also~\cite[Definition~3.1.4 and Theorem~3.1.5]{MR1291599}) that in the situation of the reflection \(\PER \leftrightarrows \omegaSets\) described in~\Cref{remark:1.2.9:omega-sets-reflection-in-PER}, the unit \(\eta\) is the natural transformation
+\begin{equation*}
+\eta : \id{\omegaSets} \to \Parens*{\NN / \Parens{}} \circ \mathbf{r}
+\end{equation*}
+whose component at an \(\omega\)-set \(\Pair{X}{E}\) is the transpose of the identity morphism on \(\mathbf{r}\Pair{X}{E}\) in \(\PER\), namely
+\begin{equation*}
+\eta_{\Pair{X}{E}} \coloneqq \Parens*{\id{\mathbf{r}\Pair{X}{E}}}^\vee : \Pair{X}{E} \to \Pair*{\NN / \mathbf{r}\Pair{X}{E}}{\in}.
+\end{equation*}
+Explicitly, for \(x \in X\),
+\begin{equation*}
+\eta_{\Pair{X}{E}}(x) = \EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m}, \quad \text{where \(m \in E(x)\) is arbitrary.}
+\end{equation*}
+
+(\(\Longrightarrow\))
+Let \(\Pair{X}{E}\) be an \(\omega\)-set, and suppose \(\eta_{\Pair{X}{E}}\) is an isomorphism in \(\omegaSets\).
+In particular, it is a bijection between the underlying sets.
+Suppose \(x, y \in X\) and \(m \in E(x) \cap E(y)\).
+Then
+\begin{equation*}
+\eta_{\Pair{X}{E}}(x)
+= \EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m}
+= \eta_{\Pair{X}{E}}(y),
+\end{equation*}
+so, since \(\eta_{\Pair{X}{E}}\) is injective, \(x = y\).
+Therefore, \(\Pair{X}{E}\) is modest.
+
+(\(\Longleftarrow\))
+Conversely, suppose \(\Pair{X}{E}\) is modest (i.e., \(E(x) \cap E(y) = \emptyset\) when \(x \neq y\)).
+To show that \(\eta_{\Pair{X}{E}}\) is an isomorphism in \(\omegaSets\), we will construct its inverse
+\begin{equation*}
+\varphi : \Pair*{\NN / \mathbf{r}\Pair{X}{E}}{\in} \to \Pair{X}{E}
+\end{equation*}
+explicitly as follows.
+
+First, note that since \(\Pair{X}{E}\) is modest, \(\smile\) is the identity (total\footnote{\(\smile\) is total because \(E(x) \neq \emptyset\) for each \(x \in X\).}) equivalence relation on \(X\), whence
+\begin{align*}
+\mathbf{r}\Pair{X}{E}
+&= \SetOf{\Pair{m}{n} \SuchThat \text{\(m, n \in E(x)\) for some \(x \in X\)}} \\
+&= \bigcup_{x \in X} \Parens[\big]{E(x) \times E(x)}.
+\end{align*}
+Also since \(\Pair{X}{E}\) is modest, every equivalence class of \(\mathbf{r}\Pair{X}{E}\) has the form \(E(x)\) for some \(x \in X\).
+Moreover, every \(E(x)\) is nonempty, and hence is an equivalence class of \(\mathbf{r}\Pair{X}{E}\).
+That is,
+\begin{equation*}
+\NN / \mathbf{r}\Pair{X}{E} = \SetOf{E(x) \SuchThat x \in X}.
+\end{equation*}
+Therefore, since \(\Pair{X}{E}\) is modest, the unit \(\eta_{\Pair{X}{E}}\)---which assigns to a point \(x \in X\) the equivalence class of an arbitrary \(m \in E(x)\)---is a bijection (as a set function)
+\begin{align*}
+\eta_{\Pair{X}{E}} &: X \xrightarrow{\sim} \NN / \mathbf{r}\Pair{X}{E}, &
+x &\mapsto E(x).
+\end{align*}
+Call its inverse
+\begin{align*}
+\varphi &: \NN / \mathbf{r}\Pair{X}{E} \to X, &
+E(x) &\mapsto x.
+\end{align*}
+Furthermore, we claim that \(\varphi\) is tracked by \(e \coloneqq \Lambda n . n\), a code for the (total recursive) identity function on \(\NN\).
+Indeed, let \(x \in X\).
+The existence predicate \(\in\) assigns to the class \(E(x) \in \NN / \mathbf{r}\Pair{X}{E}\) the set \(E(x)\) itself, and for each \(n \in E(x)\) we have
+\begin{equation*}
+e \cdot n = n \in E(x) = E\Parens[\big]{\varphi(E(x))}.
+\end{equation*}
+This shows that \(e\) tracks \(\varphi\), and that \(\varphi\) is a \emph{bona fide} morphism
+\begin{equation*}
+\varphi : \Pair*{\NN / \mathbf{r}\Pair{X}{E}}{\in} \to \Pair{X}{E}
+\end{equation*}
+in \(\omegaSets\).
+Since \(\varphi\) and \(\eta_{\Pair{X}{E}}\) are inverses as ordinary set functions, they are also inverses as morphisms in \(\omegaSets\).
+In particular, \(\eta_{\Pair{X}{E}}\) is an isomorphism.
+
+Next, we conclude that \(\PER\) is equivalent to the full subcategory of \(\omegaSets\) on the modest sets; call it \(\cat{M}\) for convenience.
+For every PER \(R\), the \(\omega\)-set \(\Pair{\NN / R}{\in}\) is modest since distinct equivalence classes of \(R\) are disjoint.
+Thus, the inclusion
+\begin{equation*}
+\NN / \Parens{} : \PER \hookrightarrow \omegaSets
+\end{equation*}
+restricts to a functor \(\PER \hookrightarrow \cat{M}\), which is still full and faithful.
+It is also essentially surjective, since for every modest set \(\Pair{X}{E}\), the unit
+\begin{equation*}
+\eta_{\Pair{X}{E}} : \Pair{X}{E} \to \Pair*{\NN / \mathbf{r}\Pair{X}{E}}{\in}
+\end{equation*}
+is an isomorphism by the argument above.
+Therefore, it is an equivalence of categories.
+
+Finally, to see that, for a modest set \(\Pair{X}{E}\), the existence predicate \(E : X \to \PowerSet{\NN}\setminus\SetOf{\emptyset}\) is equivalently described by a surjective function \(U \twoheadrightarrow X\), we return to the correspondence between pointwise indexing and display indexing (cf.~\cite[Section~1.1 and Proposition~1.2.2]{MR1674451}).
+Explicitly, if we start with an existence predicate \(E\)---viewed as a pointwise indexed family \(\IndexedFamily{x \in X}{E(x)}\)---with pairwise disjoint images, then we can take
+\begin{equation}\label{eq:1.2.9:glueing-images}
+U \coloneqq \coprod_{x \in X} E(x) \cong \bigcup_{x \in X} E(x) \subseteq \NN
+\end{equation}
+and a display map
+\begin{align*}
+U &\to X, & n &\mapsto \text{the point \(x \in X\) such that \(n \in E(x)\).}
+\end{align*}
+This is well-defined (after identifying \(U\)---\emph{a priori} a coproduct---with a subset of \(\NN\) using the fact that \(E\) has disjoint images, as in~\eqref{eq:1.2.9:glueing-images}) and surjective since \(E\) has non-empty images.
+Conversely, given a surjection \(f : U \twoheadrightarrow X\), where \(U \subseteq \NN\), simply define an existence predicate \(E\) on \(X\) by
+\begin{equation*}
+E(x) \coloneqq f^{-1}(\SetOf{x}).
+\end{equation*}
+Then \(\Pair{X}{E}\) is an \(\omega\)-set (since \(f\) is surjective, so each \(E(x)\) is nonempty) and modest (since preimages of singletons are necessarily pairwise disjoint).
+These two constructions are mutually inverse: the fibres of the display map \(U \to X\) are the original sets \(E(x)\), and gluing the fibres of \(f\) back together recovers \(f\) (on the nose, not merely up to isomorphism, since we identify the coproduct with a subset of \(\NN\)).
+\end{partsolution}
