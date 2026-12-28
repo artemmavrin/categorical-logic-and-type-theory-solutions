@@ -13,3 +13,34 @@ In view of~\partref{1}{2}{9}{i}, describe the reflector \(\mathbf{r} : \omegaSet
 \end{equation*}
 \end{parts}
 \end{exercise}
+
+\begin{remark}
+Recall from~\cite[Proposition~1.2.7]{MR1674451} and the preceding discussion that the reflection \(\PER \leftrightarrows \omegaSets\) consists of functors
+\begin{equation*}
+\begin{tikzcd}[column sep=huge]
+\PER \arrow[r, hookrightarrow, "\NN / \Parens{}"{below}] & \omegaSets \arrow[l, bend right, "\mathbf{r}"{above}]
+\end{tikzcd}
+\qquad\text{with}\qquad
+\mathbf{r} \dashv \NN / \Parens{}.
+\end{equation*}
+The full and faithful inclusion \(\NN / \Parens{}\) sends a PER \(R\) to the \(\omega\)-set \(\Pair{\NN / R}{\in}\) and is the identity on morphisms.
+The reflector \(\mathbf{r}\) sends an \(\omega\)-set \(\Pair{X}{E}\) to the PER
+\begin{equation*}
+\mathbf{r}\Pair{X}{E} \coloneqq \SetOf*{\Pair{m}{m^\prime} \SuchThat \exists x, x^\prime \in X.\, m \in E(x) \text{ and } m^\prime \in E(x^\prime) \text{ and } x \sim x^\prime},
+\end{equation*}
+where \(\sim\) is the transitive closure of the relation \(\smile\) on \(X\) given by
+\begin{equation*}
+x \smile x^\prime \Leftrightarrow E(x) \cap E(x^\prime) \neq \emptyset.
+\end{equation*}
+The adjunction is given by the bijective correspondence
+\begin{prooftree}
+\AxiomC{\(\mathbf{r}\Pair{X}{E} \xrightarrow{\;f\;} R \quad \text{in } \PER\)}
+\doubleLine
+\UnaryInfC{\(\Pair{X}{E} \xrightarrow[\;g\;]{} \Pair{\NN / R}{\in} \quad \text{in } \omegaSets\)}
+\end{prooftree}
+whose transposes \(f^\vee : \Pair{X}{E} \to \Pair{\NN / R}{\in}\) and \(g^\wedge : \mathbf{r}\Pair{X}{E} \to R\) are
+\begin{align*}
+f^\vee(x) &\coloneqq f\Parens*{\EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m}}, && \text{where \(m \in E(x)\) is arbitrary,} \\
+g^\wedge(\EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m}) &\coloneqq g(x), && \text{where \(m \in E(x)\).}
+\end{align*}
+\end{remark}
