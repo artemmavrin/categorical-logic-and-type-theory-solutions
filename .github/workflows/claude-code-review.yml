@@ -49,9 +49,14 @@ jobs:
             - Read the existing comments first and do not repeat earlier findings. Use
               `gh pr view --comments` and, for inline comments, exactly
               `gh api repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/comments --paginate`.
-            - Finish with one short summary comment using `gh pr comment`. State what
-              you checked and what you could not verify. Do not claim that a proof is
-              correct merely because you found no problems.
+            - The build runs in a separate CI job. Do not build the document, and do not
+              mention builds, `latexmk`, PDF rendering or layout checks you did not run.
+            - If you have new findings, finish with one short summary comment using
+              `gh pr comment`. If you have none, post only "No new findings."
+              Do not list what you checked or add general disclaimers, and do not claim
+              that a proof is correct. Mention something you could not verify only if it
+              is specific to this change and the author needs to act on it, such as a
+              doubtful citation.
           claude_args: |
             --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr diff:*),Bash(gh pr view:*),Bash(gh pr comment:*),Bash(gh api repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/comments --paginate)"
           # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md
