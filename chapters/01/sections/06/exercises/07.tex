@@ -18,21 +18,23 @@ H\Parens*{\Interpretation*{M}_\rho}
 \end{exercise}
 
 \begin{partsolution}{i}
-Let \(T = \Carrier{\Sigma}\) be the set of types. The valuation is the family \(\rho = \IndexedFamily*{\sigma \in T}{\rho_\sigma : X_\sigma \to A_\sigma}\).
+Let \(T = \Carrier{\Sigma}\) be the set of types.
+The valuation is the family \(\rho = \IndexedFamily*{\sigma \in T}{\rho_\sigma : X_\sigma \to A_\sigma}\).
+Fix \(\tau \in T\), \(x \in X_\tau\), and \(N \in \Terms_\tau(X)\).
 We proceed by induction on terms.
-First, for \(\tau\in T\), \(x, y \in X_\tau\), and \(N \in \Terms_\tau(X)\),
+First, for \(\sigma \in T\) and \(y \in X_\sigma\),
 \begin{align*}
-\Interpretation*{y\Substitution*{N/x}}_\rho^\tau
+\Interpretation*{y\Substitution*{N/x}}_\rho^\sigma
 &=\begin{cases}
 \Interpretation*{N}_\rho^\tau & \text{if \(y = x\)} \\
-\Interpretation*{y}_\rho^\tau & \text{otherwise}
+\Interpretation*{y}_\rho^\sigma & \text{otherwise}
 \end{cases} \\
 &=\begin{cases}
 \Interpretation*{N}_\rho^\tau & \text{if \(y = x\)} \\
-\rho_\tau(y) & \text{otherwise}
+\rho_\sigma(y) & \text{otherwise}
 \end{cases} \\
-&= \rho(x \mapsto \Interpretation*{N}_\rho^\tau)_\tau(y) \\
-&=\Interpretation*{y}_{\rho(x \mapsto \Interpretation*{N}_\rho^\tau)}^\tau.
+&= \rho(x \mapsto \Interpretation*{N}_\rho^\tau)_\sigma(y) \\
+&=\Interpretation*{y}_{\rho(x \mapsto \Interpretation*{N}_\rho^\tau)}^\sigma.
 \end{align*}
 Next, if \(\tau_0,\ldots,\tau_n\in T\), \(M_0 \in \Terms_{\tau_0}(X), \ldots, M_{n-1} \in \Terms_{\tau_{n-1}}(X)\), and \(F : \tau_0,\,\ldots,\,\tau_{n-1} \to \tau_n\) is a function symbol in \(\Sigma\), then, by induction,
 \begin{align*}
