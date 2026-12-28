@@ -72,4 +72,48 @@ Then
 so, since \(\eta_{\Pair{X}{E}}\) is injective, \(x = y\).
 Therefore, \(\Pair{X}{E}\) is modest.
 
+(\(\Longleftarrow\))
+Conversely, suppose \(\Pair{X}{E}\) is modest (i.e., \(E(x) \cap E(y) = \emptyset\) when \(x \neq y\)).
+To show that \(\eta_{\Pair{X}{E}}\) is an isomorphism in \(\omegaSets\), we will construct its inverse
+\begin{equation*}
+\varphi : \Pair*{\NN / \mathbf{r}\Pair{X}{E}}{\in} \to \Pair{X}{E}
+\end{equation*}
+explicitly as follows.
+
+First, note that since \(\Pair{X}{E}\) is modest, \(\smile\) is the identity (total\footnote{\(\smile\) is total because \(E(x) \neq \emptyset\) for each \(x \in X\).}) equivalence relation on \(X\), whence
+\begin{align*}
+\mathbf{r}\Pair{X}{E}
+&= \SetOf{\Pair{m}{n} \SuchThat \text{\(m, n \in E(x)\) for some \(x \in X\)}} \\
+&= \bigcup_{x \in X} \Parens[\big]{E(x) \times E(x)}.
+\end{align*}
+Also since \(\Pair{X}{E}\) is modest, every equivalence class of \(\mathbf{r}\Pair{X}{E}\) has the form \(E(x)\) for some \(x \in X\).
+Moreover, every \(E(x)\) is nonempty, and hence is an equivalence class of \(\mathbf{r}\Pair{X}{E}\).
+That is,
+\begin{equation*}
+\NN / \mathbf{r}\Pair{X}{E} = \SetOf{E(x) \SuchThat x \in X}.
+\end{equation*}
+Therefore, since \(\Pair{X}{E}\) is modest, the unit \(\eta_{\Pair{X}{E}}\)---which assigns to a point \(x \in X\) the equivalence class of an arbitrary \(m \in E(x)\)---is a bijection (as a set function)
+\begin{align*}
+\eta_{\Pair{X}{E}} &: X \xrightarrow{\sim} \NN / \mathbf{r}\Pair{X}{E}, &
+x &\mapsto E(x).
+\end{align*}
+Call its inverse
+\begin{align*}
+\varphi &: \NN / \mathbf{r}\Pair{X}{E} \to X, &
+E(x) &\mapsto x.
+\end{align*}
+Furthermore, we claim that \(\varphi\) is tracked by \(e \coloneqq \Lambda n . n\), a code for the (total recursive) identity function on \(\NN\).
+Indeed, let \(x \in X\).
+The existence predicate \(\in\) assigns to the class \(E(x) \in \NN / \mathbf{r}\Pair{X}{E}\) the set \(E(x)\) itself, and for each \(n \in E(x)\) we have
+\begin{equation*}
+e \cdot n = n \in E(x) = E\Parens[\big]{\varphi(E(x))}.
+\end{equation*}
+This shows that \(e\) tracks \(\varphi\), and that \(\varphi\) is a \emph{bona fide} morphism
+\begin{equation*}
+\varphi : \Pair*{\NN / \mathbf{r}\Pair{X}{E}}{\in} \to \Pair{X}{E}
+\end{equation*}
+in \(\omegaSets\).
+Since \(\varphi\) and \(\eta_{\Pair{X}{E}}\) are inverses as ordinary set functions, they are also inverses as morphisms in \(\omegaSets\).
+In particular, \(\eta_{\Pair{X}{E}}\) is an isomorphism.
+
 \end{partsolution}
