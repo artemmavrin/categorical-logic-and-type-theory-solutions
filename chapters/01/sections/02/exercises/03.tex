@@ -36,7 +36,7 @@ Let \(\cat{B}\) be a category with pullbacks, and consider the functor
 \draw[->](1)--node[right]{\scriptsize\(\psi\)} (2);
 \end{tikzpicture}
 \end{pmatrix}, t}
-\arrow[r, mapsto] & J 
+\arrow[r, mapsto] & J
 \arrow[from=A, to=B, mapsto]
 \end{tikzcd}
 \end{equation*}
@@ -191,12 +191,14 @@ K \arrow[dr, "v"{below left}]
 \end{equation*}
 Also, since we have both
 \begin{align*}
-\psi \circ f \circ s \circ v
-&= u \circ \varphi \circ s \circ v, \\
-\psi \circ f \circ h \circ r
-&= \psi \circ g \circ r
-= u \circ v \circ \xi \circ r
-= u \circ \varphi \circ h \circ r,
+\varphi \circ s \circ v
+&= v
+= v \circ \xi \circ r
+= \varphi \circ h \circ r, \\
+f \circ s \circ v
+&= t \circ u \circ v
+= g \circ r
+= f \circ h \circ r,
 \end{align*}
 the universal property of the pullback \(I \xleftarrow{\varphi} X \xrightarrow{f} Y\) implies that \(s \circ v = h \circ r\), as in the following commutative diagram in \(\cat{B}\).
 \begin{equation*}
@@ -236,16 +238,29 @@ We define functors
 F &: \Fam(\Sets_{\bullet}) \to \Sets_{\bullet}^{\rightarrow}, &
 G &: \Sets_{\bullet}^{\rightarrow} \to \Fam(\Sets_{\bullet})
 \end{align*}
-on objects by
+as follows.
+
+First, define \(F\) on objects by
 \begin{equation*}
 F\Parens*{\IndexedFamily*{i \in I}{X_i, x_i}}
-= \Tuple*{\begin{pmatrix}
+\coloneqq \Tuple*{\begin{pmatrix}
 \begin{tikzcd}[row sep=small]
-\sum_{i \in I} X_i \arrow[d, "\fst"] \\ I
+\coprod_{i \in I} X_i \arrow[d, "\fst"] \\ I
 \end{tikzcd}
 \end{pmatrix}, i \mapsto \Pair{i}{x_i}}
 \end{equation*}
-and
+and on morphisms by
+\begin{equation*}
+F\Parens*{\IndexedFamily*{i \in I}{X_i, x_i} \xrightarrow{\Pair{u}{f}} \IndexedFamily*{j \in J}{Y_j, y_j}}
+\coloneqq \Pair[\big]{u}{\Pair{i}{x} \mapsto \Pair{u(i)}{f_i(x)}}.
+\end{equation*}
+Observe that \(F\) is well-defined on morphisms since the function
+\begin{equation*}
+\Pair{i}{x} \mapsto \Pair{u(i)}{f_i(x)}
+\end{equation*}
+lies above \(u\), and it preserves the points since \(f_i(x_i) = y_{u(i)}\).
+
+Second, define \(G\) on objects by
 \begin{equation*}
 G\Parens*{\Tuple*{
 \begin{pmatrix}
@@ -254,14 +269,9 @@ X \arrow[d, "\varphi"] \\ I
 \end{tikzcd}
 \end{pmatrix}, s
 }}
-= \IndexedFamily*{i \in I}{\varphi^{-1}(\SetOf{i}), s(i)}
+\coloneqq \IndexedFamily*{i \in I}{\varphi^{-1}(\SetOf{i}), s(i)}
 \end{equation*}
 and on morphisms by
-\begin{equation*}
-F\Parens*{\IndexedFamily*{i \in I}{X_i, x_i} \xrightarrow{\Pair{u}{f}} \IndexedFamily*{j \in J}{Y_j, y_j}}
-= \Pair[\big]{u}{\Pair{i}{x} \mapsto \Pair{u(i)}{f_i(x)}}
-\end{equation*}
-and
 \begin{equation*}
 G\Parens*{
 \Tuple*{
@@ -280,9 +290,33 @@ Y \arrow[d, "\psi"] \\ J
 \end{pmatrix}, t
 }
 }
-= \Pair*{u}{\IndexedFamily*{i \in I}{f|_{\varphi^{-1}(\SetOf{i})}}}.
+\coloneqq \Pair*{u}{\IndexedFamily*{i \in I}{f|_{\varphi^{-1}(\SetOf{i})}}}.
 \end{equation*}
-Then we have
+Observe that \(G\) is well-defined on morphisms since if \(\varphi(x) = i\), then
+\begin{equation*}
+\psi(f(x)) = u(\varphi(x)) = u(i),
+\end{equation*}
+so \(f\) restricts to a function
+\begin{equation*}
+\varphi^{-1}(\SetOf{i}) \to \psi^{-1}(\SetOf{u(i)}),
+\end{equation*}
+which preserves the points since \(f(s(i)) = t(u(i))\).
+
+Both \(F\) and \(G\) clearly preserve identities and composition, so they are \emph{bona fide} functors, and they commute with the projections to \(\Sets\) since they leave index sets and the functions between them unchanged.
+That is, both of the following triangles commute:
+\begin{equation*}
+\begin{tikzcd}[column sep=small]
+\Fam(\Sets_{\bullet}) \arrow[rr, "F"] \arrow[dr] && \Sets_{\bullet}^{\rightarrow} \arrow[dl] \\
+& \Sets
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[column sep=small]
+\Sets_{\bullet}^{\rightarrow} \arrow[rr, "G"] \arrow[dr] && \Fam(\Sets_{\bullet}) \arrow[dl] \\
+& \Sets
+\end{tikzcd}
+\end{equation*}
+
+Moreover, we have
 \begin{equation*}
 G\Parens*{F\Parens*{\IndexedFamily*{i \in I}{X_i, x_i}}}
 = \IndexedFamily[\big]{i \in I}{\SetOf{i} \times X_i, \Pair{i}{x_i}}
@@ -300,7 +334,7 @@ X \arrow[d, "\varphi"] \\ I
 &= \Tuple*{
 \begin{pmatrix}
 \begin{tikzcd}[row sep=small]
-\sum_{i\in I} \varphi^{-1}(\SetOf{i}) \arrow[d, "\fst"] \\ I
+\coprod_{i\in I} \varphi^{-1}(\SetOf{i}) \arrow[d, "\fst"] \\ I
 \end{tikzcd}
 \end{pmatrix}, i \mapsto \Pair{i}{s(i)}
 } \\
@@ -313,5 +347,34 @@ X \arrow[d, "\varphi"] \\ I
 }
 \end{align*}
 in \(\Sets_{\bullet}^{\rightarrow}\).
-We omit the proofs of the naturality of these isomorphisms, and conclude that \(G \circ F \cong \id{\Fam(\Sets_{\bullet})}\) and \(F \circ G \cong \id{\Sets_{\bullet}^{\rightarrow}}\), and that, in particular, there is an equivalence of categories \(F : \Fam(\Sets_{\bullet}) \xrightarrow{\simeq} \Sets_{\bullet}^{\rightarrow}\).
+Both isomorphisms are the identity on \(I\) and are given by the second component projection
+\begin{equation*}
+\Pair{i}{x} \mapsto x
+\end{equation*}
+on the families.
+The first is a bijection
+\begin{align*}
+\SetOf{i} \times X_i &\to X_i, & \Pair{i}{x} &\mapsto x
+\end{align*}
+for each \(i \in I\), and it sends the point \(\Pair{i}{x_i}\) to \(x_i\).
+The second has inverse
+\begin{equation*}
+x \mapsto \Pair{\varphi(x)}{x},
+\end{equation*}
+commutes with the projections to \(I\) since \(\varphi(x) = i\) for \(x \in \varphi^{-1}(\SetOf{i})\), and sends \(\Pair{i}{s(i)}\) to \(s(i)\).
+They are natural since \(G(F\Pair{u}{f})\) and \(F(G\Pair{u}{f})\) act on the families by
+\begin{align*}
+\Pair{i}{x} &\mapsto \Pair{u(i)}{f_i(x)}, & \Pair{i}{x} &\mapsto \Pair{u(i)}{f(x)},
+\end{align*}
+respectively.
+Indeed, both composites in the naturality square send \(\Pair{i}{x}\) to \(f_i(x)\) in the first case and to \(f(x)\) in the second, and both have index component \(u\).
+We conclude that
+\begin{align*}
+G \circ F &\cong \id{\Fam(\Sets_{\bullet})}, & F \circ G &\cong \id{\Sets_{\bullet}^{\rightarrow}},
+\end{align*}
+and that, in particular, there is an equivalence of categories
+\begin{equation*}
+F : \Fam(\Sets_{\bullet}) \xrightarrow{\simeq} \Sets_{\bullet}^{\rightarrow}
+\end{equation*}
+commuting with the projections to \(\Sets\).
 \end{partsolution}
