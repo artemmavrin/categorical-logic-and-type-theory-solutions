@@ -116,7 +116,7 @@ in \(\omegaSets\).
 Since \(\varphi\) and \(\eta_{\Pair{X}{E}}\) are inverses as ordinary set functions, they are also inverses as morphisms in \(\omegaSets\).
 In particular, \(\eta_{\Pair{X}{E}}\) is an isomorphism.
 
-Finally, we conclude that \(\PER\) is equivalent to the full subcategory of \(\omegaSets\) on the modest sets; call it \(\cat{M}\) for convenience.
+Next, we conclude that \(\PER\) is equivalent to the full subcategory of \(\omegaSets\) on the modest sets; call it \(\cat{M}\) for convenience.
 For every PER \(R\), the \(\omega\)-set \(\Pair{\NN / R}{\in}\) is modest since distinct equivalence classes of \(R\) are disjoint.
 Thus, the inclusion
 \begin{equation*}
@@ -129,4 +129,21 @@ It is also essentially surjective, since for every modest set \(\Pair{X}{E}\), t
 \end{equation*}
 is an isomorphism by the argument above.
 Therefore, it is an equivalence of categories.
+
+Finally, to see that, for a modest set \(\Pair{X}{E}\), the existence predicate \(E : X \to \PowerSet{\NN}\setminus\SetOf{\emptyset}\) is equivalently described by a surjective function \(U \twoheadrightarrow X\), we return to the correspondence between pointwise indexing and display indexing (cf.~\cite[Section~1.1 and Proposition~1.2.2]{MR1674451}).
+Explicitly, if we start with an existence predicate \(E\)---viewed as a pointwise indexed family \(\IndexedFamily{x \in X}{E(x)}\)---with pairwise disjoint images, then we can take
+\begin{equation}\label{eq:1.2.9:glueing-images}
+U \coloneqq \coprod_{x \in X} E(x) \cong \bigcup_{x \in X} E(x) \subseteq \NN
+\end{equation}
+and a display map
+\begin{align*}
+U &\to X, & n &\mapsto \text{the point \(x \in X\) such that \(n \in E(x)\).}
+\end{align*}
+This is well-defined (after identifying \(U\)---\emph{a priori} a coproduct---with a subset of \(\NN\) using the fact that \(E\) has disjoint images, as in~\eqref{eq:1.2.9:glueing-images}) and surjective since \(E\) has non-empty images.
+Conversely, given a surjection \(f : U \twoheadrightarrow X\), where \(U \subseteq \NN\), simply define an existence predicate \(E\) on \(X\) by
+\begin{equation*}
+E(x) \coloneqq f^{-1}(\SetOf{x}).
+\end{equation*}
+Then \(\Pair{X}{E}\) is an \(\omega\)-set (since \(f\) is surjective, so each \(E(x)\) is nonempty) and modest (since preimages of singletons are necessarily pairwise disjoint).
+These two constructions are mutually inverse: the fibres of the display map \(U \to X\) are the original sets \(E(x)\), and gluing the fibres of \(f\) back together recovers \(f\) (on the nose, not merely up to isomorphism, since we identify the coproduct with a subset of \(\NN\)).
 \end{partsolution}
