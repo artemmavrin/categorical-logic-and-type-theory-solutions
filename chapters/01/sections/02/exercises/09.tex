@@ -44,3 +44,19 @@ f^\vee(x) &\coloneqq f\Parens*{\EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m}}, && 
 g^\wedge(\EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m}) &\coloneqq g(x), && \text{where \(m \in E(x)\).}
 \end{align*}
 \end{remark}
+
+\begin{partsolution}{i}
+Recall from the general theory of adjoint functors (see~\cite[Preliminaries, p.~xiv]{MR1674451}; cf.~also~\cite[Definition~3.1.4 and Theorem~3.1.5]{MR1291599}) that in the situation of the reflection \(\PER \leftrightarrows \omegaSets\) described in~\Cref{remark:1.2.9:omega-sets-reflection-in-PER}, the unit \(\eta\) is the natural transformation
+\begin{equation*}
+\eta : \id{\omegaSets} \to \Parens*{\NN / \Parens{}} \circ \mathbf{r}
+\end{equation*}
+whose component at an \(\omega\)-set \(\Pair{X}{E}\) is the transpose of the identity morphism on \(\mathbf{r}\Pair{X}{E}\) in \(\PER\), namely
+\begin{equation*}
+\eta_{\Pair{X}{E}} \coloneqq \Parens*{\id{\mathbf{r}\Pair{X}{E}}}^\vee : \Pair{X}{E} \to \Pair*{\NN / \mathbf{r}\Pair{X}{E}}{\in}.
+\end{equation*}
+Explicitly, for \(x \in X\),
+\begin{equation*}
+\eta_{\Pair{X}{E}}(x) = \EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m}, \quad \text{where \(m \in E(x)\) is arbitrary.}
+\end{equation*}
+
+\end{partsolution}
