@@ -286,8 +286,33 @@ Q(g \circ f)\Parens*{\EquivalenceClass*{\sim_{\Pair*{X}{E_X}}}{x}}
 so \(Q(g \circ f) = Q(g) \circ Q(f)\).
 Therefore, \(Q\) is a genuine functor \(\omegaSets \to \cat{M}\), so~\Cref{1.2.9.ii:quotient-functor} holds.
 
-% TODO:
-% 1. Construct a "quotient map" natural transformation q : 1 ⟶ Q with components (X, E) ⟶ Q(X, E), x ⟼ [x]
-% 2. Construct a natural isomorphism φ : Q ⟶ 𝐽 ∘ r with φ ∘ q = 𝜂
+\Cref{1.2.9.ii:quotient-natural-transformation}:
+First, we claim that for every \(\omega\)-set \(\Pair{X}{E}\), the quotient set map \(q_{\Pair{X}{E}} : X \to X/{\sim}\) is a morphism \(\Pair{X}{E} \to \Pair*{X/{\sim}}{\overline{E}}\) in \(\omegaSets\), tracked by a code \(e \coloneqq \Lambda n. n\) for the identity map \(\NN \to \NN\).
+Indeed, take \(x \in X\) and \(n \in E(x)\).
+Then, since \(x \sim x\), it follows that \(E(x) \subseteq \overline{E}\Parens*{\EquivalenceClass*{\sim}{x}}\), so
+\begin{equation*}
+e \cdot n = n \in \overline{E}\Parens*{\EquivalenceClass*{\sim}{x}} = \overline{E}\Parens*{q_{\Pair{X}{E}}(x)}.
+\end{equation*}
+Therefore, \(q_{\Pair{X}{E}} : \Pair{X}{E} \to \Pair*{X/{\sim}}{\overline{E}}\) is a morphism in \(\omegaSets\).
+
+To see that \(q\) defines a natural transformation \(\id{\omegaSets} \Rightarrow \iota \circ Q\), consider a morphism \(f : \Pair{X}{E_X} \to \Pair{Y}{E_Y}\) in \(\omegaSets\).
+If \(x \in X\), then we clearly have
+\begin{equation*}
+q_{\Pair{Y}{E_Y}}(f(x))
+= \EquivalenceClass{{\sim}_{\Pair{Y}{E_Y}}}{f(x)}
+= Q(f)\Parens*{q_{\Pair{X}{E_X}}(x)}.
+\end{equation*}
+That is, the following diagram commutes:
+\begin{equation*}
+\begin{tikzcd}
+\Pair{X}{E_X} \arrow[r, "f"] \arrow[d, "q_{\Pair{X}{E_X}}"{left}]
+& \Pair{Y}{E_Y} \arrow[d, "q_{\Pair{Y}{E_Y}}"]
+\\ \Pair*{X/{{\sim}_{\Pair{X}{E_X}}}}{\overline{E_X}} \arrow[r, "Q(f)"]
+& \Pair*{Y/{{\sim}_{\Pair{Y}{E_Y}}}}{\overline{E_Y}}.
+\end{tikzcd}
+\end{equation*}
+Thus, \(q\) is a natural transformation and~\Cref{1.2.9.ii:quotient-natural-transformation} holds.
+
+% TODO: Construct a natural isomorphism φ : Q ⟶ 𝐽 ∘ r with φ ∘ q = 𝜂
 
 \end{partsolution}
