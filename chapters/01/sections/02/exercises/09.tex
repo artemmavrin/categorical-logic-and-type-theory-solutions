@@ -208,6 +208,22 @@ whose component at an \(\omega\)-set \(\Pair{X}{E}\) is the map
 q_{\Pair{X}{E}} &: \Pair{X}{E} \to \Pair*{X/{\sim}}{\overline{E}}, &
 q_{\Pair{X}{E}}(x) &\coloneqq \EquivalenceClass{\sim}{x}.
 \end{align*}
+\item\label{1.2.9.ii:equivalence-class-lemma}
+Let \(\Pair{X}{E}\) be an \(\omega\)-set.
+For \(x \in X\) and \(m \in E(x)\), we have
+\begin{equation*}
+\EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m} = \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}.
+\end{equation*}
+In particular, we have
+\begin{equation*}
+\NN / \mathbf{r}\Pair{X}{E} = \SetOf*{\overline{E}\Parens*{\EquivalenceClass{\sim}{x}} \SuchThat x \in X}.
+\end{equation*}
+\item\label{1.2.9.ii:quotient-induces-same-equivalence-relation}
+Let \(\Pair{X}{E}\) be an \(\omega\)-set.
+Then, as partial equivalence relations on \(\NN\), we have
+\begin{equation*}
+\mathbf{r}\Pair{X}{E} = \mathbf{r}\Pair*{X/{\sim}}{\overline{E}}.
+\end{equation*}
 \item\label{1.2.9.ii:quotient-isomorphism}
 There is a natural isomorphism
 \begin{equation*}
@@ -216,16 +232,23 @@ There is a natural isomorphism
 & \PER \arrow[ur, "J"{below right}] \arrow[Rightarrow, shorten=2ex, from=U, to=2-2, "\varphi"{right}, "\sim"{sloped, below=0.5ex}]
 \end{tikzcd}
 \end{equation*}
-such that the diagram
-\begin{equation*}
+whose component at an \(\omega\)-set \(\Pair{X}{E}\) is given by
+\begin{equation}\label{eq:1.2.9.ii:quotient-isomorphism-component}
+\begin{aligned}
+\varphi_{\Pair{X}{E}} : \Pair*{X/{\sim}}{\overline{E}} &\to \Pair*{\NN / \mathbf{r}\Pair{X}{E}}{\in}, \\
+\EquivalenceClass{\sim}{x} &\mapsto \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}.
+\end{aligned}
+\end{equation}
+Moreover, the diagram
+\begin{equation}\label{eq:1.2.9.ii:quotient-isomorphism-diagram}
 \begin{tikzcd}
 & \Pair{X}{E} \arrow[dl, "q_{\Pair{X}{E}}"{above left}] \arrow[dr, "\eta_{\Pair{X}{E}}"{above right}] & \\
 \Pair*{X/{\sim}}{\overline{E}} \arrow[rr, "\sim"{above}, "\varphi_{\Pair{X}{E}}"{below}] & & \Pair*{\NN / \mathbf{r}\Pair{X}{E}}{\in}
 \end{tikzcd}
-\end{equation*}
+\end{equation}
 in \(\omegaSets\) commutes for every \(\omega\)-set \(\Pair{X}{E}\).
 \end{enumerate}
-Having demonstrated~\Cref{1.2.9.ii:quotienting-makes-modest-sets,1.2.9.ii:quotienting-technical-lemma,1.2.9.ii:quotient-functor,1.2.9.ii:quotient-natural-transformation,1.2.9.ii:quotient-isomorphism}, we will have shown that the quotienting functor \(Q : \omegaSets \to \cat{M}\) turns an \(\omega\)-set into a modest set by identifying points that are connected by a chain of overlapping existence sets, thereby yielding an existence predicate on the quotient with disjoint images.
+Having demonstrated~\Cref{1.2.9.ii:quotienting-makes-modest-sets,1.2.9.ii:quotienting-technical-lemma,1.2.9.ii:quotient-functor,1.2.9.ii:quotient-natural-transformation,1.2.9.ii:equivalence-class-lemma,1.2.9.ii:quotient-induces-same-equivalence-relation,1.2.9.ii:quotient-isomorphism}, we will have shown that the quotienting functor \(Q : \omegaSets \to \cat{M}\) turns an \(\omega\)-set into a modest set by identifying points that are connected by a chain of overlapping existence sets, thereby yielding an existence predicate on the quotient with disjoint images.
 Moreover, \(Q\) will have been shown to be naturally isomorphic to the reflector \(J \circ \mathbf{r}\), with the quotient maps \(q_{\Pair{X}{E}}\) corresponding to the components \(\eta_{\Pair{X}{E}}\) of the unit under this isomorphism, as desired.
 
 \Cref{1.2.9.ii:quotienting-makes-modest-sets}:
@@ -313,6 +336,135 @@ That is, the following diagram commutes:
 \end{equation*}
 Thus, \(q\) is a natural transformation and~\Cref{1.2.9.ii:quotient-natural-transformation} holds.
 
-% TODO: Construct a natural isomorphism φ : Q ⟶ 𝐽 ∘ r with φ ∘ q = 𝜂
+\Cref{1.2.9.ii:equivalence-class-lemma}:
+Let \(\Pair{X}{E}\) be an \(\omega\)-set, and take \(x \in X\) and \(m \in E(x)\).
+Suppose \(n \in \EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m}\).
+Then there exist \(x^\prime, x^{\prime\prime} \in X\) with \(m \in E(x^\prime)\), \(n \in E(x^{\prime\prime})\), and \(x^\prime \sim x^{\prime\prime}\).
+Moreover, since \(m \in E(x) \cap E(x^\prime)\), it follows that \(x \sim x^\prime\), so \(x \sim x^{\prime\prime}\) by transitivity.
+Therefore,
+\begin{equation*}
+n
+\in E(x^{\prime\prime})
+\subseteq \bigcup_{y \in \EquivalenceClass{\sim}{x}} E(y)
+= \overline{E}\Parens*{\EquivalenceClass{\sim}{x}},
+\end{equation*}
+so, since \(n \in \EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m}\) was arbitrary, it follows that \(\EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m} \subseteq \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}\).
 
+Conversely, suppose \(n \in \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}\).
+Then there exists an \(x^\prime \in X\) such that \(x \sim x^\prime\) and \(n \in E(x^\prime)\).
+But then, since \(m \in E(x)\), it follows that \(\Pair{m}{n} \in \mathbf{r}\Pair{X}{E}\), so \(n \in \EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m}\).
+Therefore, \(\overline{E}\Parens*{\EquivalenceClass{\sim}{x}} \subseteq \EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m}\), so \(\EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m} = \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}\).
+
+Furthermore, if \(\EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m} \in \NN / \mathbf{r}\Pair{X}{E}\) for some \(m \in \NN\), then necessarily \(m \in E(x)\) for some \(x \in X\).
+Therefore, \(\EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m} = \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}\).
+Conversely, given \(x \in X\), we can choose \(m \in E(x)\) since \(E(x)\) is nonempty, whereby again \(\overline{E}\Parens*{\EquivalenceClass{\sim}{x}} = \EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m} \in \NN / \mathbf{r}\Pair{X}{E}\).
+Thus, we have
+\begin{equation*}
+\NN / \mathbf{r}\Pair{X}{E} = \SetOf*{\overline{E}\Parens*{\EquivalenceClass{\sim}{x}} \SuchThat x \in X},
+\end{equation*}
+as claimed, and so~\Cref{1.2.9.ii:equivalence-class-lemma} holds.
+
+\Cref{1.2.9.ii:quotient-induces-same-equivalence-relation}:
+Intuitively, forcing images to be disjoint is idempotent: once the images are disjoint, there is nothing left to identify, so passing to the quotient does not change the associated partial equivalence relation.
+
+Take an \(\omega\)-set \(\Pair{X}{E}\).
+First, suppose \(\Pair{m}{m^\prime} \in \mathbf{r}\Pair{X}{E}\), so that there exist \(x, x^\prime \in X\) with \(x \sim x^\prime\), \(m \in E(x)\), and \(m^\prime \in E(x^\prime)\).
+Then, in particular, \(\EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x} \sim_{\Pair*{X/{{\sim}_{\Pair{X}{E}}}}{\overline{E}}} \EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x^\prime}\), \(m \in \overline{E}\Parens*{\EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x}}\), and \(m^\prime \in \overline{E}\Parens*{\EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x^\prime}}\), so \(\Pair{m}{m^\prime} \in \mathbf{r}\Pair*{X/{\sim}}{\overline{E}}\).
+Therefore, \(\mathbf{r}\Pair{X}{E} \subseteq \mathbf{r}\Pair*{X/{\sim}}{\overline{E}}\).
+
+Conversely, suppose \(\Pair{m}{m^\prime} \in \mathbf{r}\Pair*{X/{\sim}}{\overline{E}}\).
+Choose \(x, x^\prime \in X\) with \(\EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x} \sim_{\Pair*{X/{{\sim}_{\Pair{X}{E}}}}{\overline{E}}} \EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x^\prime}\), \(m \in \overline{E}\Parens*{\EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x}}\), and \(m^\prime \in \overline{E}\Parens*{\EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x^\prime}}\).
+By~\Cref{1.2.9.ii:quotienting-makes-modest-sets}, \(\Pair*{X/{\sim}}{\overline{E}}\) is modest, so distinct points of \(X/{\sim}\) have disjoint existence sets.
+Hence \(\sim_{\Pair*{X/{{\sim}_{\Pair{X}{E}}}}{\overline{E}}}\), being the transitive closure of the equality relation, is itself the equality relation on \(X/{\sim}\).
+Therefore, \(\EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x} = \EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x^\prime}\), i.e., \(x \sim x^\prime\).
+By the definition of \(\overline{E}\), there exist \(y, y^\prime \in X\) with \(y \sim x\), \(y^\prime \sim x^\prime\), \(m \in E(y)\), and \(m^\prime \in E(y^\prime)\).
+Then \(y \sim x \sim x^\prime \sim y^\prime\), so \(\Pair{m}{m^\prime} \in \mathbf{r}\Pair{X}{E}\).
+Therefore, \(\mathbf{r}\Pair*{X/{\sim}}{\overline{E}} \subseteq \mathbf{r}\Pair{X}{E}\), and so~\Cref{1.2.9.ii:quotient-induces-same-equivalence-relation} holds.
+
+\Cref{1.2.9.ii:quotient-isomorphism}:
+First, note that~\eqref{eq:1.2.9.ii:quotient-isomorphism-component} is well-defined (as a set function) and surjective by~\Cref{1.2.9.ii:equivalence-class-lemma}.
+We claim that it is a morphism in \(\cat{M}\) tracked by \(e \coloneqq \Lambda n . n\).
+Indeed, let \(x \in X\).
+The existence predicate \(\in\) assigns to the class \(\varphi_{\Pair{X}{E}}\Parens*{\EquivalenceClass{\sim}{x}} \in \NN / \mathbf{r}\Pair{X}{E}\) the set \(\varphi_{\Pair{X}{E}}\Parens*{\EquivalenceClass{\sim}{x}}\) itself, and for each \(n \in \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}\) we have
+\begin{equation*}
+e \cdot n
+= n
+\in \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}
+= \varphi_{\Pair{X}{E}}\Parens*{\EquivalenceClass{\sim}{x}}.
+\end{equation*}
+Therefore, \(\varphi_{\Pair{X}{E}}\) is a genuine morphism in \(\cat{M}\) for every \(\omega\)-set \(\Pair{X}{E}\).
+
+To see that \(\varphi\) is a natural transformation \(Q \Rightarrow J \circ \mathbf{r}\), start with a morphism \(f : \Pair{X}{E_X} \to \Pair{Y}{E_Y}\) in \(\omegaSets\).
+Since \(\eta\) is natural and \(J\) is the identity on morphisms, we have
+\begin{equation}\label{eq:1.2.9.ii:eta-naturality}
+\mathbf{r}(f) \circ \eta_{\Pair{X}{E_X}} = \eta_{\Pair{Y}{E_Y}} \circ f
+\end{equation}
+as morphisms \(\Pair{X}{E_X} \to \Pair{\NN / \mathbf{r}\Pair{Y}{E_Y}}{\in}\) in \(\omegaSets\).
+Then the computation in~\Cref{fig:1.2.9.ii:naturality-of-quotient-isomorphism} shows that
+\begin{equation*}
+J(\mathbf{r}(f)) \circ \varphi_{\Pair{X}{E_X}} = \varphi_{\Pair{Y}{E_Y}} \circ Q(f).
+\end{equation*}
+That is, the following diagram commutes:
+\begin{equation*}
+\begin{tikzcd}
+\Pair*{X/{{\sim}_{\Pair{X}{E_X}}}}{\overline{E_X}} \arrow[r, "Q(f)"] \arrow[d, "{\varphi_{\Pair{X}{E_X}}}"{left}]
+& \Pair*{Y/{{\sim}_{\Pair{Y}{E_Y}}}}{\overline{E_Y}} \arrow[d, "{\varphi_{\Pair{Y}{E_Y}}}"]
+\\ \Pair{\NN/\mathbf{r}\Pair{X}{E_X}}{\in} \arrow[r, "{J(\mathbf{r}(f))}"]
+& \Pair{\NN/\mathbf{r}\Pair{Y}{E_Y}}{\in}.
+\end{tikzcd}
+\end{equation*}
+Thus, \(\varphi\) is a natural transformation.
+
+\begin{figure}
+\begin{align*}
+&J(\mathbf{r}(f))\Parens*{\varphi_{\Pair{X}{E_X}}\Parens*{\EquivalenceClass*{{\sim}_{\Pair{X}{E_X}}}{x}}} \\
+&\qquad= \mathbf{r}(f)\Parens*{\overline{E_X}\Parens*{\EquivalenceClass*{{\sim}_{\Pair{X}{E_X}}}{x}}} \\
+&\qquad= \mathbf{r}(f)\Parens*{\EquivalenceClass{\mathbf{r}\Pair{X}{E_X}}{m}} && \text{by~\Cref{1.2.9.ii:equivalence-class-lemma}} \\
+&\qquad= \mathbf{r}(f)\Parens*{\eta_{\Pair{X}{E_X}}(x)} \\
+&\qquad= \eta_{\Pair{Y}{E_Y}}(f(x)) && \text{by~\eqref{eq:1.2.9.ii:eta-naturality}} \\
+&\qquad= \EquivalenceClass{\mathbf{r}\Pair{Y}{E_Y}}{n} \\
+&\qquad= \overline{E_Y}\Parens*{\EquivalenceClass*{{\sim}_{\Pair{Y}{E_Y}}}{f(x)}} && \text{by~\Cref{1.2.9.ii:equivalence-class-lemma}} \\
+&\qquad= \varphi_{\Pair{Y}{E_Y}}\Parens*{\EquivalenceClass*{{\sim}_{\Pair{Y}{E_Y}}}{f(x)}} \\
+&\qquad= \varphi_{\Pair{Y}{E_Y}}\Parens*{Q(f)\Parens*{\EquivalenceClass*{{\sim}_{\Pair{X}{E_X}}}{x}}}.
+\end{align*}
+\caption{Naturality of \(\varphi\) at a morphism \(f : \Pair{X}{E_X} \to \Pair{Y}{E_Y}\) in \(\omegaSets\), where \(x \in X\), \(m \in E_X(x)\), and \(n \in E_Y(f(x))\).}
+\label{fig:1.2.9.ii:naturality-of-quotient-isomorphism}
+\end{figure}
+
+Moreover, the diagram~\eqref{eq:1.2.9.ii:quotient-isomorphism-diagram} commutes by~\Cref{1.2.9.ii:equivalence-class-lemma}, so it suffices to show that each component \(\varphi_{\Pair{X}{E}}\) is an isomorphism.
+Let \(\Pair{X}{E}\) be an \(\omega\)-set.
+By~\Cref{1.2.9.ii:quotient-induces-same-equivalence-relation}, we may write
+\begin{equation*}
+R \coloneqq \mathbf{r}\Pair{X}{E} = \mathbf{r}\Pair*{X/{\sim}}{\overline{E}}.
+\end{equation*}
+Since \(\Pair*{X/{\sim}}{\overline{E}}\) is modest by~\Cref{1.2.9.ii:quotienting-makes-modest-sets},~\expartref{1}{2}{9}{i} implies that
+\begin{equation*}
+\eta_{\Pair*{X/{\sim}}{\overline{E}}} : \Pair*{X/{\sim}}{\overline{E}} \to \Pair{\NN/R}{\in}
+\end{equation*}
+is an isomorphism.
+
+We claim that \(\varphi_{\Pair{X}{E}} = \eta_{\Pair*{X/{\sim}}{\overline{E}}}\).
+To see this, let \(x \in X\) and choose \(m \in E(x)\).
+Then \(m \in \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}\), so
+\begin{equation*}
+\eta_{\Pair*{X/{\sim}}{\overline{E}}}\Parens*{q_{\Pair{X}{E}}(x)}
+= \EquivalenceClass{R}{m}
+= \eta_{\Pair{X}{E}}(x).
+\end{equation*}
+Together with~\eqref{eq:1.2.9.ii:quotient-isomorphism-diagram}, this shows that both triangles in the following diagram commute:
+\begin{equation*}
+\begin{tikzcd}
+\Pair*{X/{\sim}}{\overline{E}} \arrow[dr, "\varphi_{\Pair{X}{E}}"{below left}]
+& \Pair{X}{E} \arrow[l, "q_{\Pair{X}{E}}"{above}] \arrow[d, "\eta_{\Pair{X}{E}}"{description}] \arrow[r, "q_{\Pair{X}{E}}"{above}]
+& \Pair*{X/{\sim}}{\overline{E}} \arrow[dl, "\eta_{\Pair*{X/{\sim}}{\overline{E}}}"{below right}] \\
+& \Pair{\NN/R}{\in}. &
+\end{tikzcd}
+\end{equation*}
+Therefore,
+\begin{equation*}
+\varphi_{\Pair{X}{E}} \circ q_{\Pair{X}{E}} = \eta_{\Pair{X}{E}} = \eta_{\Pair*{X/{\sim}}{\overline{E}}} \circ q_{\Pair{X}{E}},
+\end{equation*}
+and since \(q_{\Pair{X}{E}}\) is surjective, \(\varphi_{\Pair{X}{E}} = \eta_{\Pair*{X/{\sim}}{\overline{E}}}\).
+In particular, \(\varphi_{\Pair{X}{E}}\) is an isomorphism.
+Thus, \(\varphi\) is a natural isomorphism and~\Cref{1.2.9.ii:quotient-isomorphism} holds.
 \end{partsolution}
