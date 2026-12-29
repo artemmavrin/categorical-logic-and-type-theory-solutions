@@ -269,26 +269,26 @@ Therefore,~\Cref{1.2.9.ii:quotienting-technical-lemma} holds.
 To show that \(Q\) is a functor as specified, it suffices to show that its object and morphism assignments are well-defined and that its morphism assignment satisfies the functoriality axioms.
 First, its object assignment is well-defined by~\Cref{1.2.9.ii:quotienting-makes-modest-sets}.
 Next, its morphism assignment is well-defined as an ordinary set function (i.e., independent of the choice of representative of an equivalence class) by~\Cref{1.2.9.ii:quotienting-technical-lemma}.
-Moreover, we claim that if \(f : \Pair{X}{E_X} \to \Pair{Y}{E_Y}\) is a morphism in \(\omegaSets\) tracked by \(e \in \NN\), then \(Q(f)\) is also tracked by \(e\) as a morphism \(\Pair*{X/{{\sim}_{\Pair{X}{E_X}}}}{\overline{E_X}} \to \Pair*{Y/{{\sim}_{\Pair{Y}{E_Y}}}}{\overline{E_Y}}\) in \(\cat{M}\).
-Indeed, take \(x \in X\) and \(n \in \overline{E_X}\Parens*{\EquivalenceClass{\sim_{\Pair{X}{E_X}}}{x}}\).
-Then there exists a \(y \in X\) with \(y \sim_{\Pair{X}{E_X}} x\) and \(n \in E_X(y)\).
+Moreover, we claim that if \(f : \Pair{X}{E_X} \to \Pair{Y}{E_Y}\) is a morphism in \(\omegaSets\) tracked by \(e \in \NN\), then \(Q(f)\) is also tracked by \(e\) as a morphism \(\Pair*{X/{\sim}}{\overline{E_X}} \to \Pair*{Y/{\sim}}{\overline{E_Y}}\) in \(\cat{M}\).
+Indeed, take \(x \in X\) and \(n \in \overline{E_X}\Parens*{\EquivalenceClass{\sim}{x}}\).
+Then there exists a \(y \in X\) with \(y \sim x\) and \(n \in E_X(y)\).
 Therefore, \(e \cdot n\) is defined, and \(e \cdot n \in E_Y(f(y))\).
-By~\Cref{1.2.9.ii:quotienting-technical-lemma}, since \(y \sim_{\Pair{X}{E_X}} x\), it follows that \(f(y) \sim_{\Pair{Y}{E_Y}} f(x)\), so
+By~\Cref{1.2.9.ii:quotienting-technical-lemma}, since \(y \sim x\), it follows that \(f(y) \sim f(x)\), so
 \begin{equation*}
 E_Y(f(y))
-\subseteq \overline{E_Y}\Parens*{\EquivalenceClass*{\sim_{\Pair{Y}{E_Y}}}{f(x)}}
-= \overline{E_Y}\Parens*{Q(f)\Parens*{\EquivalenceClass*{\sim_{\Pair{X}{E_X}}}{x}}}.
+\subseteq \overline{E_Y}\Parens*{\EquivalenceClass{\sim}{f(x)}}
+= \overline{E_Y}\Parens*{Q(f)\Parens*{\EquivalenceClass{\sim}{x}}}.
 \end{equation*}
-Therefore, \(e \cdot n \in \overline{E_Y}\Parens*{Q(f)\Parens*{\EquivalenceClass*{\sim_{\Pair{X}{E_X}}}{x}}}\), completing the proof that \(e\) tracks \(Q(f)\), and hence that~\eqref{eq:1.2.9.ii:quotient-functor-morphism-assignment} is a \emph{bona fide} morphism in \(\cat{M}\).
+Therefore, \(e \cdot n \in \overline{E_Y}\Parens*{Q(f)\Parens*{\EquivalenceClass{\sim}{x}}}\), completing the proof that \(e\) tracks \(Q(f)\), and hence that~\eqref{eq:1.2.9.ii:quotient-functor-morphism-assignment} is a \emph{bona fide} morphism in \(\cat{M}\).
 
 So far, we have the data of both an object and morphism assignment of a functor \(Q : \omegaSets \to \cat{M}\).
 It's clear that \(Q\) preserves identities.
 Moreover, if \(f : \Pair{X}{E_X} \to \Pair{Y}{E_Y}\) and \(g : \Pair{Y}{E_Y} \to \Pair{Z}{E_Z}\) are two composable morphisms in \(\omegaSets\) and \(x \in X\), then we have
 \begin{align*}
-Q(g \circ f)\Parens*{\EquivalenceClass*{\sim_{\Pair*{X}{E_X}}}{x}}
-&= \EquivalenceClass*{\sim_{\Pair*{Z}{E_Z}}}{g(f(x))} \\
-&= Q(g)\Parens*{\EquivalenceClass*{\sim_{\Pair*{Y}{E_Y}}}{f(x)}} \\
-&= Q(g)\Parens*{Q(f)\Parens*{\EquivalenceClass*{\sim_{\Pair*{X}{E_X}}}{x}}},
+Q(g \circ f)\Parens*{\EquivalenceClass{\sim}{x}}
+&= \EquivalenceClass{\sim}{g(f(x))} \\
+&= Q(g)\Parens*{\EquivalenceClass{\sim}{f(x)}} \\
+&= Q(g)\Parens*{Q(f)\Parens*{\EquivalenceClass{\sim}{x}}},
 \end{align*}
 so \(Q(g \circ f) = Q(g) \circ Q(f)\).
 Therefore, \(Q\) is a genuine functor \(\omegaSets \to \cat{M}\), so~\Cref{1.2.9.ii:quotient-functor} holds.
@@ -306,7 +306,7 @@ To see that \(q\) defines a natural transformation \(\id{\omegaSets} \Rightarrow
 If \(x \in X\), then we clearly have
 \begin{equation*}
 q_{\Pair{Y}{E_Y}}(f(x))
-= \EquivalenceClass{{\sim}_{\Pair{Y}{E_Y}}}{f(x)}
+= \EquivalenceClass{\sim}{f(x)}
 = Q(f)\Parens*{q_{\Pair{X}{E_X}}(x)}.
 \end{equation*}
 That is, the following diagram commutes:
@@ -314,8 +314,8 @@ That is, the following diagram commutes:
 \begin{tikzcd}
 \Pair{X}{E_X} \arrow[r, "f"] \arrow[d, "q_{\Pair{X}{E_X}}"{left}]
 & \Pair{Y}{E_Y} \arrow[d, "q_{\Pair{Y}{E_Y}}"]
-\\ \Pair*{X/{{\sim}_{\Pair{X}{E_X}}}}{\overline{E_X}} \arrow[r, "Q(f)"]
-& \Pair*{Y/{{\sim}_{\Pair{Y}{E_Y}}}}{\overline{E_Y}}.
+\\ \Pair*{X/{\sim}}{\overline{E_X}} \arrow[r, "Q(f)"]
+& \Pair*{Y/{\sim}}{\overline{E_Y}}.
 \end{tikzcd}
 \end{equation*}
 Thus, \(q\) is a natural transformation and~\Cref{1.2.9.ii:quotient-natural-transformation} holds.
@@ -381,8 +381,8 @@ Since \(q_{\Pair{X}{E_X}}\) is surjective, it follows that \(J(\mathbf{r}(f)) \c
 That is, the following diagram commutes:
 \begin{equation*}
 \begin{tikzcd}
-\Pair*{X/{{\sim}_{\Pair{X}{E_X}}}}{\overline{E_X}} \arrow[r, "Q(f)"] \arrow[d, "{\varphi_{\Pair{X}{E_X}}}"{left}]
-& \Pair*{Y/{{\sim}_{\Pair{Y}{E_Y}}}}{\overline{E_Y}} \arrow[d, "{\varphi_{\Pair{Y}{E_Y}}}"]
+\Pair*{X/{\sim}}{\overline{E_X}} \arrow[r, "Q(f)"] \arrow[d, "{\varphi_{\Pair{X}{E_X}}}"{left}]
+& \Pair*{Y/{\sim}}{\overline{E_Y}} \arrow[d, "{\varphi_{\Pair{Y}{E_Y}}}"]
 \\ \Pair{\NN/\mathbf{r}\Pair{X}{E_X}}{\in} \arrow[r, "{J(\mathbf{r}(f))}"]
 & \Pair{\NN/\mathbf{r}\Pair{Y}{E_Y}}{\in}.
 \end{tikzcd}
@@ -412,14 +412,14 @@ In the present situation, more is true: these partial equivalence relations on \
 \mathbf{r}\Pair{X}{E} = \mathbf{r}\Pair*{X/{\sim}}{\overline{E}}.
 \end{equation}
 To see this, first suppose \(\Pair{m}{m^\prime} \in \mathbf{r}\Pair{X}{E}\), so that there exist \(x, x^\prime \in X\) with \(x \sim x^\prime\), \(m \in E(x)\), and \(m^\prime \in E(x^\prime)\).
-Then, in particular, \(\EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x} \sim_{\Pair*{X/{{\sim}_{\Pair{X}{E}}}}{\overline{E}}} \EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x^\prime}\), \(m \in \overline{E}\Parens*{\EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x}}\), and \(m^\prime \in \overline{E}\Parens*{\EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x^\prime}}\), so \(\Pair{m}{m^\prime} \in \mathbf{r}\Pair*{X/{\sim}}{\overline{E}}\).
+Then, in particular, \(\EquivalenceClass{\sim}{x} \sim_{\Pair*{X/{\sim}}{\overline{E}}} \EquivalenceClass{\sim}{x^\prime}\), \(m \in \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}\), and \(m^\prime \in \overline{E}\Parens*{\EquivalenceClass{\sim}{x^\prime}}\), so \(\Pair{m}{m^\prime} \in \mathbf{r}\Pair*{X/{\sim}}{\overline{E}}\).
 Therefore, \(\mathbf{r}\Pair{X}{E} \subseteq \mathbf{r}\Pair*{X/{\sim}}{\overline{E}}\).
 
 Conversely, suppose \(\Pair{m}{m^\prime} \in \mathbf{r}\Pair*{X/{\sim}}{\overline{E}}\).
-Choose \(x, x^\prime \in X\) with \(\EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x} \sim_{\Pair*{X/{{\sim}_{\Pair{X}{E}}}}{\overline{E}}} \EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x^\prime}\), \(m \in \overline{E}\Parens*{\EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x}}\), and \(m^\prime \in \overline{E}\Parens*{\EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x^\prime}}\).
+Choose \(x, x^\prime \in X\) with \(\EquivalenceClass{\sim}{x} \sim_{\Pair*{X/{\sim}}{\overline{E}}} \EquivalenceClass{\sim}{x^\prime}\), \(m \in \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}\), and \(m^\prime \in \overline{E}\Parens*{\EquivalenceClass{\sim}{x^\prime}}\).
 By~\Cref{1.2.9.ii:quotienting-makes-modest-sets}, \(\Pair*{X/{\sim}}{\overline{E}}\) is modest, so distinct points of \(X/{\sim}\) have disjoint existence sets.
-Hence \(\sim_{\Pair*{X/{{\sim}_{\Pair{X}{E}}}}{\overline{E}}}\), being the transitive closure of the equality relation, is itself the equality relation on \(X/{\sim}\).
-Therefore, \(\EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x} = \EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x^\prime}\), i.e., \(x \sim x^\prime\).
+Hence \(\sim_{\Pair*{X/{\sim}}{\overline{E}}}\), being the transitive closure of the equality relation, is itself the equality relation on \(X/{\sim}\).
+Therefore, \(\EquivalenceClass{\sim}{x} = \EquivalenceClass{\sim}{x^\prime}\), i.e., \(x \sim x^\prime\).
 By the definition of \(\overline{E}\), there exist \(y, y^\prime \in X\) with \(y \sim x\), \(y^\prime \sim x^\prime\), \(m \in E(y)\), and \(m^\prime \in E(y^\prime)\).
 Then \(y \sim x \sim x^\prime \sim y^\prime\), so \(\Pair{m}{m^\prime} \in \mathbf{r}\Pair{X}{E}\).
 Therefore, \(\mathbf{r}\Pair*{X/{\sim}}{\overline{E}} \subseteq \mathbf{r}\Pair{X}{E}\), and so~\eqref{eq:1.2.9:quotient-same-per} holds.
