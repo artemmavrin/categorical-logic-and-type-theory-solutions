@@ -13,7 +13,9 @@ on:
 jobs:
   claude-review:
     # Dependabot runs cannot read Actions secrets, and the action rejects bots.
-    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    if: >-
+      github.event.pull_request.draft == false &&
+      github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     permissions:
       contents: read
