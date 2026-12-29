@@ -114,8 +114,9 @@
 \newenvironment{solution}[1][Solution]{\begin{proof}[#1]}{\end{proof}}
 \newenvironment{altsolution}[1][Alternative Solution]{\begin{proof}[#1]}{\end{proof}}
 
-% Equation numbering
+% Equation and figure numbering
 \numberwithin{equation}{exercise}
+\numberwithin{figure}{exercise}
 
 % Theorem-like environments
 \newkeytheorem{theorem}[within=exercise, style=plain]
@@ -135,11 +136,6 @@
 \crefname{observation}{Observation}{Observations}
 \crefname{notation}{Notation}{Notations}
 \crefname{axiom}{Axiom}{Axioms}
-
-% Number figures in the same sequence as the theorem-like environments
-\counterwithout*{figure}{chapter}
-\let\c@figure\c@theorem
-\renewcommand*\thefigure{\thetheorem}
 
 % Custom lists (e.g., exercise parts lists)
 \RequirePackage{enumitem}
