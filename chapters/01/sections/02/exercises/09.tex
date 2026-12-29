@@ -259,20 +259,10 @@ But then \(y \sim y^\prime\), so \(x \sim x^\prime\), and hence \(\EquivalenceCl
 Therefore,~\Cref{1.2.9.ii:quotienting-makes-modest-sets} holds.
 
 \Cref{1.2.9.ii:quotienting-technical-lemma}:
-Take a morphism \(f : \Pair{X}{E_X} \to \Pair{Y}{E_Y}\) in \(\omegaSets\), tracked by \(e \in \NN\), and take \(x, x^\prime \in X\) such that \(x \sim_{\Pair{X}{E_X}} x^\prime\).
-By the definition of \(\sim_{\Pair*{X}{E_X}}\), there exist a positive integer \(m\) and \(x_0, \ldots, x_m \in X\) such that \(x_0 = x\), \(x_m = x^\prime\), and \(E_X(x_i) \cap E_X(x_{i+1}) \neq \emptyset\) for \(i \in \SetOf{0, \ldots, m - 1}\).
-For each \(i \in \SetOf{0, \ldots, m - 1}\), choose
-\begin{equation*}
-n_i \in E_X(x_i) \cap E_X(x_{i+1})
-\end{equation*}
-and observe, since \(f\) is a morphism in \(\omegaSets\) tracked by \(e\), that \(e \cdot n_i\) is defined, and
-\begin{equation*}
-e \cdot n_i \in E_Y(f(x_i)) \cap E_Y(f(x_{i+1})).
-\end{equation*}
-In particular, \(E_Y(f(x_i)) \cap E_Y(f(x_{i+1})) \neq \emptyset\) for \(i \in \SetOf{0, \ldots, m - 1}\), so
-\begin{equation*}
-f(x) \sim_{\Pair*{Y}{E_Y}} f(x^\prime).
-\end{equation*}
+Take a morphism \(f : \Pair{X}{E_X} \to \Pair{Y}{E_Y}\) in \(\omegaSets\), tracked by \(e \in \NN\).
+Recall from~\Cref{remark:1.2.9:omega-sets-reflection-in-PER} that \(\sim_{\Pair{X}{E_X}}\) and \(\sim_{\Pair{Y}{E_Y}}\) are the transitive closures of the respective relations \(\smile\) on \(X\) and \(Y\).
+If \(x \smile x^\prime\) in \(X\), then there exists an \(n \in E_X(x) \cap E_X(x^\prime)\), so \(e \cdot n\) is defined and \(e \cdot n \in E_Y(f(x)) \cap E_Y(f(x^\prime))\), whence \(f(x) \smile f(x^\prime)\) in \(Y\).
+That is, \(f\) preserves \(\smile\), so it also preserves the transitive closures.
 Therefore,~\Cref{1.2.9.ii:quotienting-technical-lemma} holds.
 
 \Cref{1.2.9.ii:quotient-functor}:
