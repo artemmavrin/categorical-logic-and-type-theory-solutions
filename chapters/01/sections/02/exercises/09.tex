@@ -218,12 +218,6 @@ In particular, we have
 \begin{equation*}
 \NN / \mathbf{r}\Pair{X}{E} = \SetOf*{\overline{E}\Parens*{\EquivalenceClass{\sim}{x}} \SuchThat x \in X}.
 \end{equation*}
-\item\label{1.2.9.ii:quotient-induces-same-equivalence-relation}
-Let \(\Pair{X}{E}\) be an \(\omega\)-set.
-Then, as partial equivalence relations on \(\NN\), we have
-\begin{equation*}
-\mathbf{r}\Pair{X}{E} = \mathbf{r}\Pair*{X/{\sim}}{\overline{E}}.
-\end{equation*}
 \item\label{1.2.9.ii:quotient-isomorphism}
 There is a natural isomorphism
 \begin{equation*}
@@ -248,7 +242,7 @@ Moreover, the diagram
 \end{equation}
 in \(\omegaSets\) commutes for every \(\omega\)-set \(\Pair{X}{E}\).
 \end{enumerate}
-Having demonstrated~\Cref{1.2.9.ii:quotienting-makes-modest-sets,1.2.9.ii:quotienting-technical-lemma,1.2.9.ii:quotient-functor,1.2.9.ii:quotient-natural-transformation,1.2.9.ii:equivalence-class-lemma,1.2.9.ii:quotient-induces-same-equivalence-relation,1.2.9.ii:quotient-isomorphism}, we will have shown that the quotienting functor \(Q : \omegaSets \to \cat{M}\) turns an \(\omega\)-set into a modest set by identifying points that are connected by a chain of overlapping existence sets, thereby yielding an existence predicate on the quotient with disjoint images.
+Having demonstrated~\Cref{1.2.9.ii:quotienting-makes-modest-sets,1.2.9.ii:quotienting-technical-lemma,1.2.9.ii:quotient-functor,1.2.9.ii:quotient-natural-transformation,1.2.9.ii:equivalence-class-lemma,1.2.9.ii:quotient-isomorphism}, we will have shown that the quotienting functor \(Q : \omegaSets \to \cat{M}\) turns an \(\omega\)-set into a modest set by identifying points that are connected by a chain of overlapping existence sets, thereby yielding an existence predicate on the quotient with disjoint images.
 Moreover, \(Q\) will have been shown to be naturally isomorphic to the reflector \(J \circ \mathbf{r}\), with the quotient maps \(q_{\Pair{X}{E}}\) corresponding to the components \(\eta_{\Pair{X}{E}}\) of the unit under this isomorphism, as desired.
 
 \Cref{1.2.9.ii:quotienting-makes-modest-sets}:
@@ -364,23 +358,6 @@ Thus, we have
 \end{equation*}
 as claimed, and so~\Cref{1.2.9.ii:equivalence-class-lemma} holds.
 
-\Cref{1.2.9.ii:quotient-induces-same-equivalence-relation}:
-Intuitively, forcing images to be disjoint is idempotent: once the images are disjoint, there is nothing left to identify, so passing to the quotient does not change the associated partial equivalence relation.
-
-Take an \(\omega\)-set \(\Pair{X}{E}\).
-First, suppose \(\Pair{m}{m^\prime} \in \mathbf{r}\Pair{X}{E}\), so that there exist \(x, x^\prime \in X\) with \(x \sim x^\prime\), \(m \in E(x)\), and \(m^\prime \in E(x^\prime)\).
-Then, in particular, \(\EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x} \sim_{\Pair*{X/{{\sim}_{\Pair{X}{E}}}}{\overline{E}}} \EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x^\prime}\), \(m \in \overline{E}\Parens*{\EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x}}\), and \(m^\prime \in \overline{E}\Parens*{\EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x^\prime}}\), so \(\Pair{m}{m^\prime} \in \mathbf{r}\Pair*{X/{\sim}}{\overline{E}}\).
-Therefore, \(\mathbf{r}\Pair{X}{E} \subseteq \mathbf{r}\Pair*{X/{\sim}}{\overline{E}}\).
-
-Conversely, suppose \(\Pair{m}{m^\prime} \in \mathbf{r}\Pair*{X/{\sim}}{\overline{E}}\).
-Choose \(x, x^\prime \in X\) with \(\EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x} \sim_{\Pair*{X/{{\sim}_{\Pair{X}{E}}}}{\overline{E}}} \EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x^\prime}\), \(m \in \overline{E}\Parens*{\EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x}}\), and \(m^\prime \in \overline{E}\Parens*{\EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x^\prime}}\).
-By~\Cref{1.2.9.ii:quotienting-makes-modest-sets}, \(\Pair*{X/{\sim}}{\overline{E}}\) is modest, so distinct points of \(X/{\sim}\) have disjoint existence sets.
-Hence \(\sim_{\Pair*{X/{{\sim}_{\Pair{X}{E}}}}{\overline{E}}}\), being the transitive closure of the equality relation, is itself the equality relation on \(X/{\sim}\).
-Therefore, \(\EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x} = \EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x^\prime}\), i.e., \(x \sim x^\prime\).
-By the definition of \(\overline{E}\), there exist \(y, y^\prime \in X\) with \(y \sim x\), \(y^\prime \sim x^\prime\), \(m \in E(y)\), and \(m^\prime \in E(y^\prime)\).
-Then \(y \sim x \sim x^\prime \sim y^\prime\), so \(\Pair{m}{m^\prime} \in \mathbf{r}\Pair{X}{E}\).
-Therefore, \(\mathbf{r}\Pair*{X/{\sim}}{\overline{E}} \subseteq \mathbf{r}\Pair{X}{E}\), and so~\Cref{1.2.9.ii:quotient-induces-same-equivalence-relation} holds.
-
 \Cref{1.2.9.ii:quotient-isomorphism}:
 First, note that~\eqref{eq:1.2.9.ii:quotient-isomorphism-component} is well-defined (as a set function) and surjective by~\Cref{1.2.9.ii:equivalence-class-lemma}.
 We claim that it is a morphism in \(\cat{M}\) tracked by \(e \coloneqq \Lambda n . n\).
@@ -432,3 +409,32 @@ Moreover, for every \(x \in X\), the existence predicates assign the same set \(
 Hence, \(\varphi_{\Pair{X}{E}}\) is an isomorphism.
 Thus, \(\varphi\) is a natural isomorphism and~\Cref{1.2.9.ii:quotient-isomorphism} holds.
 \end{partsolution}
+
+\begin{remark}\label{remark:1.2.9:idempotence}
+Intuitively, forcing images to be disjoint is idempotent: once the images are disjoint, there is nothing left to identify.
+Part of this holds for every reflection.
+Indeed, since \(\iota \circ J = \NN / \Parens{}\) and \(J\) is an equivalence, \Cref{1.2.9.ii:quotient-isomorphism} shows that \(Q\) is left adjoint to \(\iota\) with unit \(q\).
+Every reflection induces an idempotent monad (see~\cite[Proposition~4.2.3 and Corollary~4.2.4]{MR1313497}), so the functor \(T \coloneqq \iota \circ Q\) satisfies \(T \circ T \cong T\) canonically.
+Likewise, \(\mathbf{r}\) sends \(q_{\Pair{X}{E}}\) to an isomorphism \(\mathbf{r}\Pair{X}{E} \cong \mathbf{r}\Pair*{X/{\sim}}{\overline{E}}\) in \(\PER\) for every \(\omega\)-set \(\Pair{X}{E}\).
+
+In the present situation, more is true: these partial equivalence relations on \(\NN\) are equal, i.e.,
+\begin{equation}\label{eq:1.2.9:quotient-same-per}
+\mathbf{r}\Pair{X}{E} = \mathbf{r}\Pair*{X/{\sim}}{\overline{E}}.
+\end{equation}
+To see this, first suppose \(\Pair{m}{m^\prime} \in \mathbf{r}\Pair{X}{E}\), so that there exist \(x, x^\prime \in X\) with \(x \sim x^\prime\), \(m \in E(x)\), and \(m^\prime \in E(x^\prime)\).
+Then, in particular, \(\EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x} \sim_{\Pair*{X/{{\sim}_{\Pair{X}{E}}}}{\overline{E}}} \EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x^\prime}\), \(m \in \overline{E}\Parens*{\EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x}}\), and \(m^\prime \in \overline{E}\Parens*{\EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x^\prime}}\), so \(\Pair{m}{m^\prime} \in \mathbf{r}\Pair*{X/{\sim}}{\overline{E}}\).
+Therefore, \(\mathbf{r}\Pair{X}{E} \subseteq \mathbf{r}\Pair*{X/{\sim}}{\overline{E}}\).
+
+Conversely, suppose \(\Pair{m}{m^\prime} \in \mathbf{r}\Pair*{X/{\sim}}{\overline{E}}\).
+Choose \(x, x^\prime \in X\) with \(\EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x} \sim_{\Pair*{X/{{\sim}_{\Pair{X}{E}}}}{\overline{E}}} \EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x^\prime}\), \(m \in \overline{E}\Parens*{\EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x}}\), and \(m^\prime \in \overline{E}\Parens*{\EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x^\prime}}\).
+By~\Cref{1.2.9.ii:quotienting-makes-modest-sets}, \(\Pair*{X/{\sim}}{\overline{E}}\) is modest, so distinct points of \(X/{\sim}\) have disjoint existence sets.
+Hence \(\sim_{\Pair*{X/{{\sim}_{\Pair{X}{E}}}}{\overline{E}}}\), being the transitive closure of the equality relation, is itself the equality relation on \(X/{\sim}\).
+Therefore, \(\EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x} = \EquivalenceClass*{{\sim}_{\Pair{X}{E}}}{x^\prime}\), i.e., \(x \sim x^\prime\).
+By the definition of \(\overline{E}\), there exist \(y, y^\prime \in X\) with \(y \sim x\), \(y^\prime \sim x^\prime\), \(m \in E(y)\), and \(m^\prime \in E(y^\prime)\).
+Then \(y \sim x \sim x^\prime \sim y^\prime\), so \(\Pair{m}{m^\prime} \in \mathbf{r}\Pair{X}{E}\).
+Therefore, \(\mathbf{r}\Pair*{X/{\sim}}{\overline{E}} \subseteq \mathbf{r}\Pair{X}{E}\), and so~\eqref{eq:1.2.9:quotient-same-per} holds.
+
+Consequently, the unit \(\eta_{\Pair*{X/{\sim}}{\overline{E}}}\) has the same domain and codomain as \(\varphi_{\Pair{X}{E}}\), and in fact \(\varphi_{\Pair{X}{E}} = \eta_{\Pair*{X/{\sim}}{\overline{E}}}\).
+Indeed, if \(x \in X\) and \(m \in E(x)\), then \(m \in \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}\), so both maps send \(\EquivalenceClass{\sim}{x}\) to the equivalence class of \(m\), by~\Cref{1.2.9.ii:equivalence-class-lemma} and the definition of the unit, respectively.
+Since \(\Pair*{X/{\sim}}{\overline{E}}\) is modest, this gives another proof, via~\partref{1}{2}{9}{i}, that \(\varphi_{\Pair{X}{E}}\) is an isomorphism.
+\end{remark}
