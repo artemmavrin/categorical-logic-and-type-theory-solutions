@@ -220,9 +220,20 @@ E_Y(f(y))
 \end{equation*}
 Therefore, \(e \cdot n \in \overline{E_Y}\Parens*{Q(f)\Parens*{\EquivalenceClass*{\sim_{\Pair{X}{E_X}}}{x}}}\), completing the proof that \(e\) tracks \(Q(f)\), and hence that~\eqref{eq:1.2.9.ii:quotient-functor-morphism-assignment} is a \emph{bona fide} morphism in \(\cat{M}\).
 
+So far, we have the data of both an object and morphism assignment of a functor \(Q : \omegaSets \to \cat{M}\).
+It's clear that \(Q\) preserves identities.
+Moreover, if \(f : \Pair{X}{E_X} \to \Pair{Y}{E_Y}\) and \(g : \Pair{Y}{E_Y} \to \Pair{Z}{E_Z}\) are two composable morphisms in \(\omegaSets\) and \(x \in X\), then we have
+\begin{align*}
+Q(g \circ f)\Parens*{\EquivalenceClass*{\sim_{\Pair*{X}{E_X}}}{x}}
+&= \EquivalenceClass*{\sim_{\Pair*{Z}{E_Z}}}{g(f(x))} \\
+&= Q(g)\Parens*{\EquivalenceClass*{\sim_{\Pair*{Y}{E_Y}}}{f(x)}} \\
+&= Q(g)\Parens*{Q(f)\Parens*{\EquivalenceClass*{\sim_{\Pair*{X}{E_X}}}{x}}},
+\end{align*}
+so \(Q(g \circ f) = Q(g) \circ Q(f)\).
+Therefore, \(Q\) is a genuine functor \(\omegaSets \to \cat{M}\).
+
 % TODO:
-% 1. Prove functor axioms for Q
-% 2. Construct a "quotient map" natural transformation q : 1 ⟶ Q with components (X, E) ⟶ Q(X, E), x ⟼ [x]
-% 3. Construct a natural isomorphism φ : Q ⟶ 𝐽 ∘ r with φ ∘ q = 𝜂
+% 1. Construct a "quotient map" natural transformation q : 1 ⟶ Q with components (X, E) ⟶ Q(X, E), x ⟼ [x]
+% 2. Construct a natural isomorphism φ : Q ⟶ 𝐽 ∘ r with φ ∘ q = 𝜂
 
 \end{partsolution}
