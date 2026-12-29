@@ -394,16 +394,23 @@ e \cdot n
 \end{equation*}
 Therefore, \(\varphi_{\Pair{X}{E}}\) is a genuine morphism in \(\cat{M}\) for every \(\omega\)-set \(\Pair{X}{E}\).
 
+Moreover, the diagram~\eqref{eq:1.2.9.ii:quotient-isomorphism-diagram} commutes by~\Cref{1.2.9.ii:equivalence-class-lemma}.
+
 To see that \(\varphi\) is a natural transformation \(Q \Rightarrow J \circ \mathbf{r}\), start with a morphism \(f : \Pair{X}{E_X} \to \Pair{Y}{E_Y}\) in \(\omegaSets\).
 Since \(\eta\) is natural and \(J\) is the identity on morphisms, we have
 \begin{equation}\label{eq:1.2.9.ii:eta-naturality}
 \mathbf{r}(f) \circ \eta_{\Pair{X}{E_X}} = \eta_{\Pair{Y}{E_Y}} \circ f
 \end{equation}
 as morphisms \(\Pair{X}{E_X} \to \Pair{\NN / \mathbf{r}\Pair{Y}{E_Y}}{\in}\) in \(\omegaSets\).
-Then the computation in~\Cref{fig:1.2.9.ii:naturality-of-quotient-isomorphism} shows that
-\begin{equation*}
-J(\mathbf{r}(f)) \circ \varphi_{\Pair{X}{E_X}} = \varphi_{\Pair{Y}{E_Y}} \circ Q(f).
-\end{equation*}
+Therefore,
+\begin{align*}
+J(\mathbf{r}(f)) \circ \varphi_{\Pair{X}{E_X}} \circ q_{\Pair{X}{E_X}}
+&= \mathbf{r}(f) \circ \eta_{\Pair{X}{E_X}} && \text{by~\eqref{eq:1.2.9.ii:quotient-isomorphism-diagram}} \\
+&= \eta_{\Pair{Y}{E_Y}} \circ f && \text{by~\eqref{eq:1.2.9.ii:eta-naturality}} \\
+&= \varphi_{\Pair{Y}{E_Y}} \circ q_{\Pair{Y}{E_Y}} \circ f && \text{by~\eqref{eq:1.2.9.ii:quotient-isomorphism-diagram}} \\
+&= \varphi_{\Pair{Y}{E_Y}} \circ Q(f) \circ q_{\Pair{X}{E_X}} && \text{by~\Cref{1.2.9.ii:quotient-natural-transformation}.}
+\end{align*}
+Since \(q_{\Pair{X}{E_X}}\) is surjective, it follows that \(J(\mathbf{r}(f)) \circ \varphi_{\Pair{X}{E_X}} = \varphi_{\Pair{Y}{E_Y}} \circ Q(f)\).
 That is, the following diagram commutes:
 \begin{equation*}
 \begin{tikzcd}
@@ -415,23 +422,7 @@ That is, the following diagram commutes:
 \end{equation*}
 Thus, \(\varphi\) is a natural transformation.
 
-\begin{figure}
-\begin{align*}
-&J(\mathbf{r}(f))\Parens*{\varphi_{\Pair{X}{E_X}}\Parens*{\EquivalenceClass*{{\sim}_{\Pair{X}{E_X}}}{x}}} \\
-&\qquad= \mathbf{r}(f)\Parens*{\overline{E_X}\Parens*{\EquivalenceClass*{{\sim}_{\Pair{X}{E_X}}}{x}}} \\
-&\qquad= \mathbf{r}(f)\Parens*{\EquivalenceClass{\mathbf{r}\Pair{X}{E_X}}{m}} && \text{by~\Cref{1.2.9.ii:equivalence-class-lemma}} \\
-&\qquad= \mathbf{r}(f)\Parens*{\eta_{\Pair{X}{E_X}}(x)} \\
-&\qquad= \eta_{\Pair{Y}{E_Y}}(f(x)) && \text{by~\eqref{eq:1.2.9.ii:eta-naturality}} \\
-&\qquad= \EquivalenceClass{\mathbf{r}\Pair{Y}{E_Y}}{n} \\
-&\qquad= \overline{E_Y}\Parens*{\EquivalenceClass*{{\sim}_{\Pair{Y}{E_Y}}}{f(x)}} && \text{by~\Cref{1.2.9.ii:equivalence-class-lemma}} \\
-&\qquad= \varphi_{\Pair{Y}{E_Y}}\Parens*{\EquivalenceClass*{{\sim}_{\Pair{Y}{E_Y}}}{f(x)}} \\
-&\qquad= \varphi_{\Pair{Y}{E_Y}}\Parens*{Q(f)\Parens*{\EquivalenceClass*{{\sim}_{\Pair{X}{E_X}}}{x}}}.
-\end{align*}
-\caption{Naturality of \(\varphi\) at a morphism \(f : \Pair{X}{E_X} \to \Pair{Y}{E_Y}\) in \(\omegaSets\), where \(x \in X\), \(m \in E_X(x)\), and \(n \in E_Y(f(x))\).}
-\label{fig:1.2.9.ii:naturality-of-quotient-isomorphism}
-\end{figure}
-
-Moreover, the diagram~\eqref{eq:1.2.9.ii:quotient-isomorphism-diagram} commutes by~\Cref{1.2.9.ii:equivalence-class-lemma}, so it suffices to show that each component \(\varphi_{\Pair{X}{E}}\) is an isomorphism.
+It remains to show that each component \(\varphi_{\Pair{X}{E}}\) is an isomorphism.
 Let \(\Pair{X}{E}\) be an \(\omega\)-set.
 By~\Cref{1.2.9.ii:quotient-induces-same-equivalence-relation}, we may write
 \begin{equation*}
