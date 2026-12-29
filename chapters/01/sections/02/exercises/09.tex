@@ -32,6 +32,7 @@ where \(\sim\) is the transitive closure of the relation \(\smile\) on \(X\) giv
 \begin{equation*}
 x \smile x^\prime \Leftrightarrow E(x) \cap E(x^\prime) \neq \emptyset.
 \end{equation*}
+Note that \(\smile\) is reflexive since \(E(x)\) is nonempty for each \(x \in X\), and \(\smile\) is clearly symmetric, so \(\sim\) is an equivalence relation.
 The adjunction is given by the bijective correspondence
 \begin{prooftree}
 \AxiomC{\(\mathbf{r}\Pair{X}{E} \xrightarrow{\;f\;} R \quad \text{in } \PER\)}
@@ -146,4 +147,82 @@ E(x) \coloneqq f^{-1}(\SetOf{x}).
 \end{equation*}
 Then \(\Pair{X}{E}\) is an \(\omega\)-set (since \(f\) is surjective, so each \(E(x)\) is nonempty) and modest (since preimages of singletons are necessarily pairwise disjoint).
 These two constructions are mutually inverse: the fibres of the display map \(U \to X\) are the original sets \(E(x)\), and gluing the fibres of \(f\) back together recovers \(f\) (on the nose, not merely up to isomorphism, since we identify the coproduct with a subset of \(\NN\)).
+\end{partsolution}
+
+\begin{partsolution}{ii}
+As in the proof of \partref{1}{2}{9}{i}, let \(\cat{M}\) be the full subcategory of \(\omegaSets\) on the modest sets, and let
+\begin{equation*}
+J : \PER \xrightarrow{\;\simeq\;} \cat{M}, \qquad R \mapsto \Pair{\NN / R}{\in}
+\end{equation*}
+be the equivalence of categories from~\partref{1}{2}{9}{i}.
+Under this equivalence, the reflector \(\mathbf{r} : \omegaSets \to \PER\) corresponds to the functor \(J \circ \mathbf{r} : \omegaSets \to \cat{M}\), and the exercise asks for a description of this functor in terms of quotients.
+
+For an \(\omega\)-set \(\Pair{X}{E}\), let \(\sim\) be the equivalence relation on \(X\) from~\Cref{remark:1.2.9:omega-sets-reflection-in-PER}.
+We may also write \(\sim_{\Pair{X}{E}}\) to emphasize the dependence of \(\sim\) on \(\Pair{X}{E}\).
+Define
+\begin{align*}
+\overline{E} &: X/{\sim} \to \PowerSet{\NN}, &
+\overline{E}(\EquivalenceClass{\sim}{x}) &\coloneqq \bigcup_{y \in \EquivalenceClass{\sim}{x}} E(y).
+\end{align*}
+Observe that \(\overline{E}\) is well-defined since it does not depend on a representative of an equivalence class of \(\sim\).
+Note that for every \(x \in X\), we have \(E(x) \neq \emptyset\) since \(\Pair{X}{E}\) is an \(\omega\)-set, whence \(\overline{E}(\EquivalenceClass{\sim}{x}) \neq \emptyset\) since \(E(x) \subseteq \overline{E}(\EquivalenceClass{\sim}{x})\).
+Therefore, \(\Pair*{X/{\sim}}{\overline{E}}\) is an \(\omega\)-set.
+
+Moreover, we claim that \(\Pair*{X/{\sim}}{\overline{E}}\) is modest.
+Indeed, suppose \(x, x^\prime \in X\) and
+\begin{equation*}
+n \in \overline{E}(\EquivalenceClass{\sim}{x}) \cap \overline{E}(\EquivalenceClass{\sim}{x^\prime}),
+\end{equation*}
+so that there exist \(y, y^\prime \in X\) with \(y \sim x\), \(y^\prime \sim x^\prime\), and \(n \in E(y) \cap E(y^\prime)\).
+But then \(y \sim y^\prime\), so \(x \sim x^\prime\), and hence \(\EquivalenceClass{\sim}{x} = \EquivalenceClass{\sim}{x^\prime}\), completing the verification of the claim.
+
+Denote the construction \(\Pair{X}{E} \mapsto \Pair*{X/{\sim}}{\overline{E}}\) by \(Q\); we will show that this is the object assignment of a functor
+\begin{equation*}
+Q : \omegaSets \to \cat{M}.
+\end{equation*}
+To construct the corresponding morphism assignment, for a morphism \(f : \Pair{X}{E_X} \to \Pair{Y}{E_Y}\) in \(\omegaSets\), tracked by \(e \in \NN\), define
+\begin{equation}\label{eq:1.2.9.ii:quotient-functor-morphism-assignment}
+\begin{aligned}
+Q(f) &: Q\Pair{X}{E_X} \to Q\Pair{Y}{E_Y}, &
+\EquivalenceClass*{\sim_{\Pair*{X}{E_X}}}{x} &\mapsto \EquivalenceClass*{\sim_{\Pair*{Y}{E_Y}}}{f(x)}.
+\end{aligned}
+\end{equation}
+First, observe that~\eqref{eq:1.2.9.ii:quotient-functor-morphism-assignment} is well-defined as an ordinary set function
+\begin{equation*}
+Q(f) : X/{\sim_{\Pair*{X}{E_X}}} \to Y/{\sim_{\Pair*{Y}{E_Y}}}
+\end{equation*}
+as follows.
+Suppose \(x, x^\prime \in X\) with \(\EquivalenceClass*{\sim_{\Pair*{X}{E_X}}}{x} = \EquivalenceClass*{\sim_{\Pair*{X}{E_X}}}{x^\prime}\).
+By the definition of \(\sim_{\Pair*{X}{E_X}}\), there exist a positive integer \(m\) and \(x_0, \ldots, x_m \in X\) such that \(x_0 = x\), \(x_m = x^\prime\), and \(E_X(x_i) \cap E_X(x_{i+1}) \neq \emptyset\) for \(i \in \SetOf{0, \ldots, m - 1}\).
+For each \(i \in \SetOf{0, \ldots, m - 1}\), choose
+\begin{equation*}
+n_i \in E_X(x_i) \cap E_X(x_{i+1})
+\end{equation*}
+and observe, since \(f\) is a morphism in \(\omegaSets\) tracked by \(e\), that \(e \cdot n_i\) is defined, and
+\begin{equation*}
+e \cdot n_i \in E_Y(f(x_i)) \cap E_Y(f(x_{i+1})).
+\end{equation*}
+In particular, \(E_Y(f(x_i)) \cap E_Y(f(x_{i+1})) \neq \emptyset\) for \(i \in \SetOf{0, \ldots, m - 1}\), so
+\begin{equation*}
+f(x) \sim_{\Pair*{Y}{E_Y}} f(x^\prime).
+\end{equation*}
+Therefore,~\eqref{eq:1.2.9.ii:quotient-functor-morphism-assignment} is a well-defined set function.
+
+Next, we claim that \(Q(f)\) is tracked by \(e\), just like \(f\).
+To this end, take \(x \in X\) and \(n \in \overline{E_X}\Parens*{\EquivalenceClass{\sim_{\Pair{X}{E_X}}}{x}}\).
+Then there exists a \(y \in X\) with \(y \sim_{\Pair{X}{E_X}} x\) and \(n \in E_X(y)\).
+Therefore, \(e \cdot n\) is defined, and \(e \cdot n \in E_Y(f(y))\).
+By the argument in the preceding paragraph, since \(y \sim_{\Pair{X}{E_X}} x\), it follows that \(f(y) \sim_{\Pair{Y}{E_Y}} f(x)\), so
+\begin{equation*}
+E_Y(f(y))
+\subseteq \overline{E_Y}\Parens*{\EquivalenceClass*{\sim_{\Pair{Y}{E_Y}}}{f(x)}}
+= \overline{E_Y}\Parens*{Q(f)\Parens*{\EquivalenceClass*{\sim_{\Pair{X}{E_X}}}{x}}}.
+\end{equation*}
+Therefore, \(e \cdot n \in \overline{E_Y}\Parens*{Q(f)\Parens*{\EquivalenceClass*{\sim_{\Pair{X}{E_X}}}{x}}}\), completing the proof that \(e\) tracks \(Q(f)\), and hence that~\eqref{eq:1.2.9.ii:quotient-functor-morphism-assignment} is a \emph{bona fide} morphism in \(\cat{M}\).
+
+% TODO:
+% 1. Prove functor axioms for Q
+% 2. Construct a "quotient map" natural transformation q : 1 ⟶ Q with components (X, E) ⟶ Q(X, E), x ⟼ [x]
+% 3. Construct a natural isomorphism φ : Q ⟶ 𝐽 ∘ r with φ ∘ q = 𝜂
+
 \end{partsolution}
