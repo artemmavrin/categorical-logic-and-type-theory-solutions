@@ -150,7 +150,8 @@ These two constructions are mutually inverse: the fibres of the display map \(U 
 \end{partsolution}
 
 \begin{partsolution}{ii}
-As in the proof of \partref{1}{2}{9}{i}, let \(\cat{M}\) be the full subcategory of \(\omegaSets\) on the modest sets, and let
+As in the proof of \partref{1}{2}{9}{i}, let \(\cat{M}\) be the full subcategory of \(\omegaSets\) on the modest sets, and let \(\iota : \cat{M} \hookrightarrow \omegaSets\) be the inclusion functor.
+Also, let
 \begin{equation*}
 J : \PER \xrightarrow{\;\simeq\;} \cat{M}, \qquad R \mapsto \Pair{\NN / R}{\in}
 \end{equation*}
@@ -165,9 +166,72 @@ Define
 \overline{E}(\EquivalenceClass{\sim}{x}) &\coloneqq \bigcup_{y \in \EquivalenceClass{\sim}{x}} E(y).
 \end{align*}
 Observe that \(\overline{E}\) is well-defined since it does not depend on a representative of an equivalence class of \(\sim\).
+
+Now we can formulate an equivalent characterization of the reflector \(J \circ \mathbf{r} : \omegaSets \to \cat{M}\) in terms of quotients.
+We claim the following:
+\begin{enumerate}
+\item\label{1.2.9.ii:quotienting-makes-modest-sets}
+For every \(\omega\)-set \(\Pair{X}{E}\), the pair \(\Pair*{X/{\sim}}{\overline{E}}\) is a modest \(\omega\)-set.
+\item\label{1.2.9.ii:quotienting-technical-lemma}
+If \(f : \Pair{X}{E_X} \to \Pair{Y}{E_Y}\) is a morphism in \(\omegaSets\) and \(x, x^\prime \in X\) such that \(x \sim_{\Pair{X}{E_X}} x^\prime\), then \(f(x) \sim_{\Pair{Y}{E_Y}} f(x^\prime)\).
+\item\label{1.2.9.ii:quotient-functor}
+There is a ``quotienting'' functor
+\begin{equation*}
+Q : \omegaSets \to \cat{M}
+\end{equation*}
+whose object assignment is
+\begin{equation*}
+\Pair{X}{E} \mapsto \Pair*{X/{\sim}}{\overline{E}}
+\end{equation*}
+and whose morphism assignment maps a morphism
+\begin{equation*}
+f : \Pair{X}{E_X} \to \Pair{Y}{E_Y}
+\end{equation*}
+in \(\omegaSets\) to the morphism
+\begin{equation}\label{eq:1.2.9.ii:quotient-functor-morphism-assignment}
+\begin{aligned}
+Q(f) : \Pair*{X/{\sim_{\Pair{X}{E_X}}}}{\overline{E_X}} &\to \Pair*{Y/{\sim_{\Pair{Y}{E_Y}}}}{\overline{E_Y}}, \\
+\EquivalenceClass*{\sim_{\Pair*{X}{E_X}}}{x} &\mapsto \EquivalenceClass*{\sim_{\Pair*{Y}{E_Y}}}{f(x)}
+\end{aligned}
+\end{equation}
+in \(\cat{M}\).
+\item\label{1.2.9.ii:quotient-natural-transformation}
+There is a ``quotienting'' natural transformation
+\begin{equation*}
+\begin{tikzcd}[column sep=small]
+\omegaSets \arrow[rr, "\id{\omegaSets}"{above}, ""{name=U, below}] \arrow[dr, "Q"{below left}] & & \omegaSets \\
+& \cat{M} \arrow[ur, hookrightarrow, "\iota"{below right}] \arrow[Rightarrow, shorten=2ex, from=U, to=2-2, "q"{right}]
+\end{tikzcd}
+\end{equation*}
+whose component at an \(\omega\)-set \(\Pair{X}{E}\) is the map
+\begin{align*}
+q_{\Pair{X}{E}} &: \Pair{X}{E} \to \Pair*{X/{\sim}}{\overline{E}}, &
+q_{\Pair{X}{E}}(x) &\coloneqq \EquivalenceClass{\sim}{x}.
+\end{align*}
+\item\label{1.2.9.ii:quotient-isomorphism}
+There is a natural isomorphism
+\begin{equation*}
+\begin{tikzcd}[column sep=small]
+\omegaSets \arrow[rr, "Q"{above}, ""{name=U, below}] \arrow[dr, "\mathbf{r}"{below left}] & & \cat{M} \\
+& \PER \arrow[ur, "J"{below right}] \arrow[Rightarrow, shorten=2ex, from=U, to=2-2, "\varphi"{right}, "\sim"{sloped, below=0.5ex}]
+\end{tikzcd}
+\end{equation*}
+such that the diagram
+\begin{equation*}
+\begin{tikzcd}
+& \Pair{X}{E} \arrow[dl, "q_{\Pair{X}{E}}"{above left}] \arrow[dr, "\eta_{\Pair{X}{E}}"{above right}] & \\
+\Pair*{X/{\sim}}{\overline{E}} \arrow[rr, "\sim"{above}, "\varphi_{\Pair{X}{E}}"{below}] & & \Pair*{\NN / \mathbf{r}\Pair{X}{E}}{\in}
+\end{tikzcd}
+\end{equation*}
+in \(\omegaSets\) commutes for every \(\omega\)-set \(\Pair{X}{E}\).
+\end{enumerate}
+Having demonstrated~\Cref{1.2.9.ii:quotienting-makes-modest-sets,1.2.9.ii:quotienting-technical-lemma,1.2.9.ii:quotient-functor,1.2.9.ii:quotient-natural-transformation,1.2.9.ii:quotient-isomorphism}, we will have shown that the quotienting functor \(Q : \omegaSets \to \cat{M}\) turns an \(\omega\)-set into a modest set by identifying points that are connected by a chain of overlapping existence sets, thereby yielding an existence predicate on the quotient with disjoint images.
+Moreover, \(Q\) will have been shown to be naturally isomorphic to the reflector \(J \circ \mathbf{r}\), with the quotient maps \(q_{\Pair{X}{E}}\) corresponding to the components \(\eta_{\Pair{X}{E}}\) of the unit under this isomorphism, as desired.
+
+\Cref{1.2.9.ii:quotienting-makes-modest-sets}:
+Take an \(\omega\)-set \(\Pair{X}{E}\).
 Note that for every \(x \in X\), we have \(E(x) \neq \emptyset\) since \(\Pair{X}{E}\) is an \(\omega\)-set, whence \(\overline{E}(\EquivalenceClass{\sim}{x}) \neq \emptyset\) since \(E(x) \subseteq \overline{E}(\EquivalenceClass{\sim}{x})\).
 Therefore, \(\Pair*{X/{\sim}}{\overline{E}}\) is an \(\omega\)-set.
-
 Moreover, we claim that \(\Pair*{X/{\sim}}{\overline{E}}\) is modest.
 Indeed, suppose \(x, x^\prime \in X\) and
 \begin{equation*}
@@ -175,24 +239,10 @@ n \in \overline{E}(\EquivalenceClass{\sim}{x}) \cap \overline{E}(\EquivalenceCla
 \end{equation*}
 so that there exist \(y, y^\prime \in X\) with \(y \sim x\), \(y^\prime \sim x^\prime\), and \(n \in E(y) \cap E(y^\prime)\).
 But then \(y \sim y^\prime\), so \(x \sim x^\prime\), and hence \(\EquivalenceClass{\sim}{x} = \EquivalenceClass{\sim}{x^\prime}\), completing the verification of the claim.
+Therefore,~\Cref{1.2.9.ii:quotienting-makes-modest-sets} holds.
 
-Denote the construction \(\Pair{X}{E} \mapsto \Pair*{X/{\sim}}{\overline{E}}\) by \(Q\); we will show that this is the object assignment of a functor
-\begin{equation*}
-Q : \omegaSets \to \cat{M}.
-\end{equation*}
-To construct the corresponding morphism assignment, for a morphism \(f : \Pair{X}{E_X} \to \Pair{Y}{E_Y}\) in \(\omegaSets\), tracked by \(e \in \NN\), define
-\begin{equation}\label{eq:1.2.9.ii:quotient-functor-morphism-assignment}
-\begin{aligned}
-Q(f) &: Q\Pair{X}{E_X} \to Q\Pair{Y}{E_Y}, &
-\EquivalenceClass*{\sim_{\Pair*{X}{E_X}}}{x} &\mapsto \EquivalenceClass*{\sim_{\Pair*{Y}{E_Y}}}{f(x)}.
-\end{aligned}
-\end{equation}
-First, observe that~\eqref{eq:1.2.9.ii:quotient-functor-morphism-assignment} is well-defined as an ordinary set function
-\begin{equation*}
-Q(f) : X/{\sim_{\Pair*{X}{E_X}}} \to Y/{\sim_{\Pair*{Y}{E_Y}}}
-\end{equation*}
-as follows.
-Suppose \(x, x^\prime \in X\) with \(\EquivalenceClass*{\sim_{\Pair*{X}{E_X}}}{x} = \EquivalenceClass*{\sim_{\Pair*{X}{E_X}}}{x^\prime}\).
+\Cref{1.2.9.ii:quotienting-technical-lemma}:
+Take a morphism \(f : \Pair{X}{E_X} \to \Pair{Y}{E_Y}\) in \(\omegaSets\), tracked by \(e \in \NN\), and take \(x, x^\prime \in X\) such that \(x \sim_{\Pair{X}{E_X}} x^\prime\).
 By the definition of \(\sim_{\Pair*{X}{E_X}}\), there exist a positive integer \(m\) and \(x_0, \ldots, x_m \in X\) such that \(x_0 = x\), \(x_m = x^\prime\), and \(E_X(x_i) \cap E_X(x_{i+1}) \neq \emptyset\) for \(i \in \SetOf{0, \ldots, m - 1}\).
 For each \(i \in \SetOf{0, \ldots, m - 1}\), choose
 \begin{equation*}
@@ -206,13 +256,17 @@ In particular, \(E_Y(f(x_i)) \cap E_Y(f(x_{i+1})) \neq \emptyset\) for \(i \in \
 \begin{equation*}
 f(x) \sim_{\Pair*{Y}{E_Y}} f(x^\prime).
 \end{equation*}
-Therefore,~\eqref{eq:1.2.9.ii:quotient-functor-morphism-assignment} is a well-defined set function.
+Therefore,~\Cref{1.2.9.ii:quotienting-technical-lemma} holds.
 
-Next, we claim that \(Q(f)\) is tracked by \(e\), just like \(f\).
-To this end, take \(x \in X\) and \(n \in \overline{E_X}\Parens*{\EquivalenceClass{\sim_{\Pair{X}{E_X}}}{x}}\).
+\Cref{1.2.9.ii:quotient-functor}:
+To show that \(Q\) is a functor as specified, it suffices to show that its object and morphism assignments are well-defined and that its morphism assignment satisfies the functoriality axioms.
+First, its object assignment is well-defined by~\Cref{1.2.9.ii:quotienting-makes-modest-sets}.
+Next, its morphism assignment is well-defined as an ordinary set function (i.e., independent of the choice of representative of an equivalence class) by~\Cref{1.2.9.ii:quotienting-technical-lemma}.
+Moreover, we claim that if \(f : \Pair{X}{E_X} \to \Pair{Y}{E_Y}\) is a morphism in \(\omegaSets\) tracked by \(e \in \NN\), then \(Q(f)\) is also tracked by \(e\) as a morphism \(\Pair*{X/{{\sim}_{\Pair{X}{E_X}}}}{\overline{E_X}} \to \Pair*{Y/{{\sim}_{\Pair{Y}{E_Y}}}}{\overline{E_Y}}\) in \(\cat{M}\).
+Indeed, take \(x \in X\) and \(n \in \overline{E_X}\Parens*{\EquivalenceClass{\sim_{\Pair{X}{E_X}}}{x}}\).
 Then there exists a \(y \in X\) with \(y \sim_{\Pair{X}{E_X}} x\) and \(n \in E_X(y)\).
 Therefore, \(e \cdot n\) is defined, and \(e \cdot n \in E_Y(f(y))\).
-By the argument in the preceding paragraph, since \(y \sim_{\Pair{X}{E_X}} x\), it follows that \(f(y) \sim_{\Pair{Y}{E_Y}} f(x)\), so
+By~\Cref{1.2.9.ii:quotienting-technical-lemma}, since \(y \sim_{\Pair{X}{E_X}} x\), it follows that \(f(y) \sim_{\Pair{Y}{E_Y}} f(x)\), so
 \begin{equation*}
 E_Y(f(y))
 \subseteq \overline{E_Y}\Parens*{\EquivalenceClass*{\sim_{\Pair{Y}{E_Y}}}{f(x)}}
@@ -230,7 +284,7 @@ Q(g \circ f)\Parens*{\EquivalenceClass*{\sim_{\Pair*{X}{E_X}}}{x}}
 &= Q(g)\Parens*{Q(f)\Parens*{\EquivalenceClass*{\sim_{\Pair*{X}{E_X}}}{x}}},
 \end{align*}
 so \(Q(g \circ f) = Q(g) \circ Q(f)\).
-Therefore, \(Q\) is a genuine functor \(\omegaSets \to \cat{M}\).
+Therefore, \(Q\) is a genuine functor \(\omegaSets \to \cat{M}\), so~\Cref{1.2.9.ii:quotient-functor} holds.
 
 % TODO:
 % 1. Construct a "quotient map" natural transformation q : 1 ⟶ Q with components (X, E) ⟶ Q(X, E), x ⟼ [x]
