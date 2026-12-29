@@ -424,38 +424,11 @@ Thus, \(\varphi\) is a natural transformation.
 
 It remains to show that each component \(\varphi_{\Pair{X}{E}}\) is an isomorphism.
 Let \(\Pair{X}{E}\) be an \(\omega\)-set.
-By~\Cref{1.2.9.ii:quotient-induces-same-equivalence-relation}, we may write
-\begin{equation*}
-R \coloneqq \mathbf{r}\Pair{X}{E} = \mathbf{r}\Pair*{X/{\sim}}{\overline{E}}.
-\end{equation*}
-Since \(\Pair*{X/{\sim}}{\overline{E}}\) is modest by~\Cref{1.2.9.ii:quotienting-makes-modest-sets},~\expartref{1}{2}{9}{i} implies that
-\begin{equation*}
-\eta_{\Pair*{X/{\sim}}{\overline{E}}} : \Pair*{X/{\sim}}{\overline{E}} \to \Pair{\NN/R}{\in}
-\end{equation*}
-is an isomorphism.
-
-We claim that \(\varphi_{\Pair{X}{E}} = \eta_{\Pair*{X/{\sim}}{\overline{E}}}\).
-To see this, let \(x \in X\) and choose \(m \in E(x)\).
-Then \(m \in \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}\), so
-\begin{equation*}
-\eta_{\Pair*{X/{\sim}}{\overline{E}}}\Parens*{q_{\Pair{X}{E}}(x)}
-= \EquivalenceClass{R}{m}
-= \eta_{\Pair{X}{E}}(x).
-\end{equation*}
-Together with~\eqref{eq:1.2.9.ii:quotient-isomorphism-diagram}, this shows that both triangles in the following diagram commute:
-\begin{equation*}
-\begin{tikzcd}
-\Pair*{X/{\sim}}{\overline{E}} \arrow[dr, "\varphi_{\Pair{X}{E}}"{below left}]
-& \Pair{X}{E} \arrow[l, "q_{\Pair{X}{E}}"{above}] \arrow[d, "\eta_{\Pair{X}{E}}"{description}] \arrow[r, "q_{\Pair{X}{E}}"{above}]
-& \Pair*{X/{\sim}}{\overline{E}} \arrow[dl, "\eta_{\Pair*{X/{\sim}}{\overline{E}}}"{below right}] \\
-& \Pair{\NN/R}{\in}. &
-\end{tikzcd}
-\end{equation*}
-Therefore,
-\begin{equation*}
-\varphi_{\Pair{X}{E}} \circ q_{\Pair{X}{E}} = \eta_{\Pair{X}{E}} = \eta_{\Pair*{X/{\sim}}{\overline{E}}} \circ q_{\Pair{X}{E}},
-\end{equation*}
-and since \(q_{\Pair{X}{E}}\) is surjective, \(\varphi_{\Pair{X}{E}} = \eta_{\Pair*{X/{\sim}}{\overline{E}}}\).
-In particular, \(\varphi_{\Pair{X}{E}}\) is an isomorphism.
+We have already seen that \(\varphi_{\Pair{X}{E}}\) is surjective.
+To see that it is injective, suppose \(x, x^\prime \in X\) with \(\varphi_{\Pair{X}{E}}\Parens*{\EquivalenceClass{\sim}{x}} = \varphi_{\Pair{X}{E}}\Parens*{\EquivalenceClass{\sim}{x^\prime}}\), i.e., \(\overline{E}\Parens*{\EquivalenceClass{\sim}{x}} = \overline{E}\Parens*{\EquivalenceClass{\sim}{x^\prime}}\).
+Since this set is nonempty and \(\Pair*{X/{\sim}}{\overline{E}}\) is modest by~\Cref{1.2.9.ii:quotienting-makes-modest-sets}, it follows that \(\EquivalenceClass{\sim}{x} = \EquivalenceClass{\sim}{x^\prime}\).
+Therefore, \(\varphi_{\Pair{X}{E}}\) is a bijection.
+Moreover, for every \(x \in X\), the existence predicates assign the same set \(\overline{E}\Parens*{\EquivalenceClass{\sim}{x}}\) to \(\EquivalenceClass{\sim}{x}\) and to \(\varphi_{\Pair{X}{E}}\Parens*{\EquivalenceClass{\sim}{x}}\), so \(e = \Lambda n . n\) tracks the inverse of \(\varphi_{\Pair{X}{E}}\) as well.
+Hence, \(\varphi_{\Pair{X}{E}}\) is an isomorphism.
 Thus, \(\varphi\) is a natural isomorphism and~\Cref{1.2.9.ii:quotient-isomorphism} holds.
 \end{partsolution}
