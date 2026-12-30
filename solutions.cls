@@ -118,8 +118,8 @@
 \numberwithin{equation}{exercise}
 \numberwithin{figure}{exercise}
 
-% Theorem-like environments
-\newkeytheorem{theorem}[within=exercise, style=plain]
+% Theorem-like environments, numbered in the same sequence as equations
+\newkeytheorem{theorem}[sibling=equation, style=plain]
 \newkeytheorem{lemma}[sibling=theorem, style=plain]
 \newkeytheorem{proposition}[sibling=theorem, style=plain]
 \newkeytheorem{corollary}[sibling=theorem, style=plain]
@@ -164,7 +164,10 @@
         \def\@refparent@enumi{#1}%
         \ifstrequal{#1}{exercise}{}{\csdef{@refparent@#1}{exercise}}%
         \crefalias{enumi}{#1}%
-        \def\p@enumi{\csname the#1\endcsname}%
+    }%
+    % Expand the number now: equations in the statement advance its counter.
+    \addtotheoremhook[#1]{posthead}{%
+        \protected@edef\p@enumi{\csname the#1\endcsname}%
     }%
 }
 \forcsvlist{\@setupitemrefs}{%
