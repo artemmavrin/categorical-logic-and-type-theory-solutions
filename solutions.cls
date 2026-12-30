@@ -120,6 +120,7 @@
 \counterwithout*{figure}{chapter}
 \let\c@figure\c@equation
 \renewcommand*\thefigure{\theequation}
+\renewcommand*\theHfigure{\theHequation}
 
 % Theorem-like environments, numbered in the same sequence as equations
 \newkeytheorem{theorem}[sibling=equation, style=plain]
