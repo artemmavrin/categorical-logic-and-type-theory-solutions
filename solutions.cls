@@ -114,12 +114,16 @@
 \newenvironment{solution}[1][Solution]{\begin{proof}[#1]}{\end{proof}}
 \newenvironment{altsolution}[1][Alternative Solution]{\begin{proof}[#1]}{\end{proof}}
 
-% Equation and figure numbering
+% Number equations within exercises, and figures in the same sequence. Making the
+% figure counter an alias relies on LaTeX's internal counter names \c@<counter>.
 \numberwithin{equation}{exercise}
-\numberwithin{figure}{exercise}
+\counterwithout*{figure}{chapter}
+\let\c@figure\c@equation
+\renewcommand*\thefigure{\theequation}
+\renewcommand*\theHfigure{\theHequation}
 
-% Theorem-like environments
-\newkeytheorem{theorem}[within=exercise, style=plain]
+% Theorem-like environments, numbered in the same sequence as equations
+\newkeytheorem{theorem}[sibling=equation, style=plain]
 \newkeytheorem{lemma}[sibling=theorem, style=plain]
 \newkeytheorem{proposition}[sibling=theorem, style=plain]
 \newkeytheorem{corollary}[sibling=theorem, style=plain]
@@ -164,7 +168,10 @@
         \def\@refparent@enumi{#1}%
         \ifstrequal{#1}{exercise}{}{\csdef{@refparent@#1}{exercise}}%
         \crefalias{enumi}{#1}%
-        \def\p@enumi{\csname the#1\endcsname}%
+    }%
+    % Expand the number now: equations in the statement advance its counter.
+    \addtotheoremhook[#1]{posthead}{%
+        \protected@edef\p@enumi{\csname the#1\endcsname}%
     }%
 }
 \forcsvlist{\@setupitemrefs}{%
