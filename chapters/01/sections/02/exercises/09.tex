@@ -14,6 +14,160 @@ In view of~\partref{1}{2}{9}{i}, describe the reflector \(\mathbf{r} : \omegaSet
 \end{parts}
 \end{exercise}
 
+\begin{remark}\label{remark:1.2.9:omega-sets-equivalence-relation}
+Recall the following definition from~\cite[37]{MR1674451}.
+For an \(\omega\)-set \(\Pair{X}{E}\) we define a binary relation \(\smile\) on \(X\), where \(x \smile x^\prime\) if and only if \(E(x) \cap E(x^\prime) \neq \emptyset\).
+Observe that \(\smile\) is clearly symmetric, and \(\smile\) is reflexive since \(E(x)\) is nonempty for each \(x \in X\).
+Let \(\sim\) be the transitive closure of \(\smile\), which is therefore an equivalence relation on \(X\).
+We may also write \(\sim_{\Pair{X}{E}}\) to emphasize the dependence of \(\sim\) on \(\Pair{X}{E}\).
+Also, observe that \(\Pair{X}{E}\) is modest if and only if \(\sim\) is the identity relation on \(X\).
+\end{remark}
+
+\begin{lemma}\label{lemma:1.2.9:equivalence-preserved-by-morphisms}
+If \(f : \Pair{X}{E_X} \to \Pair{Y}{E_Y}\) is a morphism in \(\omegaSets\) and \(x, x^\prime \in X\) such that \(x \sim_{\Pair{X}{E_X}} x^\prime\), then \(f(x) \sim_{\Pair{Y}{E_Y}} f(x^\prime)\).
+\end{lemma}
+
+\begin{proof}
+Suppose the morphism \(f : \Pair{X}{E_X} \to \Pair{Y}{E_Y}\) in \(\omegaSets\) is tracked by \(e \in \NN\).
+By the definition of \(\sim_{\Pair*{X}{E_X}}\), there exist a positive integer \(m\) and \(x_0, \ldots, x_m \in X\) such that \(x_0 = x\), \(x_m = x^\prime\), and \(E_X(x_i) \cap E_X(x_{i+1}) \neq \emptyset\) for \(i \in \SetOf{0, \ldots, m - 1}\).
+For each \(i \in \SetOf{0, \ldots, m - 1}\), choose
+\begin{equation*}
+n_i \in E_X(x_i) \cap E_X(x_{i+1})
+\end{equation*}
+and observe, since \(f\) is a morphism in \(\omegaSets\) tracked by \(e\), that \(e \cdot n_i\) is defined, and
+\begin{equation*}
+e \cdot n_i \in E_Y(f(x_i)) \cap E_Y(f(x_{i+1})).
+\end{equation*}
+In particular, \(E_Y(f(x_i)) \cap E_Y(f(x_{i+1})) \neq \emptyset\) for \(i \in \SetOf{0, \ldots, m - 1}\), so
+\begin{equation*}
+f(x) \sim_{\Pair*{Y}{E_Y}} f(x^\prime).
+\qedhere
+\end{equation*}
+\end{proof}
+
+\begin{remark}\label{remark:1.2.9:induced-PER-and-quotient-existence-predicate}
+Recall from~\cite[37]{MR1674451} that any \(\omega\)-set \(\Pair{X}{E}\) yields the PER
+\begin{align*}
+\mathbf{r}\Pair{X}{E}
+&\coloneqq \SetOf*{\Pair{m}{m^\prime} \SuchThat \exists x, x^\prime \in X.\, m \in E(x) \text{ and } m^\prime \in E(x^\prime) \text{ and } x \sim x^\prime} \\
+&= \bigcup_{\substack{x, x^\prime \in X \\ x \sim x^\prime}} \Parens[\Big]{E(x) \times E(x^\prime)}.
+\end{align*}
+Moreover, in anticipation of~\partref{1}{2}{9}{ii}, define
+\begin{align*}
+\overline{E} &: X/{\sim} \to \PowerSet{\NN}, &
+\overline{E}(\EquivalenceClass{\sim}{x}) &\coloneqq \bigcup_{y \in \EquivalenceClass{\sim}{x}} E(y).
+\end{align*}
+Observe that \(\overline{E}\) is well-defined since it does not depend on a representative of an equivalence class of \(\sim\).
+Furthermore, we have \(E(y) \subseteq \overline{E}(\EquivalenceClass{\sim}{x})\) whenever \(x, y \in X\) and \(x \sim y\).
+\end{remark}
+
+\begin{lemma}\label{lemma:1.2.9:quotient-modest-set}
+For every \(\omega\)-set \(\Pair{X}{E}\), the pair \(\Pair*{X/{\sim}}{\overline{E}}\) is a modest \(\omega\)-set.
+\end{lemma}
+
+\begin{proof}
+Take an \(\omega\)-set \(\Pair{X}{E}\).
+For every \(x \in X\), we have \(E(x) \neq \emptyset\) since \(\Pair{X}{E}\) is an \(\omega\)-set, and \(E(x) \subseteq \overline{E}(\EquivalenceClass{\sim}{x})\), so \(\overline{E}(\EquivalenceClass{\sim}{x}) \neq \emptyset\).
+Therefore, \(\Pair*{X/{\sim}}{\overline{E}}\) is an \(\omega\)-set.
+
+Moreover, suppose \(x, x^\prime \in X\) and
+\begin{equation*}
+n \in \overline{E}(\EquivalenceClass{\sim}{x}) \cap \overline{E}(\EquivalenceClass{\sim}{x^\prime}),
+\end{equation*}
+so that there exist \(y, y^\prime \in X\) with \(y \sim x\), \(y^\prime \sim x^\prime\), and \(n \in E(y) \cap E(y^\prime)\).
+But then \(y \sim y^\prime\), so \(x \sim x^\prime\), and hence \(\EquivalenceClass{\sim}{x} = \EquivalenceClass{\sim}{x^\prime}\).
+Therefore, \(\Pair*{X/{\sim}}{\overline{E}}\) is modest.
+\end{proof}
+
+\begin{lemma}\label{lemma:1.2.9:modest-set-quotient-construction-preserves-existence-predicate}
+Let \(\Pair{X}{E}\) be a modest \(\omega\)-set and \(x \in X\).
+Then
+\begin{equation*}
+E(x)
+= \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+The forward inclusion holds in general by definition of the construction \(E \mapsto \overline{E}\), so it suffices to prove the reverse inclusion.
+Indeed, take \(n \in \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}\), so that there exists a \(y \in X\) with \(y \sim x\) and \(n \in E(y)\).
+Since \(\Pair{X}{E}\) is modest, \(\sim\) is the identity relation on \(X\) by~\Cref{remark:1.2.9:omega-sets-equivalence-relation}.
+Therefore, \(y = x\), so \(n \in E(x)\), and hence \(\overline{E}\Parens*{\EquivalenceClass{\sim}{x}} \subseteq E(x)\).
+\end{proof}
+
+\begin{corollary}\label{corollary:1.2.9:double-quotient-construction-preserves-existence-predicate}
+Let \(\Pair{X}{E}\) be an \(\omega\)-set and \(x \in X\).
+Then
+\begin{equation*}
+\overline{E}\Parens*{\EquivalenceClass{\sim}{x}}
+= \overline{\overline{E}}\Parens*{\EquivalenceClass[\big]{\sim_{\Pair*{X/{\sim}}{\overline{E}}}}{\EquivalenceClass{\sim}{x}}}.
+\end{equation*}
+\end{corollary}
+
+\begin{proof}
+By~\Cref{lemma:1.2.9:quotient-modest-set}, \(\Pair{X/{\sim}}{\overline{E}}\) is modest, so the conclusion follows from~\Cref{lemma:1.2.9:modest-set-quotient-construction-preserves-existence-predicate}.
+\end{proof}
+
+\begin{lemma}\label{lemma:1.2.9:partial-equivalence-relation-characterization}
+Let \(\Pair{X}{E}\) be an \(\omega\)-set and \(m, n \in \NN\).
+Then \(\Pair{m}{n} \in \mathbf{r}\Pair{X}{E}\) if and only if there exists an \(x \in X\) such that \(m, n \in \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}\).
+\end{lemma}
+
+\begin{proof}
+First, suppose \(\Pair{m}{n} \in \mathbf{r}\Pair{X}{E}\).
+Then there exist \(x, x^\prime \in X\) with \(m \in E(x)\), \(n \in E(x^\prime)\), and \(x \sim x^\prime\).
+Then \(E(x) \subseteq \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}\) and, since \(x \sim x^\prime\), \(E(x^\prime) \subseteq \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}\) by~\Cref{remark:1.2.9:induced-PER-and-quotient-existence-predicate}.
+In particular, \(m, n \in \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}\).
+
+Conversely, suppose there exists an \(x \in X\) such that \(m, n \in \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}\).
+Then there exist \(x^\prime, x^{\prime\prime} \in X\) such that \(x \sim x^\prime\), \(x \sim x^{\prime\prime}\), \(m \in E(x^\prime)\), and \(n \in E(x^{\prime\prime})\), whence \(\Pair{m}{n} \in \mathbf{r}\Pair{X}{E}\).
+\end{proof}
+
+\begin{corollary}\label{corollary:1.2.9:partial-equivalence-class-characterization}
+Let \(\Pair{X}{E}\) be an \(\omega\)-set, \(x \in X\), and \(m \in E(x)\).
+Then
+\begin{equation*}
+\EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m} = \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}.
+\end{equation*}
+\end{corollary}
+
+\begin{proof}
+First, suppose \(n \in \EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m}\).
+Then there exists \(x^\prime \in X\) such that \(m, n \in \overline{E}\Parens*{\EquivalenceClass{\sim}{x^\prime}}\) by~\Cref{lemma:1.2.9:partial-equivalence-relation-characterization}.
+But then, since \(m \in E(x) \subseteq \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}\), we have \(m \in \overline{E}\Parens*{\EquivalenceClass{\sim}{x}} \cap \overline{E}\Parens*{\EquivalenceClass{\sim}{x^\prime}}\), so \(\EquivalenceClass{\sim}{x} = \EquivalenceClass{\sim}{x^\prime}\) by~\Cref{lemma:1.2.9:quotient-modest-set}.
+In particular, \(n \in \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}\), so, since \(n \in \EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m}\) was arbitrary, we have \(\EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m} \subseteq \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}\).
+
+Conversely, suppose \(n \in \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}\).
+Then \(m \in E(x) \subseteq \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}\) as well, so \(\Pair{m}{n} \in \mathbf{r}\Pair{X}{E}\) by~\Cref{lemma:1.2.9:partial-equivalence-relation-characterization}, and hence \(n \in \EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m}\).
+Thus, \(\overline{E}\Parens*{\EquivalenceClass{\sim}{x}} \subseteq \EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m}\).
+Therefore, \(\EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m} = \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}\).
+\end{proof}
+
+\begin{corollary}\label{corollary:1.2.9:partial-equivalence-relation-quotient-characterization}
+Let \(\Pair{X}{E}\) be an \(\omega\)-set.
+Then
+\begin{equation*}
+\NN / \mathbf{r}\Pair{X}{E} = \SetOf*{\overline{E}\Parens*{\EquivalenceClass{\sim}{x}} \SuchThat x \in X}.
+\end{equation*}
+\end{corollary}
+
+\begin{proof}
+The inclusion \(\NN / \mathbf{r}\Pair{X}{E} \subseteq \SetOf*{\overline{E}\Parens*{\EquivalenceClass{\sim}{x}} \SuchThat x \in X}\) follows immediately from~\Cref{lemma:1.2.9:partial-equivalence-relation-characterization,corollary:1.2.9:partial-equivalence-class-characterization}.
+Conversely, if \(x \in X\), then \(E(x) \neq \emptyset\), so we have \(\overline{E}\Parens*{\EquivalenceClass{\sim}{x}} = \EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m} \in \NN/\mathbf{r}\Pair{X}{E}\) for some \(m \in E(x)\) by~\Cref{corollary:1.2.9:partial-equivalence-class-characterization}, whence \(\SetOf*{\overline{E}\Parens*{\EquivalenceClass{\sim}{x}} \SuchThat x \in X} \subseteq \NN / \mathbf{r}\Pair{X}{E}\).
+\end{proof}
+
+\begin{corollary}\label{corollary:1.2.9:quotient-induces-same-partial-equivalence-relation}
+Let \(\Pair{X}{E}\) be an \(\omega\)-set.
+Then
+\begin{equation*}
+\mathbf{r}\Pair{X}{E} = \mathbf{r}\Pair*{X/{\sim}}{\overline{E}}.
+\end{equation*}
+\end{corollary}
+
+\begin{proof}
+Combine~\Cref{lemma:1.2.9:partial-equivalence-relation-characterization,corollary:1.2.9:double-quotient-construction-preserves-existence-predicate}.
+\end{proof}
+
 \begin{remark}\label{remark:1.2.9:omega-sets-reflection-in-PER}
 Recall from~\cite[Proposition~1.2.7]{MR1674451} and the preceding discussion that the reflection \(\PER \leftrightarrows \omegaSets\) consists of functors
 \begin{equation*}
@@ -24,15 +178,7 @@ Recall from~\cite[Proposition~1.2.7]{MR1674451} and the preceding discussion tha
 \mathbf{r} \dashv \NN / \Parens{}.
 \end{equation*}
 The full and faithful inclusion \(\NN / \Parens{}\) sends a PER \(R\) to the \(\omega\)-set \(\Pair{\NN / R}{\in}\) and is the identity on morphisms.
-The reflector \(\mathbf{r}\) sends an \(\omega\)-set \(\Pair{X}{E}\) to the PER
-\begin{equation*}
-\mathbf{r}\Pair{X}{E} \coloneqq \SetOf*{\Pair{m}{m^\prime} \SuchThat \exists x, x^\prime \in X.\, m \in E(x) \text{ and } m^\prime \in E(x^\prime) \text{ and } x \sim x^\prime},
-\end{equation*}
-where \(\sim\) is the transitive closure of the relation \(\smile\) on \(X\) given by
-\begin{equation*}
-x \smile x^\prime \Leftrightarrow E(x) \cap E(x^\prime) \neq \emptyset.
-\end{equation*}
-Note that \(\smile\) is reflexive since \(E(x)\) is nonempty for each \(x \in X\), and \(\smile\) is clearly symmetric, so \(\sim\) is an equivalence relation.
+The reflector \(\mathbf{r}\) sends an \(\omega\)-set \(\Pair{X}{E}\) to the PER \(\mathbf{r}\Pair{X}{E}\) from~\Cref{remark:1.2.9:induced-PER-and-quotient-existence-predicate}.
 The adjunction is given by the bijective correspondence
 \begin{prooftree}
 \AxiomC{\(\mathbf{r}\Pair{X}{E} \xrightarrow{\;f\;} R \quad \text{in } \PER\)}
@@ -46,7 +192,7 @@ g^\wedge(\EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m}) &\coloneqq g(x), && \text{
 \end{align*}
 \end{remark}
 
-\begin{partsolution}{i}
+\begin{remark}\label{remark:1.2.9:unit-of-adjunction}
 Recall from the general theory of adjoint functors (see~\cite[Preliminaries, p.~xiv]{MR1674451}; cf.~also~\cite[Definition~3.1.4 and Theorem~3.1.5]{MR1291599}) that in the situation of the reflection \(\PER \leftrightarrows \omegaSets\) described in~\Cref{remark:1.2.9:omega-sets-reflection-in-PER}, the unit \(\eta\) is the natural transformation
 \begin{equation*}
 \eta : \id{\omegaSets} \to \Parens*{\NN / \Parens{}} \circ \mathbf{r}
@@ -59,15 +205,30 @@ Explicitly, for \(x \in X\),
 \begin{equation*}
 \eta_{\Pair{X}{E}}(x) = \EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m}, \quad \text{where \(m \in E(x)\) is arbitrary.}
 \end{equation*}
+\end{remark}
 
+\begin{lemma}\label{lemma:1.2.9:unit-of-adjunction-formula}
+Let \(\Pair{X}{E}\) be an \(\omega\)-set, and \(x \in X\).
+Then
+\begin{equation*}
+\eta_{\Pair{X}{E}}(x) = \overline{E}\Parens*{\EquivalenceClass*{\sim}{x}}.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Combine~\Cref{remark:1.2.9:unit-of-adjunction,corollary:1.2.9:partial-equivalence-class-characterization}.
+\end{proof}
+
+\begin{partsolution}{i}
 (\(\Longrightarrow\))
 Let \(\Pair{X}{E}\) be an \(\omega\)-set, and suppose \(\eta_{\Pair{X}{E}}\) is an isomorphism in \(\omegaSets\).
 In particular, it is a bijection between the underlying sets.
-Suppose \(x, y \in X\) and \(m \in E(x) \cap E(y)\).
-Then
+Suppose \(x, y \in X\) and \(E(x) \cap E(y) \neq \emptyset\), so that \(x \sim y\).
+Then by~\Cref{lemma:1.2.9:unit-of-adjunction-formula} we have
 \begin{equation*}
 \eta_{\Pair{X}{E}}(x)
-= \EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m}
+= \overline{E}\Parens*{\EquivalenceClass*{\sim}{x}}
+= \overline{E}\Parens*{\EquivalenceClass*{\sim}{y}}
 = \eta_{\Pair{X}{E}}(y),
 \end{equation*}
 so, since \(\eta_{\Pair{X}{E}}\) is injective, \(x = y\).
@@ -79,25 +240,21 @@ To show that \(\eta_{\Pair{X}{E}}\) is an isomorphism in \(\omegaSets\), we will
 \begin{equation*}
 \varphi : \Pair*{\NN / \mathbf{r}\Pair{X}{E}}{\in} \to \Pair{X}{E}
 \end{equation*}
-explicitly as follows.
+in \(\omegaSets\) explicitly as follows.
 
-First, note that since \(\Pair{X}{E}\) is modest, \(\smile\) is the identity (total\footnote{\(\smile\) is total because \(E(x) \neq \emptyset\) for each \(x \in X\).}) equivalence relation on \(X\), whence
+Since \(\Pair{X}{E}\) is modest, it follows from~\Cref{lemma:1.2.9:unit-of-adjunction-formula,lemma:1.2.9:modest-set-quotient-construction-preserves-existence-predicate} that the unit \(\eta_{\Pair{X}{E}}\) is given, as an ordinary set function, by
 \begin{align*}
-\mathbf{r}\Pair{X}{E}
-&= \SetOf{\Pair{m}{n} \SuchThat \text{\(m, n \in E(x)\) for some \(x \in X\)}} \\
-&= \bigcup_{x \in X} \Parens[\big]{E(x) \times E(x)}.
-\end{align*}
-Also since \(\Pair{X}{E}\) is modest, every equivalence class of \(\mathbf{r}\Pair{X}{E}\) has the form \(E(x)\) for some \(x \in X\).
-Moreover, every \(E(x)\) is nonempty, and hence is an equivalence class of \(\mathbf{r}\Pair{X}{E}\).
-That is,
-\begin{equation*}
-\NN / \mathbf{r}\Pair{X}{E} = \SetOf{E(x) \SuchThat x \in X}.
-\end{equation*}
-Therefore, since \(\Pair{X}{E}\) is modest, the unit \(\eta_{\Pair{X}{E}}\)---which assigns to a point \(x \in X\) the equivalence class of an arbitrary \(m \in E(x)\)---is a bijection (as a set function)
-\begin{align*}
-\eta_{\Pair{X}{E}} &: X \xrightarrow{\sim} \NN / \mathbf{r}\Pair{X}{E}, &
+\eta_{\Pair{X}{E}} &: X \to \NN / \mathbf{r}\Pair{X}{E}, &
 x &\mapsto E(x).
 \end{align*}
+Since each set \(E(x)\) is nonempty and \(\Pair{X}{E}\) is modest, it follows that \(\eta_{\Pair{X}{E}}\) is injective.
+Moreover, since \(\Pair{X}{E}\) is modest, we have
+\begin{align*}
+\NN / \mathbf{r}\Pair{X}{E}
+&= \SetOf*{\overline{E}\Parens*{\EquivalenceClass{\sim}{x}} \SuchThat x \in X} &&\text{by~\Cref{corollary:1.2.9:partial-equivalence-relation-quotient-characterization}} \\
+&= \SetOf{E(x) \SuchThat x \in X} &&\text{by~\Cref{lemma:1.2.9:modest-set-quotient-construction-preserves-existence-predicate}.}
+\end{align*}
+Therefore, it follows that \(\eta_{\Pair{X}{E}}\) is surjective, and hence a bijection.
 Call its inverse
 \begin{align*}
 \varphi &: \NN / \mathbf{r}\Pair{X}{E} \to X, &
@@ -123,7 +280,7 @@ Thus, the inclusion
 \begin{equation*}
 \NN / \Parens{} : \PER \hookrightarrow \omegaSets
 \end{equation*}
-restricts to a functor \(\PER \hookrightarrow \cat{M}\), which is still full and faithful.
+corestricts to a functor \(J : \PER \hookrightarrow \cat{M}\), which is still full and faithful.
 It is also essentially surjective, since for every modest set \(\Pair{X}{E}\), the unit
 \begin{equation*}
 \eta_{\Pair{X}{E}} : \Pair{X}{E} \to \Pair*{\NN / \mathbf{r}\Pair{X}{E}}{\in}
@@ -156,24 +313,9 @@ Also, let
 J : \PER \xrightarrow{\;\simeq\;} \cat{M}, \qquad R \mapsto \Pair{\NN / R}{\in}
 \end{equation*}
 be the equivalence of categories from~\partref{1}{2}{9}{i}.
-Under this equivalence, the reflector \(\mathbf{r} : \omegaSets \to \PER\) corresponds to the functor \(J \circ \mathbf{r} : \omegaSets \to \cat{M}\), and the exercise asks for a description of this functor in terms of quotients.
-
-For an \(\omega\)-set \(\Pair{X}{E}\), let \(\sim\) be the equivalence relation on \(X\) from~\Cref{remark:1.2.9:omega-sets-reflection-in-PER}.
-We may also write \(\sim_{\Pair{X}{E}}\) to emphasize the dependence of \(\sim\) on \(\Pair{X}{E}\).
-Define
-\begin{align*}
-\overline{E} &: X/{\sim} \to \PowerSet{\NN}, &
-\overline{E}(\EquivalenceClass{\sim}{x}) &\coloneqq \bigcup_{y \in \EquivalenceClass{\sim}{x}} E(y).
-\end{align*}
-Observe that \(\overline{E}\) is well-defined since it does not depend on a representative of an equivalence class of \(\sim\).
-
-Now we can formulate an equivalent characterization of the reflector \(J \circ \mathbf{r} : \omegaSets \to \cat{M}\) in terms of quotients.
-We claim the following:
+Under this equivalence, the reflector \(\mathbf{r} : \omegaSets \to \PER\) corresponds to the functor \(J \circ \mathbf{r} : \omegaSets \to \cat{M}\).
+We can formulate an equivalent characterization of the reflector \(J \circ \mathbf{r} : \omegaSets \to \cat{M}\) in terms of quotients as follows:
 \begin{enumerate}[before=\crefalias{enumi}{claim}]
-\item\label{1.2.9.ii:quotienting-makes-modest-sets}
-For every \(\omega\)-set \(\Pair{X}{E}\), the pair \(\Pair*{X/{\sim}}{\overline{E}}\) is a modest \(\omega\)-set.
-\item\label{1.2.9.ii:quotienting-technical-lemma}
-If \(f : \Pair{X}{E_X} \to \Pair{Y}{E_Y}\) is a morphism in \(\omegaSets\) and \(x, x^\prime \in X\) such that \(x \sim_{\Pair{X}{E_X}} x^\prime\), then \(f(x) \sim_{\Pair{Y}{E_Y}} f(x^\prime)\).
 \item\label{1.2.9.ii:quotient-functor}
 There is a ``quotienting'' functor
 \begin{equation*}
@@ -208,16 +350,6 @@ whose component at an \(\omega\)-set \(\Pair{X}{E}\) is the map
 q_{\Pair{X}{E}} &: \Pair{X}{E} \to \Pair*{X/{\sim}}{\overline{E}}, &
 q_{\Pair{X}{E}}(x) &\coloneqq \EquivalenceClass{\sim}{x}.
 \end{align*}
-\item\label{1.2.9.ii:equivalence-class-lemma}
-Let \(\Pair{X}{E}\) be an \(\omega\)-set.
-For \(x \in X\) and \(m \in E(x)\), we have
-\begin{equation*}
-\EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m} = \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}.
-\end{equation*}
-In particular, we have
-\begin{equation*}
-\NN / \mathbf{r}\Pair{X}{E} = \SetOf*{\overline{E}\Parens*{\EquivalenceClass{\sim}{x}} \SuchThat x \in X}.
-\end{equation*}
 \item\label{1.2.9.ii:quotient-isomorphism}
 There is a natural isomorphism
 \begin{equation*}
@@ -242,38 +374,18 @@ Moreover, the diagram
 \end{equation}
 in \(\omegaSets\) commutes for every \(\omega\)-set \(\Pair{X}{E}\).
 \end{enumerate}
-Having demonstrated~\Cref{1.2.9.ii:quotienting-makes-modest-sets,1.2.9.ii:quotienting-technical-lemma,1.2.9.ii:quotient-functor,1.2.9.ii:quotient-natural-transformation,1.2.9.ii:equivalence-class-lemma,1.2.9.ii:quotient-isomorphism}, we will have shown that the quotienting functor \(Q : \omegaSets \to \cat{M}\) turns an \(\omega\)-set into a modest set by identifying points that are connected by a chain of overlapping existence sets, thereby yielding an existence predicate on the quotient with disjoint images.
+Having demonstrated~\Cref{1.2.9.ii:quotient-functor,1.2.9.ii:quotient-natural-transformation,1.2.9.ii:quotient-isomorphism}, we will have shown that the quotienting functor \(Q : \omegaSets \to \cat{M}\) turns an \(\omega\)-set into a modest set by identifying points that are connected by a chain of overlapping existence sets, thereby yielding an existence predicate on the quotient with disjoint images.
 Moreover, \(Q\) will have been shown to be naturally isomorphic to the reflector \(J \circ \mathbf{r}\), with the quotient maps \(q_{\Pair{X}{E}}\) corresponding to the components \(\eta_{\Pair{X}{E}}\) of the unit under this isomorphism, as desired.
-
-\Cref{1.2.9.ii:quotienting-makes-modest-sets}:
-Take an \(\omega\)-set \(\Pair{X}{E}\).
-Note that for every \(x \in X\), we have \(E(x) \neq \emptyset\) since \(\Pair{X}{E}\) is an \(\omega\)-set, whence \(\overline{E}(\EquivalenceClass{\sim}{x}) \neq \emptyset\) since \(E(x) \subseteq \overline{E}(\EquivalenceClass{\sim}{x})\).
-Therefore, \(\Pair*{X/{\sim}}{\overline{E}}\) is an \(\omega\)-set.
-Moreover, we claim that \(\Pair*{X/{\sim}}{\overline{E}}\) is modest.
-Indeed, suppose \(x, x^\prime \in X\) and
-\begin{equation*}
-n \in \overline{E}(\EquivalenceClass{\sim}{x}) \cap \overline{E}(\EquivalenceClass{\sim}{x^\prime}),
-\end{equation*}
-so that there exist \(y, y^\prime \in X\) with \(y \sim x\), \(y^\prime \sim x^\prime\), and \(n \in E(y) \cap E(y^\prime)\).
-But then \(y \sim y^\prime\), so \(x \sim x^\prime\), and hence \(\EquivalenceClass{\sim}{x} = \EquivalenceClass{\sim}{x^\prime}\), completing the verification of the claim.
-Therefore,~\Cref{1.2.9.ii:quotienting-makes-modest-sets} holds.
-
-\Cref{1.2.9.ii:quotienting-technical-lemma}:
-Take a morphism \(f : \Pair{X}{E_X} \to \Pair{Y}{E_Y}\) in \(\omegaSets\), tracked by \(e \in \NN\).
-Recall from~\Cref{remark:1.2.9:omega-sets-reflection-in-PER} that \(\sim_{\Pair{X}{E_X}}\) and \(\sim_{\Pair{Y}{E_Y}}\) are the transitive closures of the respective relations \(\smile\) on \(X\) and \(Y\).
-If \(x \smile x^\prime\) in \(X\), then there exists an \(n \in E_X(x) \cap E_X(x^\prime)\), so \(e \cdot n\) is defined and \(e \cdot n \in E_Y(f(x)) \cap E_Y(f(x^\prime))\), whence \(f(x) \smile f(x^\prime)\) in \(Y\).
-That is, \(f\) preserves \(\smile\), so it also preserves the transitive closures.
-Therefore,~\Cref{1.2.9.ii:quotienting-technical-lemma} holds.
 
 \Cref{1.2.9.ii:quotient-functor}:
 To show that \(Q\) is a functor as specified, it suffices to show that its object and morphism assignments are well-defined and that its morphism assignment satisfies the functoriality axioms.
-First, its object assignment is well-defined by~\Cref{1.2.9.ii:quotienting-makes-modest-sets}.
-Next, its morphism assignment is well-defined as an ordinary set function (i.e., independent of the choice of representative of an equivalence class) by~\Cref{1.2.9.ii:quotienting-technical-lemma}.
+First, its object assignment is well-defined by~\Cref{lemma:1.2.9:quotient-modest-set}.
+Next, its morphism assignment is well-defined as an ordinary set function (i.e., independent of the choice of representative of an equivalence class) by~\Cref{lemma:1.2.9:equivalence-preserved-by-morphisms}.
 Moreover, we claim that if \(f : \Pair{X}{E_X} \to \Pair{Y}{E_Y}\) is a morphism in \(\omegaSets\) tracked by \(e \in \NN\), then \(Q(f)\) is also tracked by \(e\) as a morphism \(\Pair*{X/{\sim}}{\overline{E_X}} \to \Pair*{Y/{\sim}}{\overline{E_Y}}\) in \(\cat{M}\).
 Indeed, take \(x \in X\) and \(n \in \overline{E_X}\Parens*{\EquivalenceClass{\sim}{x}}\).
 Then there exists a \(y \in X\) with \(y \sim x\) and \(n \in E_X(y)\).
 Therefore, \(e \cdot n\) is defined, and \(e \cdot n \in E_Y(f(y))\).
-By~\Cref{1.2.9.ii:quotienting-technical-lemma}, since \(y \sim x\), it follows that \(f(y) \sim f(x)\), so
+By~\Cref{lemma:1.2.9:equivalence-preserved-by-morphisms}, since \(y \sim x\), it follows that \(f(y) \sim f(x)\), so
 \begin{equation*}
 E_Y(f(y))
 \subseteq \overline{E_Y}\Parens*{\EquivalenceClass{\sim}{f(x)}}
@@ -291,7 +403,7 @@ Q(g \circ f)\Parens*{\EquivalenceClass{\sim}{x}}
 &= Q(g)\Parens*{Q(f)\Parens*{\EquivalenceClass{\sim}{x}}},
 \end{align*}
 so \(Q(g \circ f) = Q(g) \circ Q(f)\).
-Therefore, \(Q\) is a genuine functor \(\omegaSets \to \cat{M}\), so~\Cref{1.2.9.ii:quotient-functor} holds.
+Therefore, \(Q\) is a genuine functor \(\omegaSets \to \cat{M}\).
 
 \Cref{1.2.9.ii:quotient-natural-transformation}:
 First, we claim that for every \(\omega\)-set \(\Pair{X}{E}\), the quotient set map \(q_{\Pair{X}{E}} : X \to X/{\sim}\) is a morphism \(\Pair{X}{E} \to \Pair*{X/{\sim}}{\overline{E}}\) in \(\omegaSets\), tracked by a code \(e \coloneqq \Lambda n. n\) for the identity map \(\NN \to \NN\).
@@ -318,52 +430,38 @@ That is, the following diagram commutes:
 & \Pair*{Y/{\sim}}{\overline{E_Y}}.
 \end{tikzcd}
 \end{equation*}
-Thus, \(q\) is a natural transformation and~\Cref{1.2.9.ii:quotient-natural-transformation} holds.
-
-\Cref{1.2.9.ii:equivalence-class-lemma}:
-Let \(\Pair{X}{E}\) be an \(\omega\)-set, and take \(x \in X\) and \(m \in E(x)\).
-Suppose \(n \in \EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m}\).
-Then there exist \(x^\prime, x^{\prime\prime} \in X\) with \(m \in E(x^\prime)\), \(n \in E(x^{\prime\prime})\), and \(x^\prime \sim x^{\prime\prime}\).
-Moreover, since \(m \in E(x) \cap E(x^\prime)\), it follows that \(x \sim x^\prime\), so \(x \sim x^{\prime\prime}\) by transitivity.
-Therefore,
-\begin{equation*}
-n
-\in E(x^{\prime\prime})
-\subseteq \bigcup_{y \in \EquivalenceClass{\sim}{x}} E(y)
-= \overline{E}\Parens*{\EquivalenceClass{\sim}{x}},
-\end{equation*}
-so, since \(n \in \EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m}\) was arbitrary, it follows that \(\EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m} \subseteq \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}\).
-
-Conversely, suppose \(n \in \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}\).
-Then there exists an \(x^\prime \in X\) such that \(x \sim x^\prime\) and \(n \in E(x^\prime)\).
-But then, since \(m \in E(x)\), it follows that \(\Pair{m}{n} \in \mathbf{r}\Pair{X}{E}\), so \(n \in \EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m}\).
-Therefore, \(\overline{E}\Parens*{\EquivalenceClass{\sim}{x}} \subseteq \EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m}\), so \(\EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m} = \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}\).
-
-Furthermore, if \(\EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m} \in \NN / \mathbf{r}\Pair{X}{E}\) for some \(m \in \NN\), then necessarily \(m \in E(x)\) for some \(x \in X\).
-Therefore, \(\EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m} = \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}\).
-Conversely, given \(x \in X\), we can choose \(m \in E(x)\) since \(E(x)\) is nonempty, whereby again \(\overline{E}\Parens*{\EquivalenceClass{\sim}{x}} = \EquivalenceClass{\mathbf{r}\Pair{X}{E}}{m} \in \NN / \mathbf{r}\Pair{X}{E}\).
-Thus, we have
-\begin{equation*}
-\NN / \mathbf{r}\Pair{X}{E} = \SetOf*{\overline{E}\Parens*{\EquivalenceClass{\sim}{x}} \SuchThat x \in X},
-\end{equation*}
-as claimed, and so~\Cref{1.2.9.ii:equivalence-class-lemma} holds.
+Thus, \(q\) is a natural transformation.
 
 \Cref{1.2.9.ii:quotient-isomorphism}:
-First, note that~\eqref{eq:1.2.9.ii:quotient-isomorphism-component} is well-defined (as a set function) and surjective by~\Cref{1.2.9.ii:equivalence-class-lemma}.
-We claim that it is a morphism in \(\cat{M}\) tracked by \(e \coloneqq \Lambda n . n\).
-Indeed, let \(x \in X\).
-The existence predicate \(\in\) assigns to the class \(\varphi_{\Pair{X}{E}}\Parens*{\EquivalenceClass{\sim}{x}} \in \NN / \mathbf{r}\Pair{X}{E}\) the set \(\varphi_{\Pair{X}{E}}\Parens*{\EquivalenceClass{\sim}{x}}\) itself, and for each \(n \in \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}\) we have
+We define the natural transformation \(\varphi : Q \Rightarrow J \circ \mathbf{r}\) in terms of the unit \(\eta : \id{\omegaSets} \to \Parens*{\NN / \Parens{}} \circ \mathbf{r}\) as follows.
+First, note that for an \(\omega\)-set \(\Pair{X}{E}\), we have \(\mathbf{r}\Pair{X}{E} = \mathbf{r}\Pair*{X/{\sim}}{\overline{E}}\) by~\Cref{corollary:1.2.9:quotient-induces-same-partial-equivalence-relation}, so
 \begin{equation*}
-e \cdot n
-= n
-\in \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}
-= \varphi_{\Pair{X}{E}}\Parens*{\EquivalenceClass{\sim}{x}}.
+\Pair*{\NN/\mathbf{r}\Pair{X}{E}}{\in} = \Pair*{\NN/\mathbf{r}\Pair*{X/{\sim}}{\overline{E}}}{\in}
 \end{equation*}
-Therefore, \(\varphi_{\Pair{X}{E}}\) is a genuine morphism in \(\cat{M}\) for every \(\omega\)-set \(\Pair{X}{E}\).
+as \(\omega\)-sets, on the nose.
+It follows that the unit
+\begin{equation*}
+\eta_{\Pair*{X/{\sim}}{\overline{E}}} : \Pair*{X/{\sim}}{\overline{E}} \to \Pair*{\NN/\mathbf{r}\Pair*{X/{\sim}}{\overline{E}}}{\in}
+\end{equation*}
+can equivalently be written
+\begin{equation*}
+\eta_{\Pair*{X/{\sim}}{\overline{E}}} : \Pair*{X/{\sim}}{\overline{E}} \to \Pair*{\NN/\mathbf{r}\Pair{X}{E}}{\in},
+\end{equation*}
+and in light of~\Cref{lemma:1.2.9:unit-of-adjunction-formula,lemma:1.2.9:modest-set-quotient-construction-preserves-existence-predicate}, since \(\Pair*{X/{\sim}}{\overline{E}}\) is modest by~\Cref{lemma:1.2.9:quotient-modest-set}, we have
+\begin{equation*}
+\eta_{\Pair*{X/{\sim}}{\overline{E}}}\Parens*{\EquivalenceClass{\sim}{x}} = \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}
+\end{equation*}
+for all \(x \in X\).
+Therefore, we can \emph{define}
+\begin{equation*}
+\varphi_{\Pair{X}{E}} \coloneqq \eta_{\Pair*{X/{\sim}}{\overline{E}}} : \Pair*{X/{\sim}}{\overline{E}} \to \Pair*{\NN / \mathbf{r}\Pair{X}{E}}{\in},
+\end{equation*}
+and then~\eqref{eq:1.2.9.ii:quotient-isomorphism-component} holds automatically.
+Moreover, \(\eta_{\Pair*{X/{\sim}}{\overline{E}}}\) is an isomorphism by~\partref{1}{2}{9}{i} and~\Cref{lemma:1.2.9:quotient-modest-set}, so~\(\varphi_{\Pair{X}{E}}\) is an isomorphism.
+Also, the diagram~\eqref{eq:1.2.9.ii:quotient-isomorphism-diagram} commutes by~\Cref{corollary:1.2.9:partial-equivalence-class-characterization}.
 
-Moreover, the diagram~\eqref{eq:1.2.9.ii:quotient-isomorphism-diagram} commutes by~\Cref{1.2.9.ii:equivalence-class-lemma}.
-
-To see that \(\varphi\) is a natural transformation \(Q \Rightarrow J \circ \mathbf{r}\), start with a morphism \(f : \Pair{X}{E_X} \to \Pair{Y}{E_Y}\) in \(\omegaSets\).
+It remains to show that \(\varphi\) is a natural transformation \(Q \Rightarrow J \circ \mathbf{r}\).
+Start with a morphism \(f : \Pair{X}{E_X} \to \Pair{Y}{E_Y}\) in \(\omegaSets\).
 Since \(\eta\) is natural and \(J\) is the identity on morphisms, we have
 \begin{equation}\label{eq:1.2.9.ii:eta-naturality}
 \mathbf{r}(f) \circ \eta_{\Pair{X}{E_X}} = \eta_{\Pair{Y}{E_Y}} \circ f
@@ -377,7 +475,10 @@ J(\mathbf{r}(f)) \circ \varphi_{\Pair{X}{E_X}} \circ q_{\Pair{X}{E_X}}
 &= \varphi_{\Pair{Y}{E_Y}} \circ q_{\Pair{Y}{E_Y}} \circ f && \text{by~\eqref{eq:1.2.9.ii:quotient-isomorphism-diagram}} \\
 &= \varphi_{\Pair{Y}{E_Y}} \circ Q(f) \circ q_{\Pair{X}{E_X}} && \text{by~\Cref{1.2.9.ii:quotient-natural-transformation}.}
 \end{align*}
-Since \(q_{\Pair{X}{E_X}}\) is surjective, it follows that \(J(\mathbf{r}(f)) \circ \varphi_{\Pair{X}{E_X}} = \varphi_{\Pair{Y}{E_Y}} \circ Q(f)\).
+Since \(q_{\Pair{X}{E_X}}\) is surjective, it follows that
+\begin{equation*}
+J(\mathbf{r}(f)) \circ \varphi_{\Pair{X}{E_X}} = \varphi_{\Pair{Y}{E_Y}} \circ Q(f).
+\end{equation*}
 That is, the following diagram commutes:
 \begin{equation*}
 \begin{tikzcd}
@@ -388,44 +489,4 @@ That is, the following diagram commutes:
 \end{tikzcd}
 \end{equation*}
 Thus, \(\varphi\) is a natural transformation.
-
-It remains to show that each component \(\varphi_{\Pair{X}{E}}\) is an isomorphism.
-Let \(\Pair{X}{E}\) be an \(\omega\)-set.
-We have already seen that \(\varphi_{\Pair{X}{E}}\) is surjective.
-To see that it is injective, suppose \(x, x^\prime \in X\) with \(\varphi_{\Pair{X}{E}}\Parens*{\EquivalenceClass{\sim}{x}} = \varphi_{\Pair{X}{E}}\Parens*{\EquivalenceClass{\sim}{x^\prime}}\), i.e., \(\overline{E}\Parens*{\EquivalenceClass{\sim}{x}} = \overline{E}\Parens*{\EquivalenceClass{\sim}{x^\prime}}\).
-Since this set is nonempty and \(\Pair*{X/{\sim}}{\overline{E}}\) is modest by~\Cref{1.2.9.ii:quotienting-makes-modest-sets}, it follows that \(\EquivalenceClass{\sim}{x} = \EquivalenceClass{\sim}{x^\prime}\).
-Therefore, \(\varphi_{\Pair{X}{E}}\) is a bijection.
-Moreover, for every \(x \in X\), the existence predicates assign the same set \(\overline{E}\Parens*{\EquivalenceClass{\sim}{x}}\) to \(\EquivalenceClass{\sim}{x}\) and to \(\varphi_{\Pair{X}{E}}\Parens*{\EquivalenceClass{\sim}{x}}\), so \(e = \Lambda n . n\) tracks the inverse of \(\varphi_{\Pair{X}{E}}\) as well.
-Hence, \(\varphi_{\Pair{X}{E}}\) is an isomorphism.
-Thus, \(\varphi\) is a natural isomorphism and~\Cref{1.2.9.ii:quotient-isomorphism} holds.
 \end{partsolution}
-
-\begin{remark}\label{remark:1.2.9:idempotence}
-Intuitively, forcing images to be disjoint is idempotent: once the images are disjoint, there is nothing left to identify.
-Part of this holds for every reflection.
-To apply this here, note that since \(\iota \circ J = \NN / \Parens{}\) and \(J\) is an equivalence, \Cref{1.2.9.ii:quotient-isomorphism} and the commutative triangle~\eqref{eq:1.2.9.ii:quotient-isomorphism-diagram} show that \(Q\) is left adjoint to \(\iota\) with unit \(q\).
-Every reflection induces an idempotent monad (see~\cite[Proposition~4.2.3 and Corollary~4.2.4]{MR1313497}), so the functor \(T \coloneqq \iota \circ Q\) satisfies \(T \circ T \cong T\) canonically.
-Likewise, since \(\NN / \Parens{}\) is full and faithful, the counit \(\varepsilon\) of \(\mathbf{r} \dashv \NN / \Parens{}\) is an isomorphism, so the triangle identity \(\varepsilon_{\mathbf{r}\Pair{X}{E}} \circ \mathbf{r}(\eta_{\Pair{X}{E}}) = \id{\mathbf{r}\Pair{X}{E}}\) shows that \(\mathbf{r}(\eta_{\Pair{X}{E}})\) is an isomorphism.
-Since \(\eta_{\Pair{X}{E}} = \varphi_{\Pair{X}{E}} \circ q_{\Pair{X}{E}}\) and \(\varphi_{\Pair{X}{E}}\) is an isomorphism, \(\mathbf{r}\) also sends \(q_{\Pair{X}{E}}\) to an isomorphism \(\mathbf{r}\Pair{X}{E} \cong \mathbf{r}\Pair*{X/{\sim}}{\overline{E}}\) in \(\PER\) for every \(\omega\)-set \(\Pair{X}{E}\).
-
-In the present situation, more is true: these partial equivalence relations on \(\NN\) are equal, i.e.,
-\begin{equation}\label{eq:1.2.9:quotient-same-per}
-\mathbf{r}\Pair{X}{E} = \mathbf{r}\Pair*{X/{\sim}}{\overline{E}}.
-\end{equation}
-To see this, first suppose \(\Pair{m}{m^\prime} \in \mathbf{r}\Pair{X}{E}\), so that there exist \(x, x^\prime \in X\) with \(x \sim x^\prime\), \(m \in E(x)\), and \(m^\prime \in E(x^\prime)\).
-Then, in particular, \(\EquivalenceClass{\sim}{x} \sim_{\Pair*{X/{\sim}}{\overline{E}}} \EquivalenceClass{\sim}{x^\prime}\), \(m \in \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}\), and \(m^\prime \in \overline{E}\Parens*{\EquivalenceClass{\sim}{x^\prime}}\), so \(\Pair{m}{m^\prime} \in \mathbf{r}\Pair*{X/{\sim}}{\overline{E}}\).
-Therefore, \(\mathbf{r}\Pair{X}{E} \subseteq \mathbf{r}\Pair*{X/{\sim}}{\overline{E}}\).
-
-Conversely, suppose \(\Pair{m}{m^\prime} \in \mathbf{r}\Pair*{X/{\sim}}{\overline{E}}\).
-Choose \(x, x^\prime \in X\) with \(\EquivalenceClass{\sim}{x} \sim_{\Pair*{X/{\sim}}{\overline{E}}} \EquivalenceClass{\sim}{x^\prime}\), \(m \in \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}\), and \(m^\prime \in \overline{E}\Parens*{\EquivalenceClass{\sim}{x^\prime}}\).
-By~\Cref{1.2.9.ii:quotienting-makes-modest-sets}, \(\Pair*{X/{\sim}}{\overline{E}}\) is modest, so distinct points of \(X/{\sim}\) have disjoint existence sets.
-Hence \(\sim_{\Pair*{X/{\sim}}{\overline{E}}}\), being the transitive closure of the equality relation, is itself the equality relation on \(X/{\sim}\).
-Therefore, \(\EquivalenceClass{\sim}{x} = \EquivalenceClass{\sim}{x^\prime}\), i.e., \(x \sim x^\prime\).
-By the definition of \(\overline{E}\), there exist \(y, y^\prime \in X\) with \(y \sim x\), \(y^\prime \sim x^\prime\), \(m \in E(y)\), and \(m^\prime \in E(y^\prime)\).
-Then \(y \sim x \sim x^\prime \sim y^\prime\), so \(\Pair{m}{m^\prime} \in \mathbf{r}\Pair{X}{E}\).
-Therefore, \(\mathbf{r}\Pair*{X/{\sim}}{\overline{E}} \subseteq \mathbf{r}\Pair{X}{E}\), and so~\eqref{eq:1.2.9:quotient-same-per} holds.
-
-Consequently, the unit \(\eta_{\Pair*{X/{\sim}}{\overline{E}}}\) has the same domain and codomain as \(\varphi_{\Pair{X}{E}}\), and in fact \(\varphi_{\Pair{X}{E}} = \eta_{\Pair*{X/{\sim}}{\overline{E}}}\).
-Indeed, if \(x \in X\) and \(m \in E(x)\), then \(m \in \overline{E}\Parens*{\EquivalenceClass{\sim}{x}}\), so both maps send \(\EquivalenceClass{\sim}{x}\) to the equivalence class of \(m\), by~\Cref{1.2.9.ii:equivalence-class-lemma} and the definition of the unit, respectively.
-Since \(\Pair*{X/{\sim}}{\overline{E}}\) is modest, this gives another proof, via~\partref{1}{2}{9}{i}, that \(\varphi_{\Pair{X}{E}}\) is an isomorphism.
-\end{remark}
