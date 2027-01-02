@@ -15,7 +15,11 @@ there is a bijective correspondence between partial equivalence relations on \(I
 \begin{partsolution}{i}
 For a set \(I\), let \(\mathrm{PPart}(I)\) and \(\mathrm{PER}(I)\) denote the sets of partial partitions on \(I\) and partial equivalence relations on \(I\), respectively.
 Within these, let \(\mathrm{Part}(I) \subseteq \mathrm{PPart}(I)\) and \(\mathrm{ER}(I) \subseteq \mathrm{PER}(I)\) denote the sets of (total) partitions on \(I\) and (total) equivalence relations on \(I\), respectively.
-
+Recall that, if \(R \in \mathrm{PER}(I)\) and \(i \in I\), we define
+\begin{align*}
+\Carrier{R} &\coloneqq \SetOf*{j \in I \SuchThat \Pair{j}{j} \in R}, \\
+\EquivalenceClass{R}{i} &\coloneqq \SetOf*{j \in I \SuchThat \Pair{j}{i} \in R}.
+\end{align*}
 We claim the following:
 \begin{enumerate}[before=\crefalias{enumi}{claim}]
 \item\label{1.2.5.i:f-well-defined}
@@ -23,7 +27,7 @@ If \(Q \in \mathrm{PPart}(I)\), then \(\bigcup_{a \in Q} \Parens[\big]{a \times 
 \item\label{1.2.5.i:g-well-defined}
 If \(R \in \mathrm{PER}(I)\), then \(I / R \coloneqq \SetOf*{\EquivalenceClass{R}{i} \SuchThat i \in \Carrier*{R}} \in \mathrm{PPart}(I)\).
 \end{enumerate}
-Having proved~\Cref{1.2.5.i:f-well-defined,1.2.5.i:g-well-defined}, we can define
+Once we have proved~\Cref{1.2.5.i:f-well-defined,1.2.5.i:g-well-defined}, we can define
 \begin{align*}
 f : \mathrm{PPart}(I) &\to \mathrm{PER}(I), &
 g : \mathrm{PER}(I) &\to \mathrm{PPart}(I), \\
@@ -43,7 +47,7 @@ If \(Q \in \mathrm{Part}(I)\), then \(f(Q) \in \mathrm{ER}(I)\).
 \item\label{1.2.5.i:g-total-restriction}
 If \(R \in \mathrm{ER}(I)\), then \(g(R) \in \mathrm{Part}(I)\).
 \end{enumerate}
-Having proved~\Cref{1.2.5.i:g-of-f-identity,1.2.5.i:f-of-g-identity,1.2.5.i:f-total-restriction,1.2.5.i:g-total-restriction}, we will be able to conclude that \(f\) and \(g\) yield bijections between partial partitions and partial equivalence relations on \(I\), and they restrict to bijections between total partitions and total equivalence relations on \(I\).
+Once we have proved~\Cref{1.2.5.i:g-of-f-identity,1.2.5.i:f-of-g-identity,1.2.5.i:f-total-restriction,1.2.5.i:g-total-restriction}, we will be able to conclude that \(f\) and \(g\) yield bijections between partial partitions and partial equivalence relations on \(I\), and they restrict to bijections between total partitions and total equivalence relations on \(I\).
 
 \Cref{1.2.5.i:f-well-defined}:
 Suppose \(Q \in \mathrm{PPart}(I)\), and let \(R \coloneqq \bigcup_{a \in Q} \Parens[\big]{a \times a} \subseteq I \times I\).
@@ -58,8 +62,8 @@ Suppose \(R \in \mathrm{PER}(I)\), and let \(Q \coloneqq I / R\).
 If \(\EquivalenceClass{R}{i} \in Q\), for some \(i \in \Carrier*{R}\), then \(i \in \EquivalenceClass{R}{i}\) by definition of \(\Carrier*{R}\).
 In particular, every set in \(Q\) is nonempty.
 Moreover, suppose \(\EquivalenceClass{R}{i}, \EquivalenceClass{R}{j} \in Q\) and \(\EquivalenceClass{R}{i} \cap \EquivalenceClass{R}{j} \neq \emptyset\).
-Take \(k \in \EquivalenceClass{R}{i} \cap \EquivalenceClass{R}{j}\), so that \(\Pair{i}{k} \in R\) and \(\Pair{j}{k} \in R\).
-Then by symmetry and transitivity we conclude \(\Pair{i}{j} \in R\), so that \(\EquivalenceClass{R}{i} = \EquivalenceClass{R}{j}\).
+Take \(k \in \EquivalenceClass{R}{i} \cap \EquivalenceClass{R}{j}\), so that \(\Pair{k}{i} \in R\) and \(\Pair{k}{j} \in R\).
+Then by symmetry and transitivity we conclude \(\Pair{i}{j} \in R\), and hence, by symmetry and transitivity again, \(\EquivalenceClass{R}{i} = \EquivalenceClass{R}{j}\).
 Thus, \(Q\) is a partial partition.
 
 \Cref{1.2.5.i:f(Q)-lemma}:
@@ -90,7 +94,7 @@ Since \(Q\) was arbitrary, it follows that \(g \circ f = \id{\mathrm{PPart}(I)}\
 \Cref{1.2.5.i:f-of-g-identity}:
 Suppose \(R \in \mathrm{PER}(I)\), and let \(Q \coloneqq g(R) = I / R\).
 Take \(\Pair{i}{j} \in R\).
-Then \(i, j \in \Carrier{R}\) by~\exref{1}{2}{4}, so there exists an \(a \in Q\) (namely, \(a \coloneqq \EquivalenceClass{R}{i}\)) such that \(i, j \in a\).
+Then \(i, j \in \Carrier{R}\) by~\exref{1}{2}{4}, so there exists an \(a \in Q\) (namely, \(a \coloneqq \EquivalenceClass{R}{j}\)) such that \(i, j \in a\).
 That is, \(\Pair{i}{j} \in f(g(R))\), and hence \(R \subseteq f(g(R))\).
 Conversely, suppose \(\Pair{i}{j} \in f(g(R))\), so that there exists a \(\EquivalenceClass{R}{k} \in Q\), for some \(k \in \Carrier{R}\), such that \(i, j \in \EquivalenceClass{R}{k}\).
 But then \(\Pair{i}{k}, \Pair{j}{k} \in R\), so by symmetry and transitivity of \(R\), we conclude that \(\Pair{i}{j} \in R\).
@@ -114,8 +118,9 @@ It follows that \(i \in \bigcup Q\), so \(I \subseteq \bigcup Q\), as desired.
 \end{partsolution}
 
 \begin{partsolution}{ii}
-Note that a partial equivalence relation \(R\) on \(I\) is the same as a total equivalence relation on \(\Carrier{R} \subseteq I\).
-Moreover, for distinct subsets \(J\) and \(K\) of \(I\), the sets \(\mathrm{ER}(J)\) and \(\mathrm{ER}(K)\) are disjoint, so we have
+If \(R \in \mathrm{PER}(I)\), then \(R \subseteq \Carrier*{R}^2\) by~\exref{1}{2}{4}, and \(R\) is reflexive on \(\Carrier{R}\) by definition of \(\Carrier{R}\), so \(R \in \mathrm{ER}(\Carrier{R})\).
+Conversely, if \(J \subseteq I\) and \(R \in \mathrm{ER}(J)\), then \(R\) is symmetric and transitive, so \(R \in \mathrm{PER}(I)\), and \(\Carrier{R} = J\) since \(R \subseteq J^2\) is reflexive on \(J\).
+In particular, for distinct subsets \(J\) and \(K\) of \(I\), the sets \(\mathrm{ER}(J)\) and \(\mathrm{ER}(K)\) are disjoint, so we have
 \begin{equation*}
 \mathrm{PER}(I)
 = \bigcup_{J \subseteq I} \mathrm{ER}(J)
