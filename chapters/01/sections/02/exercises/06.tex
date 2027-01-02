@@ -3,6 +3,61 @@ Notice that for \(R \in \PER\), the ``global sections'' or ``global elements'' h
 And also that all homsets in \(\PER\) and in \(\omegaSets\) are countable.
 \end{exercise}
 
+\begin{remark}
+The desired conclusion that homsets in \(\omegaSets\) are countable is false:
+\begin{enumerate}
+\item For a concrete example, consider the \(\omega\)-sets \(\Pair{X}{E_X}\) and \(\Pair{Y}{E_Y}\), where
+\begin{align*}
+X &\coloneqq \NN, &
+Y &\coloneqq \mathbf{2} = \SetOf{0, 1}, \\
+E_X(x) &\coloneqq \NN, &
+E_Y(y) &\coloneqq \NN.
+\end{align*}
+Let \(e \coloneqq \Lambda n . 0\) be a code for the constant zero total recursive function \(\NN \to \NN\).
+Then given \emph{any} ordinary set function \(f : X \to Y\), \(e\) tracks \(f\) as a morphism \(\Pair{X}{E_X} \to \Pair{Y}{E_Y}\) in \(\omegaSets\).
+Indeed, if \(x \in X\) and \(n \in \NN\), then \(e \cdot n = 0 \in \NN = E_Y(f(x))\).
+This shows that, as sets,
+\begin{equation*}
+\Hom*{\omegaSets}{\Pair*{X}{E_X}}{\Pair*{Y}{E_Y}}
+\cong \Hom*{\Sets}{X}{Y}
+\cong \PowerSet{X},
+\end{equation*}
+which is uncountable, and hence that there are more than countably many morphisms \(\Pair{X}{E_X} \to \Pair{Y}{E_Y}\) in \(\omegaSets\).
+\item
+The preceding example is an instance of a general phenomenon induced by the full-and-faithful functor
+\begin{equation*}
+\begin{tikzcd}[row sep=small]
+\Sets \arrow[r, hookrightarrow, "\nabla"] & \omegaSets \\
+X \arrow[dd, "f"{name=A}] \arrow[r, mapsto]
+& \Pair{X}{\_ \mapsto \NN} \arrow[dd, "{f\text{, tracked by any code of a total recursive function \(\NN \to \NN\)}}"{right}, " "{left, name=B}] \\\\
+Y \arrow[r, mapsto]
+& \Pair{Y}{\_ \mapsto \NN}
+\arrow[from=A, to=B, mapsto]
+\end{tikzcd}
+\end{equation*}
+(cf.~\cite[pp. 34--35 and Proposition~1.2.7]{MR1674451}).
+Therefore, for any sets \(X\) and \(Y\), we have
+\begin{equation*}
+\Hom{\omegaSets}{\nabla X}{\nabla Y}
+= \Hom{\Sets}{X}{Y},
+\end{equation*}
+which can be arbitrarily large.
+\end{enumerate}
+\end{remark}
+
+\begin{lemma}\label{lemma:1.2.6:countably-many-morphisms-into-modest-set}
+Suppose \(\Pair{X}{E_X}\) and \(\Pair{Y}{E_Y}\) are \(\omega\)-sets, and \(\Pair{Y}{E_Y}\) is modest (cf.~\exref{1}{2}{9}).
+Then \(\Hom*{\omegaSets}{\Pair*{X}{E_X}}{\Pair*{Y}{E_Y}}\) is countable.
+\end{lemma}
+
+\begin{proof}
+It suffices to show that a code \(e \in \NN\) tracks at most one morphism \(\Pair{X}{E_X} \to \Pair{Y}{E_Y}\).
+Indeed, suppose \(e\) tracks both \(f, g : \Pair{X}{E_X} \to \Pair{Y}{E_Y}\).
+For \(x \in X\), choose \(n \in E_X(x)\).
+Then \(e \cdot n \in E_Y(f(x)) \cap E_Y(g(x))\), so, since \(\Pair{Y}{E_Y}\) is modest, \(f(x) = g(x)\).
+It follows that \(f = g\).
+\end{proof}
+
 \begin{solution}
 First, fix \(R \in \PER\). For a terminal object \(1\) in \(\PER\), choose \(1 = \SetOf{\Pair{0}{0}}\), and denote \(\NN / 1 = \SetOf{\EquivalenceClass{1}{0}} = *\).
 Define \(\varphi : \Hom{\PER}{1}{R} \to \NN / R\) by
@@ -17,5 +72,23 @@ Then define \(f : * \to \NN / R\) by \(f(\EquivalenceClass{1}{0}) = \Equivalence
 Then we have \(\varphi(f) = \EquivalenceClass{R}{n}\), so \(\varphi\) is surjective.
 Thus, \(\varphi\) is an isomorphism (in \(\Sets\)) between \(\Hom{\PER}{1}{R}\) and \(\NN / R\).
 
-Lastly, to see that all homsets in \(\PER\) and \(\omegaSets\) are countable, note that all the morphisms in these two categories are tracked by partial recursive functions, and there are only countably many partial recursive functions.
+Lastly, to see that all homsets in \(\PER\) are countable, note that this follows from~\Cref{lemma:1.2.6:countably-many-morphisms-into-modest-set} and \expartref{1}{2}{9}{i}: if \(J : \PER \to \cat{M}\) denotes the fully faithful embedding of \(\PER\) into the category \(\cat{M}\) of modest \(\omega\)-sets (a full subcategory of \(\omegaSets\)), then for any \(R, S \in \PER\) we have
+\begin{equation*}
+\Hom{\PER}{R}{S}
+\cong \Hom{\cat{M}}{J(R)}{J(S)}
+= \Hom{\omegaSets}{\Pair{\NN/R}{\in}}{\Pair{\NN/S}{\in}},
+\end{equation*}
+which is countable.
+
+However, we can also see this directly, effectively mimicking the proof of~\Cref{lemma:1.2.6:countably-many-morphisms-into-modest-set} in \(\PER\).
+Suppose \(R\) and \(S\) are partial equivalence relations on \(\NN\).
+We will show that a code \(e \in \NN\) tracks at most one morphism \(R \to S\) in \(\PER\).
+Indeed, suppose \(e\) tracks both \(f, g : R \to S\) in \(\PER\).
+Then for all \(n \in \Carrier{R}\) we have
+\begin{equation*}
+f\Parens*{\EquivalenceClass*{R}{n}}
+= \EquivalenceClass*{S}{e \cdot n}
+= g\Parens*{\EquivalenceClass*{R}{n}},
+\end{equation*}
+so \(f = g\).
 \end{solution}
